@@ -1,0 +1,34 @@
+---
+id: concept:suspend-resume
+type: concept
+title: Suspend/Resume
+description: 'State persistieren, Prozess beenden, später rehydrieren: ein Mechanismus
+  für Approval, Rückfrage und Crash.'
+maturity: final
+tags: [mechanismus]
+relations:
+- predicate: defines
+  target: term:step
+- predicate: decided_in
+  target: decision:D-010-suspend-in-v1
+- predicate: specified_in
+  target: blueprint:kap-07
+- predicate: taught_in
+  target: guide:schritt-09
+status: stable
+generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
+---
+
+# Suspend/Resume
+
+**Problem:** [Agents](../glossary/agent.md) brauchen externen Input mitten im Lauf — menschliche Freigabe, eine Rückfrage, eine Entscheidung nach unsicherem Crash. Ein PHP-/Node-Prozess kann aber nicht tagelang „pausieren".
+
+**Mechanismus:** Suspend heißt *State persistieren und Prozess beenden*; Resume heißt *neuer Prozess rehydriert aus der DB*:
+
+1. Ein Tool-Step gibt statt eines Ergebnisses ein **Suspend-Signal** zurück — mit typisiertem Payload-Schema für den erwarteten Input.
+2. Der [Run](../glossary/run.md) geht in `SUSPENDED(reason)`; das Event `run.suspended` transportiert das Schema.
+3. Die **Resume-API** nimmt den Input entgegen; der wartende Tool-Step wird damit als Ergebnis abgeschlossen; die Loop läuft weiter — Kontext-Rekonstruktion deterministisch aus [Steps](../glossary/step.md) ([Step-Zustandsmaschine](./step-state-machine.md)).
+
+**Drei Fälle, ein Mechanismus** ([D-010](../decisions/D-010-suspend-in-v1.md)): Tool-Approval (`requiresApproval`-Flag, [D-017](../decisions/D-017-approval-in-runtime.md) — die Runtime suspendiert *vor* der Ausführung), Rückfrage an den User, Crash-Recovery bei unsicherem Tool-Zustand ([D-005](../decisions/D-005-suspended-statt-auto-retry.md)).
+
+**Grenzen:** Wer den Input liefert (Approval-UI, Notification, Admin), ist Adapter-Sache — die Runtime kennt nur „warte auf [Payload](../glossary/payload.md), der Schema X erfüllt".

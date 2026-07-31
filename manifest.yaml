@@ -1,0 +1,75 @@
+# Open-Knowledge-Bundle: LLM-System von Grund auf
+bundle:
+  id: bundle:llm-system
+  title: "LLM-System von Grund auf — Blueprint, Guide & Wissensbasis"
+  version: 0.6.0
+  okf_version: "0.2"
+  language: de
+  license: TBD   # z. B. CC-BY-SA-4.0 für Inhalte
+  description: >
+    System-agnostischer Architektur-Blueprint für ein self-contained
+    LLM-/Agent-/Chatbot-System, plus geführte schrittweise Umsetzung (Guide),
+    Konzept-Erklärungen, Entscheidungs-Begründungen und Glossar — als
+    verknüpfte Wissensbasis. Ab Blueprint v2.1 inklusive Agent-/Menschen-Parität
+    (eine Operation für UI, Agent, HTTP, MCP, CLI), Skills mit progressiver
+    Offenlegung und Agent-Resources mit Scope-Kaskade. Ab Blueprint v2.2 inklusive
+    Modi (exklusive Funktionsabschnitte in einem Chat), Cache-Grenze in der Prompt
+    Assembly und User Specifications. Glossar-Lemmata sind englisch, die deutsche
+    Entsprechung steht als `term_de` daneben.
+
+entrypoints:
+  understand: concepts/          # "Ich will verstehen"
+  build: guide/00-uebersicht.md  # "Ich will bauen"
+  lookup: blueprint/00-index.md  # "Ich will nachschlagen"
+
+types:
+  term:      { dir: glossary/,  question: "Was ist X?",            id_prefix: "term:" }
+  concept:   { dir: concepts/,  question: "Wie funktioniert X?",   id_prefix: "concept:" }
+  decision:  { dir: decisions/, question: "Warum X statt Y?",      id_prefix: "decision:" }
+  blueprint: { dir: blueprint/, question: "Was gilt?",             id_prefix: "blueprint:" }
+  guide:     { dir: guide/,     question: "Wie komme ich hin?",    id_prefix: "guide:" }
+  reference: { dir: reference/, question: "Wie lautet die Spec?",  id_prefix: "reference:" }
+  example:   { dir: examples/,  question: "Wie sieht es real aus?", id_prefix: "example:" }
+
+# Kontrolliertes Prädikat-Vokabular — klein halten, nur bei echtem Bedarf erweitern
+predicates:
+  defines:      "term wird durch diesen Knoten definiert (Ziel: term)"
+  uses:         "Knoten setzt Mechanismus voraus/ein (Ziel: concept)"
+  depends_on:   "harte Voraussetzung (z. B. guide-Schritt auf Schritt)"
+  part_of:      "strukturelle Zugehörigkeit"
+  decided_in:   "Begründung liegt hier (Ziel: decision)"
+  specified_in: "normative Festlegung liegt hier (Ziel: blueprint)"
+  taught_in:    "didaktische Einführung liegt hier (Ziel: guide)"
+  supersedes:   "ersetzt einen älteren Knoten"
+  constrains:   "schränkt einen anderen Knoten ein (z. B. decision -> concept)"
+
+conventions:
+  okf: "Zielformat ist Open Knowledge Format v0.2; Konformität und Erweiterungen sind in concepts/okf-conformance.md und decisions/D-042 dokumentiert"
+  links: "Relative Markdown-Links im Text (GitHub-konform); typisierte Relationen ZUSÄTZLICH im Frontmatter. Regel: jede Relation hat auch einen Textlink — der Graph bleibt für reine OKF-Konsumenten begehbar"
+  ids: "type:slug, bundle-weit einmalig, nie recyceln — Erweiterung gegenüber der OKF-Identität über den Dateipfad"
+  terms: "Das englische Lemma führt (title, Dateiname, id); die deutsche Entsprechung steht im Pflichtfeld `term_de`. Fließtext bleibt deutsch und benutzt in der Regel das englische Lemma. Ausnahme bei falschen Freunden — wo das englische Lemma im Deutschen etwas anderes bedeutet (Mode = Kleidung), benutzt die Prosa `term_de`; der Link auf die Erstnennung trägt das englische Lemma im Ziel und macht die Zuordnung sichtbar. ADR-Dateinamen sind historische Kennungen und werden nicht nachbenannt"
+  term_links: "Glossarbegriffe werden im Fließtext durch Markdown-Links markiert, nicht durch Backticks — Backticks sind im Bundle für Bezeichner aus Code, Konfiguration und CLI belegt. Konvention: die Erstnennung eines Begriffs pro Knoten wird verlinkt, weitere Nennungen bleiben blank. Prüfung B7 verlangt mindestens einen Link je genannten Begriff"
+  modes: "Der Blueprint normiert Vertrag und Semantik von Modi und internen Skills, nicht ihr Speicherformat — Modi sind Agent-Resources, die Ablage ist Host-Entscheidung (Checkliste #30)"
+  decisions: "ADR-Stil; nur tragende Entscheidungen (Kriterium: >= 2 referenzierende Knoten), Mikro-Begründungen bleiben Absätze im Concept"
+  status_field: "OKF-Vokabular: draft | stable | deprecated (Default stable)"
+  provenance: "generated auf jedem Knoten; sources auf abgeleiteten Knoten; verified NUR nach tatsächlicher Prüfung — nie pauschal"
+
+integrity_checks:  # deterministisch, CI-tauglich — scripts/check_bundle.py
+  okf_v02:
+    - "A1 Frontmatter parsebar (außer reservierte Namen index.md, log.md)"
+    - "A2 type vorhanden und nicht leer"
+    - "A3 index.md ohne Frontmatter (Ausnahme: Root mit okf_version), log.md mit ISO-Datumsüberschriften"
+    - "A4 status nur aus draft | stable | deprecated"
+    - "A5 generated.by vorhanden, Actor-Konvention eingehalten (auch für verified)"
+    - "A6 sources[].resource vorhanden, Datumsfelder als YYYY-MM-DD"
+    - "A7 Root-index.md deklariert okf_version"
+  bundle_extensions:
+    - "B1 id bundle-weit einmalig"
+    - "B2 id-Prefix passt zum Verzeichnis"
+    - "B3 relation.target existiert"
+    - "B4 keine toten relativen Links"
+    - "B5 description und title vorhanden (speisen die index.md-Dateien)"
+    - "B6 jeder Knoten mit type: term trägt ein nicht-leeres term_de"
+    - "B7 genannte Glossarbegriffe sind im Knoten auch verlinkt (Erstnennung; Plural wird mitgeprüft)"
+  hinweise:
+    - "stale_after erreicht -> Hinweis im Report, kein Fehler"

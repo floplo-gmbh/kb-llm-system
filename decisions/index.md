@@ -1,0 +1,46 @@
+# Entscheidungen — Warum X statt Y?
+
+* [auditContext als Pflichtparameter — Audit im Vertrag statt daneben](D-001-audit-im-vertrag.md) - auditContext als Pflichtparameter — Audit im Vertrag statt daneben
+* [Payloads byte-exakt im Wire-Format persistieren](D-002-payloads-byte-exakt.md) - Payloads byte-exakt im Wire-Format persistieren
+* [Thinking als normalisierter Parameter trotz Lossy-Mapping](D-003-thinking-normalisiert.md) - Thinking als normalisierter Parameter trotz Lossy-Mapping
+* [JSON-Schema als Strategie-Kette mit immer-lokaler Validierung](D-004-schema-strategiekette.md) - JSON-Schema als Strategie-Kette mit immer-lokaler Validierung
+* [SUSPENDED statt Auto-Retry bei unsicherem Tool-Zustand](D-005-suspended-statt-auto-retry.md) - SUSPENDED statt Auto-Retry bei unsicherem Tool-Zustand
+* [Kompaktierungs-Artefakte persistieren statt beim Resume neu berechnen](D-006-kompaktierung-artefakte-persistieren.md) - Kompaktierungs-Artefakte persistieren statt beim Resume neu berechnen
+* [Limit-Überschreitung ist FAILED(code=limit_reached), kein eigener Status](D-007-limits-als-failed.md) - Limit-Überschreitung ist FAILED(code=limit_reached), kein eigener Status
+* [Kooperative Cancellation mit Step-Grenzen-Garantie](D-008-cancellation-kooperativ.md) - Kooperative Cancellation mit Step-Grenzen-Garantie
+* [Write-before-execute statt Transaktion um die Ausführung](D-009-write-before-execute.md) - Write-before-execute statt Transaktion um die Ausführung
+* [Generisches Suspend/Resume in V1 statt V2](D-010-suspend-in-v1.md) - Generisches Suspend/Resume in V1 statt V2
+* [Deklarative Agents: Datei ist Quelle, DB ist Laufzeitwahrheit](D-011-datei-db-seeding.md) - Deklarative Agents: Datei ist Quelle, DB ist Laufzeitwahrheit
+* [Modell-Heterogenität über Delegation — nie freie Modellwahl des LLM](D-012-keine-freie-modellwahl.md) - Modell-Heterogenität über Delegation — nie freie Modellwahl des LLM
+* [Der Reaper diagnostiziert und delegiert — er führt nie selbst aus](D-013-reaper-diagnostiziert.md) - Der Reaper diagnostiziert und delegiert — er führt nie selbst aus
+* [Die Agent-Loop gehört der Runtime — Fremd-SDKs nur unterhalb der L1-Naht](D-014-loop-ownership.md) - Die Agent-Loop gehört der Runtime — Fremd-SDKs nur unterhalb der L1-Naht
+* [Deltas nicht persistieren — Reconnect über den Mindestvertrag](D-015-deltas-nicht-persistieren.md) - Deltas nicht persistieren — Reconnect über den Mindestvertrag
+* [returnsUntrustedContent ist eine Tool-Eigenschaft, keine MCP-Eigenschaft](D-016-returns-untrusted-content.md) - returnsUntrustedContent ist eine Tool-Eigenschaft, keine MCP-Eigenschaft
+* [Tool-Approval ist ein Runtime-Feature, kein Tool-Feature](D-017-approval-in-runtime.md) - Tool-Approval ist ein Runtime-Feature, kein Tool-Feature
+* [Working Memory: Lesen injiziert, Schreiben explizit per Tool](D-018-injektion-beim-lesen.md) - Working Memory: Lesen injiziert, Schreiben explizit per Tool
+* [Regenerate in V1, Edit (Branching) in V2 — Revision-Feld ab Tag 1](D-019-edit-als-v2.md) - Regenerate in V1, Edit (Branching) in V2 — Revision-Feld ab Tag 1
+* [Scheduling gehört dem Host — kein interner Scheduler](D-020-kein-interner-scheduler.md) - Scheduling gehört dem Host — kein interner Scheduler
+* [Concurrency-Default skip — mit run.skipped-Event](D-021-skip-concurrency-default.md) - Concurrency-Default skip — mit run.skipped-Event
+* [Single-Invocation-Runs ohne Step-Maschinerie](D-022-single-invocation-runs.md) - Single-Invocation-Runs ohne Step-Maschinerie
+* [Payload-Blob-Entity als Empfehlung, nicht als Vorgabe](D-023-payload-blob-empfehlung.md) - Payload-Blob-Entity als Empfehlung, nicht als Vorgabe
+* [Modul-Prefixe — und die gesamte Ausführungskette im Llm-Modul](D-024-kette-im-llm-modul.md) - Modul-Prefixe — und die gesamte Ausführungskette im Llm-Modul
+* [Events sind der einzige sanktionierte Querschnitt — Envelope im Shared Kernel](D-025-events-als-querschnitt.md) - Events sind der einzige sanktionierte Querschnitt — Envelope im Shared Kernel
+* [Prompt Assembly ohne Template-Engine — SectionBuilder statt Platzhalter-Sprache](D-027-keine-template-engine.md) - Prompt Assembly ohne Template-Engine — SectionBuilder statt Platzhalter-Sprache
+* [Action-Parität — der Agent kann, was der Mensch kann](D-028-action-paritaet.md) - Action-Parität — der Agent kann, was der Mensch kann
+* [Exposure Flags — Sichtbarkeit per Flag statt getrennter Implementierung](D-029-expositions-flags.md) - Exposure Flags — Sichtbarkeit per Flag statt getrennter Implementierung
+* [Audit mit Caller-Dimension — wer hat gehandelt, Mensch oder Agent?](D-030-audit-aufrufer-dimension.md) - Audit mit Caller-Dimension — wer hat gehandelt, Mensch oder Agent?
+* [Skills mit progressiver Offenlegung statt großem System-Prompt](D-031-progressive-offenlegung.md) - Skills mit progressiver Offenlegung statt großem System-Prompt
+* [Ein Chat statt vieler Bots — dynamische Auflösung pro Turn](D-032-ein-chat-dynamische-aufloesung.md) - Ein Chat statt vieler Bots — dynamische Auflösung pro Turn
+* [Agent-Resources als ein Datentyp mit Scope-Kaskade](D-033-resource-scope-kaskade.md) - Agent-Resources als ein Datentyp mit Scope-Kaskade
+* [Approval als Prädikat statt Boolean — und fail closed](D-034-approval-praedikat.md) - Approval als Prädikat statt Boolean — und fail closed
+* [Parallele Tool-Calls per Flag statt pauschaler Vertagung](D-035-parallelitaet-per-flag.md) - Parallele Tool-Calls per Flag statt pauschaler Vertagung
+* [Output-Schema auf Tool-Ebene mit Fehlerstrategie](D-036-output-schema-tool-ebene.md) - Output-Schema auf Tool-Ebene mit Fehlerstrategie
+* [Modellwahl durch den Nutzer erlaubt — durch das LLM weiterhin nicht](D-037-nutzer-modellwahl.md) - Modellwahl durch den Nutzer erlaubt — durch das LLM weiterhin nicht
+* [Eval-Gate in CI — Evals sind kein Nicht-Ziel mehr](D-038-eval-gate-in-ci.md) - Eval-Gate in CI — Evals sind kein Nicht-Ziel mehr
+* [Das System ist MCP-Server und A2A-Peer, nicht nur Client](D-039-mcp-server-und-a2a.md) - Das System ist MCP-Server und A2A-Peer, nicht nur Client
+* [Learnings-Erfassung als Skill statt automatischer Extraktion](D-040-learnings-als-skill.md) - Learnings-Erfassung als Skill statt automatischer Extraktion
+* [Run-Inspector mit drei Sichtbarkeitsstufen — Rollenzuordnung beim Host](D-041-inspector-sichtbarkeitsstufen.md) - Run-Inspector mit drei Sichtbarkeitsstufen — Rollenzuordnung beim Host
+* [OKF v0.2 als Zielformat — typisierte Relationen als deklarierte Erweiterung](D-042-okf-v02-zielformat.md) - OKF v0.2 als Zielformat — typisierte Relationen als deklarierte Erweiterung
+* [Modus als exklusive, zustandslose Prompt-Sektion](D-043-modus-als-prompt-sektion.md) - Modus als exklusive, zustandslose Prompt-Sektion
+* [Cache-Grenze im System-Prompt — stabil vor volatil](D-044-cache-grenze.md) - Cache-Grenze im System-Prompt — stabil vor volatil
+* [User Specifications als eigene Sektion — Instructions sind nicht überschreibbar](D-045-user-specifications.md) - User Specifications als eigene Sektion — Instructions sind nicht überschreibbar
