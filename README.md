@@ -1,14 +1,3 @@
----
-id: bundle:readme
-type: reference
-title: Bundle-README
-description: 'Einstieg ins Bundle: drei Lesewege, Wissensarten und Konventionen.'
-maturity: final
-tags: [spezifikation]
-status: stable
-generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
----
-
 # LLM-System von Grund auf — Knowledge Bundle
 
 Ein self-contained, auditierbares LLM-/Agent-/Chatbot-System — als **verknüpfte Wissensbasis** nach dem Open-Knowledge-Muster: Architektur-Blueprint, geführte Umsetzung, Konzepte, Entscheidungen und Glossar in einem Repository, plattform- und framework-unabhängig.
