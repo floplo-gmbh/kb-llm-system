@@ -1,5 +1,9 @@
 # Änderungshistorie
 
+## 2026-08-02
+
+* **Creation**: Blueprint v2.3 — [Progressive Materialisierung](concepts/progressive-materialization.md): undurchsichtige Inputs zuerst billig beschreiben, Materialisierung wählt der [Agent](glossary/agent.md) situativ ([D-046](decisions/D-046-agent-entscheidet-verarbeitung.md)). Kapitel 9 und Wahlmodul W3 erweitert; Musterfamilie mit progressiver Offenlegung und Tool-Katalog-Skalierung verknüpft.
+
 ## 2026-07-30
 
 **Audit und Verlinkungskonvention**

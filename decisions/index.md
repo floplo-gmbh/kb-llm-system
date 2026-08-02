@@ -44,3 +44,4 @@
 * [Modus als exklusive, zustandslose Prompt-Sektion](D-043-modus-als-prompt-sektion.md) - Modus als exklusive, zustandslose Prompt-Sektion
 * [Cache-Grenze im System-Prompt — stabil vor volatil](D-044-cache-grenze.md) - Cache-Grenze im System-Prompt — stabil vor volatil
 * [User Specifications als eigene Sektion — Instructions sind nicht überschreibbar](D-045-user-specifications.md) - User Specifications als eigene Sektion — Instructions sind nicht überschreibbar
+* [Der Agent entscheidet die Verarbeitung, die Pipeline die Einspeisung](D-046-agent-entscheidet-verarbeitung.md) - Der Agent entscheidet die Verarbeitung, die Pipeline die Einspeisung

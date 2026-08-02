@@ -102,6 +102,10 @@ Eine Durchsicht der Operations-Oberflächen und der Chat-Struktur legte zwei Lü
 
 **Geprüft und verworfen:** ein `eager`-Flag an Skills (bricht D-031 und Check W10.1 — was immer präsent sein muss, ist Modus-Körper) · eigene Lemmata „Operation" und „Eingang" ([Action](../glossary/action.md), Channel und Caller decken das ab) · die flache Invariante „Exposition ist nie Sicherheitsgrenze" (widerspricht D-029; korrekt ist *Katalog-Sichtbarkeit* ersetzt nie die Autorisierung).
 
+### Ergänzung v2.3 — Progressive Materialisierung (August 2026)
+
+Kap. 9 beantwortete *wann* [Attachments](../glossary/attachment.md) verarbeitet werden (lazy default), ließ aber *was* offen: feste Verarbeitungsketten sind für unbekannte Absicht zu teuer und oft falsch. Jetzt entscheidet die Pipeline das *Wie* der Einspeisung und der [Agent](../glossary/agent.md) situativ das *Was* über Materialisierungs-[Tools](../glossary/tool.md) ([D-046](../decisions/D-046-agent-entscheidet-verarbeitung.md), [Progressive Materialisierung](../concepts/progressive-materialization.md)). Dasselbe Muster schließt die Musterfamilie mit Wissen (progressive Offenlegung) und Fähigkeiten (Tool-Katalog-Skalierung).
+
 ### Verknüpfte Knoten
 
 **Entscheidungen (Warum so?):** [D-015](../decisions/D-015-deltas-nicht-persistieren.md) · [D-016](../decisions/D-016-returns-untrusted-content.md) · [D-022](../decisions/D-022-single-invocation-runs.md) · [D-023](../decisions/D-023-payload-blob-empfehlung.md) · [D-014](../decisions/D-014-loop-ownership.md)
@@ -109,3 +113,5 @@ Eine Durchsicht der Operations-Oberflächen und der Chat-Struktur legte zwei Lü
 **v2.1:** [D-028](../decisions/D-028-action-paritaet.md) · [D-030](../decisions/D-030-audit-aufrufer-dimension.md) · [D-031](../decisions/D-031-progressive-offenlegung.md) · [D-033](../decisions/D-033-resource-scope-kaskade.md) · [D-039](../decisions/D-039-mcp-server-und-a2a.md)
 
 **v2.2:** [chat-modes](../concepts/chat-modes.md) · [channel](../glossary/channel.md) · [D-043](../decisions/D-043-modus-als-prompt-sektion.md) · [D-044](../decisions/D-044-cache-grenze.md) · [D-045](../decisions/D-045-user-specifications.md)
+
+**v2.3:** [progressive-materialization](../concepts/progressive-materialization.md) · [D-046](../decisions/D-046-agent-entscheidet-verarbeitung.md)

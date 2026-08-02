@@ -13,6 +13,7 @@
 * [OKF-Konformität dieses Bundles](okf-conformance.md) - Wie das Bundle das Open Knowledge Format v0.2 erfüllt — und wo es es bewusst erweitert.
 * [Outbound-Interop — MCP-Server sein und A2A](outbound-interop.md) - MCP-Server sein und A2A-Peer werden: zwei weitere Projektionen derselben Operationsmenge.
 * [Das dreistufige Parametermodell](parameter-modell.md) - Dreistufiges Modell aus normalisiertem Kern, Capability-Flags und Provider-Passthrough.
+* [Progressive Materialisierung](progressive-materialization.md) - Undurchsichtige Inputs zuerst billig beschreiben, die teure Materialisierung wählt der Agent situativ und cachebar.
 * [Progressive Offenlegung — Skills](progressive-disclosure.md) - Skill-Katalog dauerhaft im Prompt, Skill-Körper auf Abruf: Kontext-Expansion als Gegenstück zur Kompaktierung.
 * [Prompt-Assembly-Pipeline](prompt-assembly-pipeline.md) - Wie aus versionierten Instructions und dynamischen Sektionen der tatsächlich gesendete System-Prompt entsteht.
 * [Die Provider-SPI](provider-spi.md) - Die sechs Pflichten, die ein Provider-Adapter erfüllen muss — und nichts darüber hinaus.

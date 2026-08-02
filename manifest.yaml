@@ -2,7 +2,7 @@
 bundle:
   id: bundle:llm-system
   title: "LLM-System von Grund auf — Blueprint, Guide & Wissensbasis"
-  version: 0.6.0
+  version: 0.7.0
   okf_version: "0.2"
   language: de
   license: TBD   # z. B. CC-BY-SA-4.0 für Inhalte
@@ -14,8 +14,9 @@ bundle:
     (eine Operation für UI, Agent, HTTP, MCP, CLI), Skills mit progressiver
     Offenlegung und Agent-Resources mit Scope-Kaskade. Ab Blueprint v2.2 inklusive
     Modi (exklusive Funktionsabschnitte in einem Chat), Cache-Grenze in der Prompt
-    Assembly und User Specifications. Glossar-Lemmata sind englisch, die deutsche
-    Entsprechung steht als `term_de` daneben.
+    Assembly und User Specifications. Ab Blueprint v2.3 inklusive Progressive
+    Materialisierung (Agent entscheidet das Was, Pipeline das Wie). Glossar-Lemmata
+    sind englisch, die deutsche Entsprechung steht als `term_de` daneben.
 
 entrypoints:
   understand: concepts/          # "Ich will verstehen"

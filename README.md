@@ -1,3 +1,14 @@
+---
+id: bundle:readme
+type: reference
+title: Bundle-README
+description: 'Einstieg ins Bundle: drei Lesewege, Wissensarten und Konventionen.'
+maturity: final
+tags: [spezifikation]
+status: stable
+generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
+---
+
 # LLM-System von Grund auf — Knowledge Bundle
 
 Ein self-contained, auditierbares LLM-/Agent-/Chatbot-System — als **verknüpfte Wissensbasis** nach dem Open-Knowledge-Muster: Architektur-Blueprint, geführte Umsetzung, Konzepte, Entscheidungen und Glossar in einem Repository, plattform- und framework-unabhängig.
@@ -36,4 +47,4 @@ Ein self-contained, auditierbares LLM-/Agent-/Chatbot-System — als **verknüpf
 
 ## Status
 
-Ausgearbeitet, Stand Blueprint v2.2: Glossar (37 Begriffe, englische Lemmata mit deutscher Entsprechung in `term_de`), Konzepte (26), Entscheidungen (44 ADRs), Blueprint (16 verlinkte Kapitel inkl. v2.1- und v2.2-Ergänzungen), Guide (10 Schritte + 14 Wahlmodule), Referenz-Artefakt „Funktionskatalog der Chat-Oberfläche“. Format: OKF v0.2. Knoten mit `status: draft` sind definierte Platzhalter mit benannter normativer Quelle. Verbleibende `status: stub`-Dateien (reference/, examples/) sind definierte Platzhalter mit benannter normativer Quelle.
+Ausgearbeitet, Stand Blueprint v2.3: Glossar (37 Begriffe, englische Lemmata mit deutscher Entsprechung in `term_de`), Konzepte (27), Entscheidungen (45 ADRs), Blueprint (16 verlinkte Kapitel inkl. v2.1-/v2.2-/v2.3-Ergänzungen), Guide (10 Schritte + 14 Wahlmodule), Referenz-Artefakt „Funktionskatalog der Chat-Oberfläche“. Format: OKF v0.2. Knoten mit `status: draft` sind definierte Platzhalter mit benannter normativer Quelle. Verbleibende `status: stub`-Dateien (reference/, examples/) sind definierte Platzhalter mit benannter normativer Quelle.

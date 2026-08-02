@@ -13,6 +13,8 @@ relations:
   target: concept:progressive-disclosure
 - predicate: uses
   target: concept:chat-modes
+- predicate: uses
+  target: concept:progressive-materialization
 - predicate: specified_in
   target: blueprint:kap-06
 - predicate: taught_in
@@ -45,5 +47,7 @@ sources:
 **Ein Muster für alle drei Kataloge:** Werkzeuge, [Skills](../glossary/skill.md) und Modi folgen derselben Mechanik — *wenige Einträge vollständig in die Sektion, viele hinter ein Such-Tool* (`tool_search`, `mode_search`). Die Schwelle ist eine Host-Entscheidung, das Muster nicht.
 
 **Deterministische Absicherung:** Ein Audit-Skript, das ungenutzte und redundante Operationen meldet (beratend, nicht blockierend), hält den Katalog über Jahre schlank — dieselbe Philosophie wie die Konformitätsprüfungen des Guides.
+
+**Musterfamilie:** Katalog billig, Materialisierung auf Abruf — dasselbe Prinzip trägt Wissen ([progressive Offenlegung](./progressive-disclosure.md)) und Daten ([Progressive Materialisierung](./progressive-materialization.md)). Hier ist es auf *Fähigkeiten* angewandt.
 
 **Grenzen:** Ein Such-Tool kostet einen zusätzlichen Schritt; es lohnt sich erst ab etwa zwei bis drei Dutzend Tools. Vorher sind Schnitt und Sichtbarkeit die wirksameren Hebel.

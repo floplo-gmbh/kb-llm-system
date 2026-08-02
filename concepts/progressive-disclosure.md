@@ -19,6 +19,8 @@ relations:
   target: guide:modul-w10
 - predicate: uses
   target: concept:chat-modes
+- predicate: uses
+  target: concept:progressive-materialization
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-30 00:00:00+00:00 }
 sources:
@@ -57,5 +59,7 @@ Sichtbarkeit ist damit **nicht** dasselbe wie Scope: die Kaskade regelt, wer *ü
 **Kein `eager`:** Ein Flag „dieser Skill gehört sofort vollständig in den Prompt" wurde erwogen und verworfen — es bricht genau die Zusage dieses Musters und den Pflicht-Check W10.1. Was immer präsent sein muss, ist Modus-Körper, nicht Skill ([D-043](../decisions/D-043-modus-als-prompt-sektion.md)).
 
 **Abgrenzung:** [Instructions](../glossary/instructions.md) gelten *immer* (Identität, Guardrails). Skills gelten *situativ* (Anleitung). [Working Memory](../glossary/working-memory.md) ist *Zustand*, keine Anleitung. Wer das vermischt, bläht entweder den Prompt auf oder verliert Verlässlichkeit.
+
+**Musterfamilie:** Dasselbe Prinzip — billiger Katalog, teure Materialisierung auf Abruf — trägt auch Fähigkeiten ([Tool-Katalog-Skalierung](./tool-catalog-scaling.md)) und Daten ([Progressive Materialisierung](./progressive-materialization.md)). Hier ist es auf *Wissen* angewandt.
 
 **Grenzen:** Ein Skill, den das Modell nie lädt, ist wirkungslos — die Beschreibungen brauchen Pflege und gehören in die Eval-Suite ([D-038](../decisions/D-038-eval-gate-in-ci.md)).
