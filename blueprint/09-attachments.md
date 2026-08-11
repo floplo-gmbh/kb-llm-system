@@ -23,7 +23,7 @@ relations:
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 part_of: blueprint
-source: llm-blueprint.md v2.0.0
+source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 
 ## 9. Input-Pipeline: Attachments & Multimodalität
@@ -39,9 +39,9 @@ Dateien als Input (Chat-Upload, E-Mail-Anhänge bei Background-Agents) und Outpu
 - **LLM-basiertes Preprocessing sind selbst Runs** (eigenes [Topic](../glossary/topic.md), z. B. `attachment_description`) — kein unauditierter LLM-Verbrauch. Deterministische Schritte (pdftotext, ffmpeg) sind keine Runs, nur Verarbeitungsmetadaten am Attachment.
 - **Lazy als Default, eager als Konfigurationsoption** pro [Adapter](../glossary/adapter.md)/[Agent-Definition](../glossary/agent-definition.md): Preprocessing beim ersten Bedarf, nicht beim Upload.
 - **Output-Seite:** Vom Agent/[Tool](../glossary/tool.md) erzeugte Artefakte nutzen dasselbe Attachment-Konzept — referenziert über Message-Part `file` und Event `attachment.created`.
-- **Lifecycle (Retention, Mandanten-Scoping, Verschlüsselung):** Anforderung analog Kap. 5, Umsetzung host-spezifisch (→ Kap. 15, #15).
+- **Lifecycle (Retention, Mandanten-Scoping, Verschlüsselung):** Anforderung analog Kap. 5, Umsetzung host-spezifisch (→ Kap. 16, #15).
 
-#### Ergänzung v2.3 — der Agent entscheidet die Verarbeitung
+**der Agent entscheidet die Verarbeitung**
 
 „Lazy" beantwortet, *wann* verarbeitet wird. Offen blieb, *was* — OCR, Tabellenextraktion, Zusammenfassung, Transkription und Indexierung sind verschiedene Operationen, und welche gebraucht wird, hängt an der Absicht, die zum Upload-Zeitpunkt niemand kennt.
 
@@ -58,7 +58,7 @@ Dateien als Input (Chat-Upload, E-Mail-Anhänge bei Background-Agents) und Outpu
 - **Nativ + Text koexistieren:** nativ ist qualitativ besser, aber teurer (Bild-Tokens in jeder Historien-Runde) und modellgebunden; die Text-Repräsentation ist der stabile Fallback und das Kompaktierungsziel.
 - **Preprocessing-Runs:** Konsequenz aus Prinzip „Alles ist ein [Run](../glossary/run.md)" — Audit-Vollständigkeit schlägt Bequemlichkeit.
 - **Lazy Default:** nie für Uploads zahlen, die nie befragt werden; Eager-Fälle (z. B. Dokumenten-Klassifikation bei Ingest) sind bewusste Opt-ins.
-- **Absicht gehört ins Modell, Technik in die Pipeline (v2.3):** Feste Verarbeitungsketten sind für den Regelfall zu teuer und für den Sonderfall falsch. Die Trennung nach *Wie* und *Was* ist die einzige Schnittstelle, die beide Seiten von Wissen entlastet, das sie nicht haben können.
+- **Absicht gehört ins Modell, Technik in die Pipeline:** Feste Verarbeitungsketten sind für den Regelfall zu teuer und für den Sonderfall falsch. Die Trennung nach *Wie* und *Was* ist die einzige Schnittstelle, die beide Seiten von Wissen entlastet, das sie nicht haben können.
 
 ### Verknüpfte Knoten
 

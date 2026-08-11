@@ -25,7 +25,7 @@ relations:
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 part_of: blueprint
-source: llm-blueprint.md v2.0.0
+source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 
 ## 13. Adapter B: Background-Agents & Orchestrierung
@@ -44,7 +44,7 @@ Agents ohne Chat-UI: Trigger, Monitoring, Orchestrierung, Sub-Agents. Referenzsz
 - Das E-Mail-Beispiel wird als **durchgespieltes Szenario** dokumentiert (Definition → Trigger → [Steps](../glossary/step.md) → Events → Audit). Hinweis: `email_read` trägt `returnsUntrustedContent` (Kap. 6) — externe Mail-Inhalte laufen durch den Daten-Envelope.
 
 
-#### Ergänzung v2.1 — eingehende Interoperabilität
+**eingehende Interoperabilität**
 
 - **Das System ist MCP-Server, nicht nur MCP-Client:** Ein Endpunkt exponiert die freigegebenen [Actions](../glossary/action.md) als MCP-Tools für externe Hosts (Editor-Agents, Desktop-Clients) — mit den Rechten des authentifizierten Nutzers und Katalog-Stufen wie in Kap. 6 ([Outbound-Interop](../concepts/outbound-interop.md), [D-039](../decisions/D-039-mcp-server-und-a2a.md)).
 - **A2A als weiterer Trigger:** Ein fremder [Agent](../glossary/agent.md) beauftragt unsere Runtime in natürlicher Sprache; der Run läuft normal — mit Audit, Limits, Approval und `caller: a2a`. A2A trifft die Runtime, MCP trifft die Tool-Ebene.
@@ -55,14 +55,14 @@ Agents ohne Chat-UI: Trigger, Monitoring, Orchestrierung, Sub-Agents. Referenzsz
 - **Kein interner Scheduler:** Self-contained heißt „keine fremde Observability-Plattform nötig", nicht „alle Infrastruktur nachbauen"; ein Scheduler wäre Duplikat von Host-Bordmitteln.
 - **`skip` als Concurrency-Default:** Für Cron-Szenarien ist ein übersprungener Lauf harmlos, ein parallel doppelt laufender E-Mail-Agent nicht. `queue`/`parallel` bleiben definierte Opt-ins.
 
-- **Interop nur auf Basis der Parität (v2.1):** Ohne eine gemeinsame Operationsschicht wäre jede zusätzliche Oberfläche eine weitere Implementierung derselben Fähigkeiten — genau der Zustand, den D-028 abschafft.
+- **Interop nur auf Basis der Parität:** Ohne eine gemeinsame Operationsschicht wäre jede zusätzliche Oberfläche eine weitere Implementierung derselben Fähigkeiten — genau der Zustand, den D-028 abschafft.
 
 ### Verknüpfte Knoten
 
-**Entscheidungen (Warum so?):** [D-020](../decisions/D-020-kein-interner-scheduler.md) · [D-021](../decisions/D-021-skip-concurrency-default.md)
+**Konzepte (Wie funktioniert es?):** [outbound-interop](../concepts/outbound-interop.md)
+
+**Entscheidungen (Warum so?):** [D-020](../decisions/D-020-kein-interner-scheduler.md) · [D-021](../decisions/D-021-skip-concurrency-default.md) · [D-039](../decisions/D-039-mcp-server-und-a2a.md)
 
 **Begriffe:** [trigger](../glossary/trigger.md)
 
-**Im Guide:** [schritt-10](../guide/schritt-10-autonomer-agent.md)
-
-**v2.1:** [outbound-interop](../concepts/outbound-interop.md) · [D-039](../decisions/D-039-mcp-server-und-a2a.md) · [W12](../guide/module/w12-outbound-interop.md)
+**Im Guide:** [schritt-10](../guide/schritt-10-autonomer-agent.md) · [W12](../guide/module/w12-outbound-interop.md)

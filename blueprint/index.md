@@ -1,6 +1,5 @@
-# Blueprint — Was gilt? (normativ, 16 Kapitel)
+# Blueprint — Kapitel
 
-* [Blueprint — Kapitelübersicht](00-index.md) - Blueprint — Kapitelübersicht
 * [Zielbild & Prinzipien](01-zielbild.md) - Definiert, was das System ist, für wen der Plan gilt und welche nicht verhandelbaren Prinzipien alle Folgeentscheidungen binden.
 * [Glossar](02-glossar.md) - Kanonisches Vokabular.
 * [Schichtenmodell & Modulschnitt](03-schichtenmodell.md) - Definiert die Schichten des Systems, ihre Verantwortlichkeiten und die erlaubten Abhängigkeitsrichtungen (deterministisch prüfbar, z.
@@ -14,6 +13,7 @@
 * [Streaming & Event-Protokoll](11-events-streaming.md) - Transportunabhängiges Event-Protokoll für laufende Runs — konsumiert vom Chat-Frontend, von Agent-Monitoren und vom Logging.
 * [Adapter A: Chat & Generative UI](12-adapter-chat.md) - Der Chat-Adapter: Persistenz, HTTP-Verträge, Message-Parts, Generative UI und Frontend-Anforderungen.
 * [Adapter B: Background-Agents & Orchestrierung](13-adapter-background.md) - Agents ohne Chat-UI: Trigger, Monitoring, Orchestrierung, Sub-Agents.
-* [Vergleich mit dem Feld](14-vergleich.md) - Einordnung gegen Mastra, Vercel AI SDK, Symfony AI und Pydantic AI: was übernommen wird, was bewusst anders gemacht wird — mit Begründung.
-* [Umsetzungs-Checkliste: Technikentscheidungen pro Zielsystem](15-umsetzungs-checkliste.md) - Der Plan ist system-agnostisch — bei jeder Umsetzung (Nuxony, Node.js, anderes) müssen dieselben Technikfragen beantwortet werden.
-* [Gap-Analyse & Migrations-Roadmap (Nuxony)](16-gap-analyse.md) - Mapping des Plans auf das Nuxony-Ist: was bleibt, was wird refaktoriert, was fehlt — priorisiert.
+* [Verbesserungsschleife — Rückmeldung, Triage, Beleg](14-verbesserungsschleife.md) - Der Rückkanal des Systems — wie Fehler an Skills, Modi und Instructions erfasst, belegt, aufgelöst und in eine bessere Version überführt werden.
+* [Vergleich mit dem Feld](15-vergleich.md) - Einordnung gegen Mastra, Vercel AI SDK, Symfony AI und Pydantic AI: was übernommen wird, was bewusst anders gemacht wird — mit Begründung.
+* [Umsetzungs-Checkliste: Technikentscheidungen pro Zielsystem](16-umsetzungs-checkliste.md) - Der Plan ist system-agnostisch — bei jeder Umsetzung (Nuxony, Node.js, anderes) müssen dieselben Technikfragen beantwortet werden.
+* [Gap-Analyse & Migrations-Roadmap (Nuxony)](17-gap-analyse.md) - Mapping des Plans auf das Nuxony-Ist: was bleibt, was wird refaktoriert, was fehlt — priorisiert.

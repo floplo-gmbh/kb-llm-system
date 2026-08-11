@@ -48,7 +48,7 @@ relations:
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-30 00:00:00+00:00 }
 part_of: blueprint
-source: llm-blueprint.md v2.0.0
+source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 
 ## 6. Schicht 2: Tools
@@ -68,7 +68,7 @@ Interne und externe Fähigkeiten, die das LLM aufrufen kann — Registry, Kontex
 - **Standard-Tools-Katalog** (empfohlene Grundausstattung, keine Pflicht): Wissensabfrage/Semantic Recall, Websuche + Web-Fetch (beide `returnsUntrustedContent`), Dateisuche über [Attachments](../glossary/attachment.md), `memory_update` (Kap. 8), `run_agent` (Delegation, Kap. 7), E-Mail lesen (`returnsUntrustedContent`) / senden, Notification an User.
 
 
-#### Ergänzung v2.1 — Actions, Exposure Flags, Katalog-Skalierung
+**Actions, Exposure Flags, Katalog-Skalierung**
 
 - **Herkunft erweitert:** `source: action | internal | mcp`. Der Regelfall ist `action` — die Anwendungsoperation ist die Quelle, das Tool ihre Projektion ([Action-Parität](../concepts/action-parity.md), [D-028](../decisions/D-028-action-paritaet.md)). `internal` bleibt für rein agentenseitige Werkzeuge (z. B. `memory_update`), `mcp` für fremde Server.
 - **Zwei Flag-Familien am Deskriptor**, streng getrennt:
@@ -80,7 +80,7 @@ Interne und externe Fähigkeiten, die das LLM aufrufen kann — Registry, Kontex
 - **Standard-Tools-Katalog erweitert:** `load_skill` (Kap. 10), `view_screen` / `navigate` (Kap. 12), `tool_search`.
 
 
-#### Ergänzung v2.2 — Autorisierung, Katalog-Familien, Modus-Umfang
+**Autorisierung, Katalog-Familien, Modus-Umfang**
 
 - **Invariante, normativ:** *Katalog-Sichtbarkeit ersetzt nie die Autorisierung.* Die Autorisierung ist an **allen** [Channels](../glossary/channel.md) identisch und sitzt in der Operation selbst — sie greift auch für Operationen, die in keinem Katalog stehen. Eine Operation aus einem Katalog zu nehmen ist Aufräumen, kein Schutz.
 - **Die Exposure Flags zerfallen in zwei Familien**, die nicht verwechselt werden dürfen:
@@ -93,12 +93,14 @@ Interne und externe Fähigkeiten, die das LLM aufrufen kann — Registry, Kontex
   effektiv =  agentTool-exponiert
             ∩ AgentDefinition.toolAllowlist
             ∩ (Modus.modeToolAllowlist ?? alles)
+            ∩ (Skill.allowedTools ?? alles)
             \ Modus.modeToolDenylist
   ```
 
-  **Default ist uneingeschränkt** — ein Modus zeigt zunächst alles, was die Agent-Definition erlaubt; beide Listen sind optional. Ein Modus kommt **nie** über die Agent-Definition hinaus. Verengt wird aus Katalog-Hygiene, nie aus Sicherheit.
+  **Default ist uneingeschränkt** — ein Modus zeigt zunächst alles, was die Agent-Definition erlaubt; beide Listen sind optional. Ein Modus kommt **nie** über die Agent-Definition hinaus. Verengt wird aus Katalog-Hygiene, nie aus Sicherheit. **Vierte Ebene:** Ein aktiver [Skill](../glossary/skill.md) kann über `allowed-tools` weiter verengen und **nie** erweitern — er deklariert, er erzwingt nichts ([D-052](../decisions/D-052-allowed-tools-verengt-nur.md)).
 - **Erzwungen, nicht nur versteckt:** Für den Modus-Umfang gilt dieselbe Regel wie für die Allowlist der Agent-Definition (Check 7.5) — nicht enthaltene Tools sind unsichtbar **und nicht ausführbar**.
 - **`tool_search` arbeitet innerhalb des effektiven Umfangs**, nicht global.
+- **Ein Skill ist kein Schutzmechanismus.** `allowed-tools` stammt aus einer Textdatei, die auch von außen kommen kann; ein bösartiger Skill setzt das Feld einfach nicht. Sicherheit entsteht allein daraus, dass der effektive Umfang ein **Schnitt** ist und keine Ebene ihn aufweiten kann.
 - **Standard-Tools erweitert:** `switch_mode` (Kap. 10), `mode_search` (nur bei vielen Modi nötig), `user_specifications_update` (validierender Schreibweg, [D-045](../decisions/D-045-user-specifications.md)).
 
 ### Decision Log
@@ -108,21 +110,17 @@ Interne und externe Fähigkeiten, die das LLM aufrufen kann — Registry, Kontex
 - **Approval in der Runtime statt im Tool:** trennt Policy von Fähigkeit; nachrüstbar ohne Tool-Code.
 - **`returnsUntrustedContent` statt MCP-gebundenem Envelope (Feedback Task 111):** Die ursprüngliche Kopplung des Daten-Envelopes an MCP-Vertrauensstufen war die falsche Achse — ein internes `web_fetch` liefert genauso fremden Inhalt, und selbst das eigene Referenzszenario (E-Mail-Agent, Kap. 13) liest externe Inhalte. Vertrauen ist eine Eigenschaft der Datenquelle, nicht des Transportwegs.
 
-- **Verstecken ist kein Schutz (v2.2):** Die frühere Formulierung, ein Exposure Flag steuere, welche Oberfläche eine Operation „aufrufen darf", vermischte Katalog und Autorisierung. Korrigiert: das Flag steuert das *Angebot*, die Operation die *Erlaubnis*. Der Unterschied ist keine Wortklauberei — er entscheidet, ob ein unberechtigter Direktaufruf abgewiesen wird oder durchgeht.
-- **Eine Formel statt kombinierbarer Listen (v2.2):** Zwei Listen ohne normierte Auswertungsreihenfolge sind ein Rätsel, das man in zwei Jahren nicht mehr auflöst. Deshalb: beide Formen erlaubt, Reihenfolge fest, Monotonie garantiert (ein Modus kann nur innerhalb der Agent-Definition wählen).
+- **Verstecken ist kein Schutz:** Die frühere Formulierung, ein Exposure Flag steuere, welche Oberfläche eine Operation „aufrufen darf", vermischte Katalog und Autorisierung. Korrigiert: das Flag steuert das *Angebot*, die Operation die *Erlaubnis*. Der Unterschied ist keine Wortklauberei — er entscheidet, ob ein unberechtigter Direktaufruf abgewiesen wird oder durchgeht.
+- **Eine Formel statt kombinierbarer Listen:** Zwei Listen ohne normierte Auswertungsreihenfolge sind ein Rätsel, das man in zwei Jahren nicht mehr auflöst. Deshalb: beide Formen erlaubt, Reihenfolge fest, Monotonie garantiert (ein Modus kann nur innerhalb der Agent-Definition wählen).
 
-- **Action-first statt Tool-first (v2.1):** Selbstdeklarierende Tools waren richtig, solange die Host-Anwendung außerhalb des Plans lag. Mit Parität kehrt sich die Richtung um — Tools sind Projektionen, keine eigenständigen Artefakte. Die Code-first-Ableitung des Schemas aus der Signatur bleibt unverändert gültig.
+- **Action-first statt Tool-first:** Selbstdeklarierende Tools waren richtig, solange die Host-Anwendung außerhalb des Plans lag. Mit Parität kehrt sich die Richtung um — Tools sind Projektionen, keine eigenständigen Artefakte. Die Code-first-Ableitung des Schemas aus der Signatur bleibt unverändert gültig.
 
 ### Verknüpfte Knoten
 
-**Konzepte (Wie funktioniert es?):** [untrusted-content-envelope](../concepts/untrusted-content-envelope.md) · [tool-interception](../concepts/tool-interception.md)
+**Konzepte (Wie funktioniert es?):** [action-parity](../concepts/action-parity.md) · [chat-modes](../concepts/chat-modes.md) · [tool-catalog-scaling](../concepts/tool-catalog-scaling.md) · [tool-interception](../concepts/tool-interception.md) · [untrusted-content-envelope](../concepts/untrusted-content-envelope.md)
 
-**Entscheidungen (Warum so?):** [D-016](../decisions/D-016-returns-untrusted-content.md) · [D-017](../decisions/D-017-approval-in-runtime.md) · [D-005](../decisions/D-005-suspended-statt-auto-retry.md)
+**Entscheidungen (Warum so?):** [D-005](../decisions/D-005-suspended-statt-auto-retry.md) · [D-016](../decisions/D-016-returns-untrusted-content.md) · [D-017](../decisions/D-017-approval-in-runtime.md) · [D-029](../decisions/D-029-expositions-flags.md) · [D-034](../decisions/D-034-approval-praedikat.md) · [D-036](../decisions/D-036-output-schema-tool-ebene.md) · [D-043](../decisions/D-043-modus-als-prompt-sektion.md)
 
-**Begriffe:** [tool](../glossary/tool.md) · [semantic-recall](../glossary/semantic-recall.md)
+**Begriffe:** [action](../glossary/action.md) · [channel](../glossary/channel.md) · [exposure-flag](../glossary/exposure-flag.md) · [mode](../glossary/mode.md) · [semantic-recall](../glossary/semantic-recall.md) · [tool](../glossary/tool.md)
 
-**Im Guide:** [schritt-07](../guide/schritt-07-tools-und-loop.md) · [modul-w5](../guide/module/w5-mcp-gateway.md)
-
-**v2.1:** [action-parity](../concepts/action-parity.md) · [tool-catalog-scaling](../concepts/tool-catalog-scaling.md) · [action](../glossary/action.md) · [exposure-flag](../glossary/exposure-flag.md) · [D-029](../decisions/D-029-expositions-flags.md) · [D-034](../decisions/D-034-approval-praedikat.md) · [D-036](../decisions/D-036-output-schema-tool-ebene.md) · [W9](../guide/module/w9-action-paritaet.md)
-
-**v2.2:** [channel](../glossary/channel.md) · [mode](../glossary/mode.md) · [chat-modes](../concepts/chat-modes.md) · [D-043](../decisions/D-043-modus-als-prompt-sektion.md)
+**Im Guide:** [modul-w5](../guide/module/w5-mcp-gateway.md) · [schritt-07](../guide/schritt-07-tools-und-loop.md) · [W9](../guide/module/w9-action-paritaet.md)

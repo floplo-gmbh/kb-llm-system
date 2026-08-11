@@ -21,6 +21,8 @@ relations:
   target: concept:chat-modes
 - predicate: uses
   target: concept:progressive-materialization
+- predicate: decided_in
+  target: decision:D-051-skill-format-offener-standard
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-30 00:00:00+00:00 }
 sources:
@@ -35,19 +37,24 @@ sources:
 
 **Problem:** Ein [Agent](../glossary/agent.md) soll viel wissen (Domänenregeln, [Workflows](../glossary/workflow.md), Formatvorgaben) — aber alles dauerhaft in den [System-Prompt](../glossary/system-prompt.md) zu schreiben, kostet in *jedem* Turn Tokens, verwässert die Aufmerksamkeit des Modells und zwingt in der Praxis zu einem Bot pro Anwendungsfall. Die [Kompaktierung](./context-compaction.md) löst das nicht: Sie ist Kontext-*Reduktion*, hier fehlt Kontext-*Expansion*.
 
-**Mechanismus — zweistufiges Laden:**
+**Mechanismus — dreistufiges Laden:**
 
-1. Jeder [Skill](../glossary/skill.md) ist eine Datei mit Frontmatter (`name`, `description`) und Anleitungs-Körper.
+1. Jeder [Skill](../glossary/skill.md) ist ein **Verzeichnis** mit `SKILL.md` (Frontmatter `name`, `description`, Anleitungs-Körper) und optionalem Beiwerk in `scripts/`, `references/`, `assets/`.
 2. **Dauerhaft im Prompt steht nur der Katalog** — Name und Beschreibung aller verfügbaren Skills, als eigene Sektion der [Prompt Assembly](./prompt-assembly-pipeline.md). Das ist billig und skaliert auf Dutzende Skills.
-3. **Der Körper wird bei Bedarf geladen** — über ein Standard-Tool (`load_skill`) oder eine explizite Nutzer-Anweisung. Das Laden ist ein normaler, auditierter Schritt.
+3. **Der Körper wird bei Bedarf geladen** — über ein Standard-Tool (`load_skill`) oder eine explizite Nutzer-Anweisung. Das Laden ist ein normaler, auditierter Schritt. Richtwert: unter 5000 Tokens.
+4. **Die Beidateien werden einzeln auf Abruf gelesen** — Referenzmaterial und Skripte gehen nie geschlossen in den Kontext. Diese dritte Stufe ist der Grund, warum ein Skill umfangreiches Nachschlagematerial mitbringen darf, ohne den Körper zu sprengen.
+
+Die drei Stufen haben stark verschiedene Budgets: Metadaten ~100 Tokens **je Skill und immer**, Körper einmalig bei Aktivierung, Beidateien nur, wenn der Agent sie tatsächlich braucht.
 
 **Die Beschreibung ist der eigentliche Schaltpunkt:** Sie ist der einzige Text, den das Modell liest, bevor es entscheidet. Sie muss die *Auslösesituation* benennen („wenn der Nutzer eine Projekt-CSV hochlädt"), nicht den Inhalt zusammenfassen.
 
 **Konsequenz fürs Produktdesign — ein Chat statt vieler Bots:** Wenn Wissen und Tool-Sichtbarkeit pro Turn dynamisch aufgelöst werden, braucht es keinen separaten Bot je Anwendungsfall mehr ([D-032](../decisions/D-032-ein-chat-dynamische-aufloesung.md)). Das ist der spürbarste Produktunterschied dieses Musters. Die **gröbere Körnung** dazu ist der [Modus](./chat-modes.md): Skills sind additiv, Modi exklusiv — beides greift ineinander, keines ersetzt das andere.
 
-**Scope-Feld:** Skills können auf Laufzeit-Agent, Entwickler-Agent oder beide beschränkt werden — dieselbe Datei, verschiedene Konsumenten.
+**Scope-Feld:** Skills können auf Laufzeit-Agent, Entwickler-Agent oder beide beschränkt werden — dasselbe Verzeichnis, verschiedene Konsumenten. Weil das Format ein [offener Standard](../reference/agent-skills-format.md) ist, gilt das auch produktübergreifend: derselbe Ordner bedient die Entwickler-KI und dieses System ([D-051](../decisions/D-051-skill-format-offener-standard.md)).
 
-**Zwei unabhängige Achsen (v2.2):** Nicht jeder Skill gehört dem Nutzer, und nicht jeder interne Skill gehört einem [Modus](../glossary/mode.md). Deshalb zwei Felder, nicht eines:
+**Eigene Felder gehören unter `metadata`:** Der Standard lässt außer `name`, `description`, `license`, `allowed-tools`, `metadata` und `compatibility` keine Top-Level-Schlüssel zu — die Achsen und das Scope-Feld dieses Plans stehen deshalb verschachtelt. `allowed-tools` darf den Werkzeugumfang ausschließlich **verengen** ([D-052](../decisions/D-052-allowed-tools-verengt-nur.md)); ein Skill ist eine Textdatei und erzwingt nichts.
+
+**Zwei unabhängige Achsen:** Nicht jeder Skill gehört dem Nutzer, und nicht jeder interne Skill gehört einem [Modus](../glossary/mode.md). Deshalb zwei Felder, nicht eines:
 
 | | `global` (immer verfügbar) | `modus-gebunden` (nur bei aktivem Modus) |
 |---|---|---|

@@ -64,7 +64,7 @@ relations:
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-30 00:00:00+00:00 }
 part_of: blueprint
-source: llm-blueprint.md v2.0.0
+source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 
 ## 7. Schicht 3: Agent-Runtime
@@ -93,13 +93,13 @@ Die chat-freie Loop: LLM-Invocation in Schleife mit Tool-Ausführung, definierte
 **V2:** Parallele Tool-Calls — V1 führt Tool-Calls einer Runde sequenziell in LLM-Reihenfolge aus; V1-Pflicht ist nur, dass Tool-Steps derselben Runde keine künstliche Abhängigkeit außer ihrem Index tragen, sodass `parallelToolCalls: true` später rein additiv ist. Tier-Eskalation als Retry-Strategie (opt-in).
 
 
-#### Ergänzung v2.1 — dynamische Auflösung, Agent-Teams, Parallelität
+**dynamische Auflösung, Agent-Teams, Parallelität**
 
 - **Auflösung pro Turn statt statisch pro Definition:** [Skills](../glossary/skill.md) und Tool-Sichtbarkeit werden situativ aufgelöst; die [Agent-Definition](../glossary/agent-definition.md) beschreibt den *Rahmen* (Identität, Guardrails, Limits, erlaubte Tiers), nicht mehr den Anwendungsfall ([D-032](../decisions/D-032-ein-chat-dynamische-aufloesung.md)). **Statisch bleiben Identität, Guardrails und Limits** — dynamisch ist nur, was der [Agent](../glossary/agent.md) *weiß* und *tun kann*.
 - **[Agent-Teams](../glossary/agent-team.md):** Sub-Agent-Profile (`agents/<slug>.md`, → Kap. 8) sind benannte Delegationsziele mit Rolle, Beschreibung und optionalem Tier — für den Orchestrator wählbar, für Menschen adressierbar. Technisch unverändert Delegation über Tools mit `parentRunId`.
 - **Parallelität ist nicht mehr pauschal V2:** Default sequenziell; Tools mit `parallelSafe: true` (typisch: lesende Operationen) dürfen innerhalb einer Runde nebenläufig laufen. Mutierende Operationen serialisieren weiterhin, die Crash-Recovery bleibt unverändert konservativ ([D-035](../decisions/D-035-parallelitaet-per-flag.md)).
 
-#### Ergänzung v2.2 — Modus-Auflösung
+**Modus-Auflösung**
 
 - **Der aktive [Modus](../glossary/mode.md) ist Teil der Auflösung pro Turn**, eine Stufe grober als Skills: Skills sind additiv, genau ein Modus ist aktiv. Beim Sitzungsstart gilt `defaultModeKey`.
 - **`switch_mode` ist ein gewöhnlicher Tool-Step** — kein Sonderpfad in der Loop, keine eigene Statusmaschine. Danach wird der [System-Prompt](../glossary/system-prompt.md) neu komponiert (Kap. 10); die Historie bleibt unverändert.
@@ -119,18 +119,14 @@ Die chat-freie Loop: LLM-Invocation in Schleife mit Tool-Ausführung, definierte
 - **Keine freie Modellwahl durch das LLM:** Ein Agent, der sich selbst hochstufen kann, sprengt sein eigenes Budget; Modellwahl muss aus der Definition erklärbar bleiben. Delegation über vordefinierte Sub-Agent-Tools erreicht dasselbe sauber.
 - **Reaper diagnostiziert, führt nicht aus:** Recovery-Ausführung gehört in die normale Worker-Infrastruktur (Locks, Nebenläufigkeit, Monitoring inklusive); ein ausführender Reaper wäre ein zweiter, schlechter Worker.
 
-- **Dynamisch ist das Wissen, statisch bleibt die Identität (v2.1):** Ein Agent, dessen Guardrails situativ nachgeladen würden, wäre nicht mehr sicher beschreibbar. Die Grenze verläuft exakt zwischen dem, was er darf (statisch), und dem, was er gerade weiß (dynamisch).
+- **Dynamisch ist das Wissen, statisch bleibt die Identität:** Ein Agent, dessen Guardrails situativ nachgeladen würden, wäre nicht mehr sicher beschreibbar. Die Grenze verläuft exakt zwischen dem, was er darf (statisch), und dem, was er gerade weiß (dynamisch).
 
 ### Verknüpfte Knoten
 
-**Konzepte (Wie funktioniert es?):** [write-before-execute](../concepts/write-before-execute.md) · [step-state-machine](../concepts/step-state-machine.md) · [suspend-resume](../concepts/suspend-resume.md) · [cooperative-cancellation](../concepts/cooperative-cancellation.md) · [reaper-pattern](../concepts/reaper-pattern.md) · [sub-agent-delegation](../concepts/sub-agent-delegation.md) · [declarative-agent-seeding](../concepts/declarative-agent-seeding.md)
+**Konzepte (Wie funktioniert es?):** [chat-modes](../concepts/chat-modes.md) · [cooperative-cancellation](../concepts/cooperative-cancellation.md) · [declarative-agent-seeding](../concepts/declarative-agent-seeding.md) · [reaper-pattern](../concepts/reaper-pattern.md) · [step-state-machine](../concepts/step-state-machine.md) · [sub-agent-delegation](../concepts/sub-agent-delegation.md) · [suspend-resume](../concepts/suspend-resume.md) · [write-before-execute](../concepts/write-before-execute.md)
 
-**Entscheidungen (Warum so?):** [D-005](../decisions/D-005-suspended-statt-auto-retry.md) · [D-006](../decisions/D-006-kompaktierung-artefakte-persistieren.md) · [D-007](../decisions/D-007-limits-als-failed.md) · [D-008](../decisions/D-008-cancellation-kooperativ.md) · [D-009](../decisions/D-009-write-before-execute.md) · [D-010](../decisions/D-010-suspend-in-v1.md) · [D-011](../decisions/D-011-datei-db-seeding.md) · [D-012](../decisions/D-012-keine-freie-modellwahl.md) · [D-013](../decisions/D-013-reaper-diagnostiziert.md) · [D-014](../decisions/D-014-loop-ownership.md)
+**Entscheidungen (Warum so?):** [D-005](../decisions/D-005-suspended-statt-auto-retry.md) · [D-006](../decisions/D-006-kompaktierung-artefakte-persistieren.md) · [D-007](../decisions/D-007-limits-als-failed.md) · [D-008](../decisions/D-008-cancellation-kooperativ.md) · [D-009](../decisions/D-009-write-before-execute.md) · [D-010](../decisions/D-010-suspend-in-v1.md) · [D-011](../decisions/D-011-datei-db-seeding.md) · [D-012](../decisions/D-012-keine-freie-modellwahl.md) · [D-013](../decisions/D-013-reaper-diagnostiziert.md) · [D-014](../decisions/D-014-loop-ownership.md) · [D-032](../decisions/D-032-ein-chat-dynamische-aufloesung.md) · [D-035](../decisions/D-035-parallelitaet-per-flag.md) · [D-043](../decisions/D-043-modus-als-prompt-sektion.md)
 
-**Begriffe:** [step](../glossary/step.md) · [run-state](../glossary/run-state.md)
+**Begriffe:** [agent-team](../glossary/agent-team.md) · [mode](../glossary/mode.md) · [run-state](../glossary/run-state.md) · [step](../glossary/step.md)
 
 **Im Guide:** [schritt-07](../guide/schritt-07-tools-und-loop.md) · [schritt-08](../guide/schritt-08-robustheit.md) · [schritt-09](../guide/schritt-09-mensch-in-der-schleife.md)
-
-**v2.1:** [agent-team](../glossary/agent-team.md) · [D-032](../decisions/D-032-ein-chat-dynamische-aufloesung.md) · [D-035](../decisions/D-035-parallelitaet-per-flag.md)
-
-**v2.2:** [chat-modes](../concepts/chat-modes.md) · [mode](../glossary/mode.md) · [D-043](../decisions/D-043-modus-als-prompt-sektion.md)

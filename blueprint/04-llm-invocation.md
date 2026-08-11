@@ -39,7 +39,7 @@ relations:
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 part_of: blueprint
-source: llm-blueprint.md v2.0.0
+source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 
 ## 4. Schicht 1: LLM-Invocation
@@ -71,7 +71,7 @@ Die eine fundamentale Funktion des Systems: Input an ein LLM, Output zurück —
 
 ### Verknüpfte Knoten
 
-**Konzepte (Wie funktioniert es?):** [parameter-modell](../concepts/parameter-modell.md) · [provider-spi](../concepts/provider-spi.md) · [json-schema-strategiekette](../concepts/json-schema-strategiekette.md)
+**Konzepte (Wie funktioniert es?):** [json-schema-strategiekette](../concepts/json-schema-strategiekette.md) · [parameter-modell](../concepts/parameter-modell.md) · [provider-spi](../concepts/provider-spi.md)
 
 **Entscheidungen (Warum so?):** [D-001](../decisions/D-001-audit-im-vertrag.md) · [D-003](../decisions/D-003-thinking-normalisiert.md) · [D-004](../decisions/D-004-schema-strategiekette.md) · [D-014](../decisions/D-014-loop-ownership.md)
 

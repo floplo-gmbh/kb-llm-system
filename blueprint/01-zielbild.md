@@ -24,7 +24,7 @@ relations:
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 part_of: blueprint
-source: llm-blueprint.md v2.0.0
+source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 
 ## 1. Zielbild & Prinzipien
@@ -37,13 +37,13 @@ Definiert, was das System ist, für wen der Plan gilt und welche nicht verhandel
 - **Auditierbar by default:** Jeder LLM-Aufruf hinterlässt eine vollständige, replay-fähige Spur — Request-Payload exakt wie gesendet.
 - **Alles ist ein Run:** Chat-Nachricht, Klassifikations-Job, Cron-Agent — derselbe Ausführungs- und Audit-Pfad. Chat ist ein [Adapter](../glossary/adapter.md), kein Sonderfall. *„Alles ist ein Run" heißt jedoch nicht „alles ist eine Loop"* — Single-Invocation-Runs brauchen keine Step-Maschinerie (→ Kap. 5/7).
 - **Plan ist system-agnostisch:** Nuxony (PHP/Symfony + Nuxt) ist Inspirationsquelle und erster Anwendungsfall, nicht Vorlage. Der Plan muss auch auf Node.js- oder andere Stacks anwendbar sein.
-- **Migrationsfreundlichkeit als Constraint:** Wo eine Umsetzung vom Plan abweicht, wird die Abweichung explizit dokumentiert (→ Kap. 16).
+- **Migrationsfreundlichkeit als Constraint:** Wo eine Umsetzung vom Plan abweicht, wird die Abweichung explizit dokumentiert (→ Kap. 17).
 - **OSI-Konformität** für alle vorausgesetzten Komponenten.
 - **Zielgruppe:** primär Architektur-Referenz für die Anwendung auf eigene und fremde Systeme; so geschrieben, dass Kapitel als Content-Grundlage (Blog/Serie) extrahierbar sind — ohne didaktische Kompromisse im Dokument selbst.
 - **Nicht-Ziele:** Multi-Tenant-Billing (Kostendaten liegen vor, Abrechnung ist Host-Sache), Fine-Tuning/Modell-Hosting, RAG-/Knowledge-Interna (= [Tools](../glossary/tool.md), Kap. 6), Evals-/Testing-Framework (V2-Kandidat), volle Workflow-Engine (V2, Schnittstelle in Kap. 3/13 definiert), UI-Framework-Spezifika.
 
 
-#### Ergänzung v2.1 — Agent-/Menschen-Parität
+**Agent-/Menschen-Parität**
 
 - **Der [Agent](../glossary/agent.md) kann, was der Mensch kann:** Fähigkeiten der Anwendung werden **einmal** definiert und von allen Oberflächen konsumiert — UI, Agent, HTTP, MCP, CLI ([Action-Parität](../concepts/action-parity.md), [D-028](../decisions/D-028-action-paritaet.md)). Der Plan gibt damit Existenz und Vertrag einer Anwendungs-Operationsschicht vor, ohne ihre Implementierung vorzuschreiben; er bleibt system-agnostisch.
 - **Sichtbarkeit ist getrennt von Fähigkeit:** Parität heißt gleiche *Möglichkeit*, nicht gleiche *Sichtbarkeit* — geregelt über [Exposure Flags](../glossary/exposure-flag.md) ([D-029](../decisions/D-029-expositions-flags.md)).
@@ -53,14 +53,14 @@ Definiert, was das System ist, für wen der Plan gilt und welche nicht verhandel
 ### Decision Log
 - **Referenz vor Didaktik:** Ein Dokument, das beides gleichzeitig sein will, wird beides schlecht; Extraktion für Content ist der bessere Weg als Vereinfachung an der Quelle.
 
-- **Parität als Prinzip statt als Feature (v2.1):** Getrennt gebaute Agent- und Anwendungsfähigkeiten driften unweigerlich auseinander; die Trennung ist die Ursache, nicht das Symptom. Deshalb steht sie bei den Prinzipien.
+- **Parität als Prinzip statt als Feature:** Getrennt gebaute Agent- und Anwendungsfähigkeiten driften unweigerlich auseinander; die Trennung ist die Ursache, nicht das Symptom. Deshalb steht sie bei den Prinzipien.
 
 ### Verknüpfte Knoten
 
-**Entscheidungen (Warum so?):** [D-022](../decisions/D-022-single-invocation-runs.md)
+**Konzepte (Wie funktioniert es?):** [action-parity](../concepts/action-parity.md)
+
+**Entscheidungen (Warum so?):** [D-022](../decisions/D-022-single-invocation-runs.md) · [D-028](../decisions/D-028-action-paritaet.md) · [D-038](../decisions/D-038-eval-gate-in-ci.md)
 
 **Begriffe:** [run](../glossary/run.md)
 
 **Im Guide:** [schritt-01](../guide/schritt-01-der-eine-call.md)
-
-**v2.1:** [action-parity](../concepts/action-parity.md) · [D-028](../decisions/D-028-action-paritaet.md) · [D-038](../decisions/D-038-eval-gate-in-ci.md)

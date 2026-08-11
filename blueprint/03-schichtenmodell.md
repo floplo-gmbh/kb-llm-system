@@ -22,7 +22,7 @@ relations:
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 part_of: blueprint
-source: llm-blueprint.md v2.0.0
+source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 
 ## 3. Schichtenmodell & Modulschnitt
@@ -49,7 +49,7 @@ SK  Shared Kernel       (Event-Envelope, Event-Bus-Vertrag, Basistypen)
 - **Tool-Interception generisch in L2**, Generative-UI-Semantik (`render_*`, `ui.*`) definiert der Chat-Adapter in L4. L2 bleibt chat-frei.
 
 
-#### Ergänzung v2.1 — die Operationsschicht (L2a)
+**die Operationsschicht (L2a)**
 
 - Zwischen L2 (Tools) und der Host-Anwendung liegt die **Action-/Operationsschicht**: die Menge der Anwendungsoperationen mit Schema, Verhaltens- und [Exposure Flags](../glossary/exposure-flag.md). Die Tool-Registry (L2) **projiziert** daraus die Tool-Liste; sie erfindet keine Fähigkeiten mehr ([Action-Parität](../concepts/action-parity.md)).
 - Abhängigkeitsrichtung bleibt gewahrt: Die Operationsschicht kennt L1 (für eigene LLM-Aufrufe), aber nie die Runtime. Die Runtime kennt Tools, nicht [Actions](../glossary/action.md).
@@ -63,10 +63,8 @@ SK  Shared Kernel       (Event-Envelope, Event-Bus-Vertrag, Basistypen)
 
 ### Verknüpfte Knoten
 
-**Konzepte (Wie funktioniert es?):** [event-routing-policy](../concepts/event-routing-policy.md)
+**Konzepte (Wie funktioniert es?):** [action-parity](../concepts/action-parity.md) · [event-routing-policy](../concepts/event-routing-policy.md) · [outbound-interop](../concepts/outbound-interop.md)
 
 **Entscheidungen (Warum so?):** [D-025](../decisions/D-025-events-als-querschnitt.md)
 
 **Begriffe:** [adapter](../glossary/adapter.md)
-
-**v2.1:** [action-parity](../concepts/action-parity.md) · [outbound-interop](../concepts/outbound-interop.md)

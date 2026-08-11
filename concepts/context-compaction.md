@@ -33,7 +33,7 @@ generated: { by: claude/opus-5, at: 2026-07-30 00:00:00+00:00 }
 
 **Audit-Kohärenz by design:** Der Payload-Writer persistiert den *tatsächlich gesendeten* (kompaktierten) Kontext; die Artefakte erklären dessen Entstehung.
 
-**Aufgabenfortschritt ist eine Schutzzone dem Sinn nach (v2.2):** [Modi](./chat-modes.md) sind zustandslos — wie weit ein Vorgang gediehen ist, steht ausschließlich im Verlauf. Eine Zusammenfassung, die „vier Rechnungsposten sind erfasst" verliert, lässt den Agenten von vorn anfangen; der Nutzer erlebt das als Aussetzer. Wer Prozesswissen in [Modi](../glossary/mode.md) legt, muss die Kompaktierung deshalb so führen, dass Aufgabenfortschritt erhalten bleibt — als ausdrückliche Vorgabe an den `HistoryCompactor`, nicht als Hoffnung.
+**Aufgabenfortschritt ist eine Schutzzone dem Sinn nach:** [Modi](./chat-modes.md) sind zustandslos — wie weit ein Vorgang gediehen ist, steht ausschließlich im Verlauf. Eine Zusammenfassung, die „vier Rechnungsposten sind erfasst" verliert, lässt den Agenten von vorn anfangen; der Nutzer erlebt das als Aussetzer. Wer Prozesswissen in [Modi](../glossary/mode.md) legt, muss die Kompaktierung deshalb so führen, dass Aufgabenfortschritt erhalten bleibt — als ausdrückliche Vorgabe an den `HistoryCompactor`, nicht als Hoffnung.
 
 **Der Modus-Wechsel ist ein natürlicher Kompaktierungspunkt:** Ohnehin wird der Kontext gewechselt, also ist es der günstigste Moment, den Fortschritt bewusst festzuschreiben statt ihn später zu rekonstruieren. Was dabei **nicht** angetastet wird, sind die bestehenden Schutzzonen — der System-Prompt und damit auch der Modus-Körper selbst.
 

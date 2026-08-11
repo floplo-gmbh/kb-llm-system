@@ -1,6 +1,6 @@
 # Guide — Hauptpfad
 
-* [Serien-Übersicht — LLM-System von Grund auf](00-uebersicht.md) - Inhaltsverzeichnis des Wegs: zehn Hauptschritte, vierzehn Wahlmodule, Abhängigkeitsgraph und Konzeptverteilung.
+* [Serien-Übersicht — LLM-System von Grund auf](00-uebersicht.md) - Inhaltsverzeichnis des Wegs: zehn Hauptschritte, sechzehn Wahlmodule, Abhängigkeitsgraph und Konzeptverteilung.
 * [Schritt 1 — Der eine Call](schritt-01-der-eine-call.md) - Eine Funktion als einziger Weg zum LLM — rohes HTTP, Pflicht-auditContext, Provider-Adapter.
 * [Schritt 2 — Nichts geht verloren — Audit](schritt-02-audit.md) - Run und Call mit byte-exakten Payloads: aus der Logzeile wird eine nachlesbare Spur.
 * [Schritt 3 — Modelle, Fehler & Geld](schritt-03-modelle-fehler-geld.md) - Modellkatalog, zweiter Provider samt SPI, Retry-Wrapper und Kosten in Euro pro Call.
@@ -29,3 +29,5 @@
 * [W12 — Outbound-Interop — MCP-Server & A2A](module/w12-outbound-interop.md) - MCP-Server-Endpunkt und A2A-Eingang auf Basis der Action-Parität.
 * [W13 — UI-Kontext & Agent-Oberflächen](module/w13-agent-oberflaechen.md) - Angedockt oder Vollbild, view_screen und navigate, selektive Modellwahl.
 * [W14 — Chat-Produktoberfläche](module/w14-chat-produktoberflaeche.md) - Auswahlmodul für den Funktionsumfang der Chat-Oberfläche inklusive Run-Inspector.
+* [W15 — Runs mit der Entwickler-KI analysieren](module/w15-run-analyse.md) - Die Audit-Kette agent-erreichbar machen — Selektoren, Kennzahlen, Kanal, und die Cache-Wirkung messbar statt vermutet.
+* [W16 — Die Verbesserungsschleife bauen](module/w16-verbesserungsschleife.md) - Rückmeldungen belegt erfassen, zu Mustern verdichten, mit einem Eval-Szenario belegen und mit Begründung auflösen.

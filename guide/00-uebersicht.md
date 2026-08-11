@@ -2,7 +2,7 @@
 id: guide:uebersicht
 type: guide
 title: Serien-Übersicht — LLM-System von Grund auf
-description: 'Inhaltsverzeichnis des Wegs: zehn Hauptschritte, vierzehn Wahlmodule,
+description: 'Inhaltsverzeichnis des Wegs: zehn Hauptschritte, sechzehn Wahlmodule,
   Abhängigkeitsgraph und Konzeptverteilung.'
 version: 1.0.0
 maturity: final
@@ -10,7 +10,7 @@ tags: [anleitung]
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 serie: LLM-System von Grund auf
-blueprint: llm-blueprint.md (v2.0)
+blueprint: llm-blueprint.md (v2.5)
 ---
 
 # LLM-System von Grund auf — die Übersicht
@@ -58,6 +58,8 @@ Diese Serie baut das System aus dem [Architektur-Blueprint](../blueprint/00-inde
 | **W12 — Outbound-Interop (MCP-Server & A2A)** | W9 | Fremde Hosts rufen deine [Actions](../glossary/action.md); fremde Agenten beauftragen deine Runtime. |
 | **W13 — UI-Kontext & Agent-Oberflächen** | Schritt 6 | Angedockt vs. Vollbild, `view_screen`/`navigate`, Selektions-Übergabe, selektive Modellwahl. |
 | **W14 — Chat-Produktoberfläche** | Schritt 6 | Auswahlmodul: Chat-Verwaltung, **[Run-Inspector](../glossary/run-inspector.md)** (3 Stufen), Steuerung, Betriebsmeldungen — Funktionen einzeln wählbar anhand des [Funktionskatalogs](../reference/chat-feature-katalog.md). |
+| **W15 — Runs mit der Entwickler-KI analysieren** | Schritt 3 | Cache-Klassen und Kostenabgleich im [Call](../glossary/call.md), strukturierte Leseausgabe mit stabilen Selektoren, abgeleitete Kennzahlen statt Rohpayloads, Präfix-Drift als CI-Test. |
+| **W16 — Die Verbesserungsschleife bauen** | W10 | Rückmeldungen belegt erfassen (Resource + Version + `runId`), zu Mustern verdichten, mit einem Eval-Szenario belegen, mit Begründung auflösen. |
 
 ## Abhängigkeitsgraph
 
@@ -78,6 +80,8 @@ flowchart LR
   W9 -.-> W12[W12 Outbound-Interop]
   S6 -.-> W13[W13 UI-Kontext & Oberflächen]
   S6 -.-> W14[W14 Chat-Produktoberfläche]
+  S3 -.-> W15[W15 Run-Analyse]
+  W10 -.-> W16[W16 Verbesserungsschleife]
   W2 -.->|empfohlen vor| S10
 ```
 

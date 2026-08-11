@@ -44,7 +44,7 @@ blueprint-kapitel: <Kap.-Nummern>
 
 ## 7. Stack-Entscheidungen
 
-<Die Fragen aus der Umsetzungs-Checkliste (Blueprint Kap. 15), die dieser Schritt erstmals aufwirft — als Tabelle: Checklisten-# | Frage | worauf es bei der Antwort ankommt. Der Leser beantwortet sie für seinen Stack, bevor er baut.>
+<Die Fragen aus der Umsetzungs-Checkliste (Blueprint Kap. 16), die dieser Schritt erstmals aufwirft — als Tabelle: Checklisten-# | Frage | worauf es bei der Antwort ankommt. Der Leser beantwortet sie für seinen Stack, bevor er baut.>
 
 ## 8. Definition of Done — der manuelle Beweis
 

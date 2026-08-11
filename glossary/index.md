@@ -1,4 +1,4 @@
-# Begriffe — Was ist X?
+# Glossar — Was bedeutet X?
 
 * [Action](action.md) - Eine Operation der Host-Anwendung mit Namen, Eingabe-Schema und einer Implementierung — definiert einmal, konsumiert von mehreren Channels: UI, Agent (als Tool), HTTP, MCP, CLI.
 * [Adapter](adapter.md) - Ein Konsument der Agent-Runtime: Chat, Background/Cron, Orchestrator, CLI.
@@ -22,11 +22,12 @@
 * [Payload](payload.md) - Der Request-/Response-Körper im Wire-Format, unverändert und byte-exakt persistiert (D-002).
 * [Pricing](pricing.md) - Zeitlich versionierte Preiszeile pro Modell (Input-/Output-Preis pro Million Tokens, validFrom).
 * [Provider](provider.md) - Anbieter eines LLM-Endpunkts (Anthropic, Mistral, OpenRouter, …).
+* [Resource Feedback](resource-feedback.md) - Eine belegte Meldung, dass eine Agent-Resource in einer bestimmten Version im Betrieb nicht getragen hat.
 * [Run-Inspector](run-inspector.md) - Die Ansicht der Audit-Kette am Ort der Antwort — aufrufbar direkt an einer Chat-Nachricht statt in einer separaten Betreiber-Oberfläche.
 * [Run State](run-state.md) - Der technische Ausführungszustand eines Runs: seine Steps, Artefakte und Statusmaschine.
 * [Run](run.md) - Ein logischer Vorgang mit Topic (warum existiert er), Subject (womit hängt er fachlich zusammen), Status und Token-/Kostensummen.
 * [Semantic Recall](semantic-recall.md) - Das Wiederfinden relevanter älterer Informationen per Embedding-Suche — im Kern RAG über die eigene Historie.
-* [Skill](skill.md) - Eine abrufbare Wissenseinheit für den Agenten: eine Markdown-Datei mit Frontmatter (name, description) und einem Anleitungs-Körper.
+* [Skill](skill.md) - Eine abrufbare Wissenseinheit für den Agenten: ein Verzeichnis mit einer SKILL.md (Frontmatter name/description plus Anleitungs-Körper) und optionalem Beiwerk.
 * [Step](step.md) - Die atomare Einheit der Agent-Loop und zugleich die Resume-Grenze: Ein Step ist entweder ein *LLM-Step* (eine Invocation samt Ergebnis) oder ein *Tool-Step* (eine Tool-Ausführung samt Ergebn…
 * [Subject](subject.md) - Polymorphe Verknüpfung an einem Run: *womit* hängt er fachlich zusammen (subjectType + subjectId, z.
 * [System-Prompt](system-prompt.md) - Das komponierte Endergebnis der Prompt-Assembly-Pipeline: Instructions + dynamische Sektionen (Tool-/UI-Doku, Memory-Auszug, Laufzeitkontext) + optionale Overrides.

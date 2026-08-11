@@ -2,7 +2,7 @@
 bundle:
   id: bundle:llm-system
   title: "LLM-System von Grund auf — Blueprint, Guide & Wissensbasis"
-  version: 0.7.0
+  version: 0.11.0
   okf_version: "0.2"
   language: de
   license: TBD   # z. B. CC-BY-SA-4.0 für Inhalte
@@ -15,7 +15,13 @@ bundle:
     Offenlegung und Agent-Resources mit Scope-Kaskade. Ab Blueprint v2.2 inklusive
     Modi (exklusive Funktionsabschnitte in einem Chat), Cache-Grenze in der Prompt
     Assembly und User Specifications. Ab Blueprint v2.3 inklusive Progressive
-    Materialisierung (Agent entscheidet das Was, Pipeline das Wie). Glossar-Lemmata
+    Materialisierung (Agent entscheidet das Was, Pipeline das Wie). Ab Blueprint v2.4
+    inklusive Cache-Klassen und Kostenabgleich im Audit sowie einer agent-konsumierbaren
+    Leseschnittstelle auf die Audit-Kette (Entwickler-KI als zweiter Konsument). Ab
+    Blueprint v2.5 folgt das Skill-Format dem offenen Agent-Skills-Standard
+    (Verzeichnis statt Datei, drei Ladestufen, eigene Felder unter metadata). Ab Blueprint
+    v2.6 mit Verbesserungsschleife: belegte Rückmeldungen auf Agent-Resource plus Version,
+    Auflösung statt Löschung. Glossar-Lemmata
     sind englisch, die deutsche Entsprechung steht als `term_de` daneben.
 
 entrypoints:

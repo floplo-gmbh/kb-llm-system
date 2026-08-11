@@ -45,3 +45,11 @@
 * [Cache-Grenze im System-Prompt — stabil vor volatil](D-044-cache-grenze.md) - Cache-Grenze im System-Prompt — stabil vor volatil
 * [User Specifications als eigene Sektion — Instructions sind nicht überschreibbar](D-045-user-specifications.md) - User Specifications als eigene Sektion — Instructions sind nicht überschreibbar
 * [Der Agent entscheidet die Verarbeitung, die Pipeline die Einspeisung](D-046-agent-entscheidet-verarbeitung.md) - Der Agent entscheidet die Verarbeitung, die Pipeline die Einspeisung
+* [Audit-Leseschnittstelle ist agent-konsumierbar — Actions statt Extraprogramm](D-047-audit-leseschnittstelle-agent.md) - Audit-Leseschnittstelle ist agent-konsumierbar — Actions statt Extraprogramm
+* [Abgeleitete Kennzahlen als Default, Rohpayload als eigene Operation](D-048-abgeleitete-kennzahlen-default.md) - Abgeleitete Kennzahlen als Default, Rohpayload als eigene Operation
+* [Cache-Klassen im Call statt Token-Summen](D-049-cache-klassen-im-call.md) - Cache-Klassen im Call statt Token-Summen
+* [Berechnete und gemeldete Kosten getrennt führen — die Abweichung ist die Kennzahl](D-050-kostenabgleich-provider.md) - Berechnete und gemeldete Kosten getrennt führen — die Abweichung ist die Kennzahl
+* [Skill-Format ist der offene Standard; eigene Felder ausschliesslich unter metadata](D-051-skill-format-offener-standard.md) - Skill-Format ist der offene Standard; eigene Felder ausschliesslich unter metadata
+* [allowed-tools eines Skills verengt, erweitert nie — und erzwingt nichts](D-052-allowed-tools-verengt-nur.md) - allowed-tools eines Skills verengt, erweitert nie — und erzwingt nichts
+* [Rückmeldung ist eine Action auf Resource plus Version](D-053-feedback-als-action.md) - Rückmeldung ist eine Action auf Resource plus Version
+* [Meldungen werden aufgelöst, nicht gelöscht](D-054-aufloesung-statt-loeschung.md) - Meldungen werden aufgelöst, nicht gelöscht

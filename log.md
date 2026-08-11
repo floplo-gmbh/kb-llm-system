@@ -1,8 +1,50 @@
 # Änderungshistorie
 
+## 2026-08-09
+
+**Blueprint v2.6 — der Rückkanal**
+
+* **Creation**: Neues **Kapitel 14 — Verbesserungsschleife: Rückmeldung, Triage, Beleg**. Kapitel 4–13 beschreiben, wie Wissen in den Agenten hineinkommt; dieses beschreibt, wie es besser wird. Platziert nach den Adaptern, weil die Schleife die Oberflächen braucht, über die gemeldet wird. Vergleich, Umsetzungs-Checkliste und Gap-Analyse sind auf 15–17 gerückt; alle Kapitel-IDs, Dateilinks und Prosa-Verweise wurden mitgezogen (`log.md` bewusst nicht — ein Changelog beschreibt, was damals galt).
+* **Creation**: [Verbesserungsschleife](concepts/improvement-loop.md), Begriff [Resource Feedback](glossary/resource-feedback.md), Wahlmodul [W16](guide/module/w16-verbesserungsschleife.md) mit 14 Konformitätsprüfungen.
+* **Creation**: [D-053](decisions/D-053-feedback-als-action.md) — Rückmeldung ist **eine** Action mit drei Expositionen; Ziel ist Agent-Resource **plus Version**, Beleg ist der `runId`. Ohne Versionsbindung altert eine Meldung nicht mit ihrem Gegenstand; ohne `runId` ist sie eine Meinung. Selbsteinschätzung im laufenden Turn ist ausdrücklich kein Meldeweg — Frustrationssignale werden aus dem Verlauf abgeleitet.
+* **Creation**: [D-054](decisions/D-054-aufloesung-statt-loeschung.md) — Meldungen werden aufgelöst, nicht gelöscht. Zustand und Begründung sind Pflicht, auch beim Verwerfen: eine gelöschte Meldung ist von einer nie erfassten nicht zu unterscheiden.
+* **Creation**: Entity `AgentResourceFeedback` (Block 4, Modul Agent). Kein Cluster-Entity — Muster sind eine Abfrage über `(resourcePath, resourceVersion, category)`.
+* **Update**: Checkliste um #38–#43 (Aufbewahrung, Evidenz-Strategie, Sichtbarkeit, Triage, Kategorien, Berechtigungen) auf 43 lückenlose Punkte; Kapitel 8 und W10 mit Gegenreferenz auf den Rückkanal; Guide-Übersicht um W16.
+
+## 2026-08-08
+
+**Konsolidierung — die Kapitel beschreiben den gültigen Stand, nicht ihre Entstehung**
+
+* **Update**: Alle 16 Blueprint-Kapitel konsolidiert. Die 28 angehängten „Ergänzung vX"-Blöcke sind in den Abschnitt `Festgelegt` eingearbeitet, Inline-Versionsmarker aus dem normativen Text entfernt, `Verknüpfte Knoten` thematisch statt chronologisch gruppiert (Konzepte · Entscheidungen · Begriffe · Referenz · Im Guide).
+* **Update**: Kapitel 5 und 10 von Hand neu gegliedert, weil sie am stärksten gewachsen waren. In Kapitel 10 stand die Sektionsreihenfolge aus v2.0 und v2.1 noch **vor** der gültigen Fassung, ausdrücklich als überholt markiert — beide Fassungen sind entfernt. Kapitel 5 ist jetzt nach Sachthemen gegliedert (Kette · Payloads · Kosten · Leseseite · Autorisierung).
+* **Update**: `ActionExecution` als Zeile ins logische Datenmodell aufgenommen statt nur in der Prosa; die Enum-Werte von `modeSwitch` stehen wieder am `AgentDefinition`-Eintrag.
+* **Update**: Kapitel 15 ist wieder **eine** Checkliste mit 37 lückenlos nummerierten Punkten statt fünf angewachsener Tabellen.
+* **Creation**: Prüfung **B8** in `scripts/check_bundle.py` — Blueprint-Kapitel dürfen keine „Ergänzung vX"-Blöcke, keine Inline-Versionsmarker und keinen als überholt markierten Text enthalten. H1-Überschriften und Frontmatter sind ausgenommen, damit die Planversion weiter genannt werden darf. Gegen einen absichtlich eingefügten Block getestet.
+* **Hinweis**: Die Chronologie steht in dieser Datei, die Begründungen in `decisions/` — die Kapitel brauchen sie nicht zu wiederholen.
+
+**Blueprint v2.5 — Skill-Format als offener Standard**
+
+* **Creation**: Referenz [Agent Skills — Format](reference/agent-skills-format.md) — Verzeichnislayout, erlaubte Frontmatter-Schlüssel, harte Constraints und die drei Ladestufen des offenen Standards; mit `stale_after`, weil das Ökosystem schnell wächst.
+* **Creation**: [D-051](decisions/D-051-skill-format-offener-standard.md) — das Skill-Format ist der offene Standard, nicht ein eigenes. Bundle-eigene Angaben (`visibility`, `binding`, `modeKey`, `scope`) liegen unter `metadata`, weil der Standard zusätzliche Top-Level-Schlüssel zurückweist. Ein Skill-Verzeichnis ist ein **Pfadpräfix** über mehreren [Agent-Resources](glossary/agent-resource.md); `AgentResource` bleibt unverändert.
+* **Creation**: [D-052](decisions/D-052-allowed-tools-verengt-nur.md) — `allowed-tools` wird als **vierte** Verengungsebene in die Formel aus Kap. 6 aufgenommen und kann den Werkzeugumfang nie erweitern. Fremde Skills sind zugelassen; die Verantwortung liegt beim Installierenden, was auf Organisations-Scope ausdrücklich nicht mehr trägt (Checkliste #37).
+* **Update**: [Skill](glossary/skill.md) und [Progressive Offenlegung](concepts/progressive-disclosure.md) korrigiert — ein [Skill](glossary/skill.md) ist ein Verzeichnis, nicht eine Datei, und das Laden hat **drei** Stufen statt zwei: Metadaten immer, Körper bei Aktivierung, Beidateien auf Abruf.
+* **Update**: Kapitel 6 (Formel um `Skill.allowedTools` erweitert, plus die Klarstellung, dass ein Skill deklariert und nichts erzwingt), Kapitel 8 (Skill-Verzeichnis als Pfadpräfix), Kapitel 10 (Ergänzung v2.5), Kapitel 15 (Checklistenpunkt 37), [W10](guide/module/w10-skills.md) um Format-Check und vier Pflichtprüfungen W10.18–W10.21.
+
+## 2026-08-07
+
+**Blueprint v2.4 — Kostenwahrheit und agent-erreichbares Audit**
+
+* **Creation**: [Audit-Kette als Werkzeug der Entwickler-KI](concepts/audit-as-tooling.md) — die Kette hat zwei Konsumenten: den Menschen am [Run-Inspector](glossary/run-inspector.md) und die Entwickler-KI außerhalb der Anwendung. Leseoperationen sind [Actions](glossary/action.md) mit strukturierter Ausgabe, stabilen Selektoren und Kanal-Exposition per Flag ([D-047](decisions/D-047-audit-leseschnittstelle-agent.md)); abgeleitete Kennzahlen sind der Default, Rohpayload bleibt Stufe 3 und wird als untrusted gekennzeichnet ([D-048](decisions/D-048-abgeleitete-kennzahlen-default.md)). Neues Wahlmodul [W15](guide/module/w15-run-analyse.md).
+* **Creation**: Cache-Klassen im [Call](glossary/call.md) statt Token-Summen ([D-049](decisions/D-049-cache-klassen-im-call.md)) — die Eingabeseite hat mit Prompt Caching drei Preisklassen; `inputTokens` als Summe rechnete systematisch und unsichtbar falsch. Invariante über die drei Klassen, `null` statt `0` für nicht gemeldete Werte, Read-/Write-Preise je TTL-Klasse am [Pricing](glossary/pricing.md)-Katalog.
+* **Creation**: Berechnete und gemeldete Kosten getrennt ([D-050](decisions/D-050-kostenabgleich-provider.md)) — `costEstimated` trägt Budget-Limits, `costReported` ist die Wahrheit, der Drift ist eine Kennzahl und meldet den Preiskatalog, nicht den Run.
+* **Creation**: Referenz [Prompt Caching](reference/prompt-caching.md) — Mechanik, Fachbegriffe, Provider-Matrix, Invalidierungstabelle und Break-even. Die Anbieter-Ebene, die [D-044](decisions/D-044-cache-grenze.md) bewusst ausklammert; mit `stale_after`, weil Anbieter-Details in Monaten veralten.
+* **Update**: Kapitel 5 um Ergänzung v2.4 erweitert (Datenmodell, Leseseite, Prüfbarkeit); Kapitel 15 um Checklistenpunkte 34–36 (Analyse-Kanal, Kosten-Drift, Redaktion für Analyse).
+* **Hinweis**: `scripts/build_indexes.py` ist defekt — es schreibt `log.md` aus einem eingebetteten Literal neu (Stand 2026-07-30) und würde jüngere Einträge verlieren; außerdem enthält es einen absoluten `chdir`. Die Indexdateien wurden für diesen Durchgang separat erzeugt.
+
 ## 2026-08-02
 
 * **Creation**: Blueprint v2.3 — [Progressive Materialisierung](concepts/progressive-materialization.md): undurchsichtige Inputs zuerst billig beschreiben, Materialisierung wählt der [Agent](glossary/agent.md) situativ ([D-046](decisions/D-046-agent-entscheidet-verarbeitung.md)). Kapitel 9 und Wahlmodul W3 erweitert; Musterfamilie mit progressiver Offenlegung und Tool-Katalog-Skalierung verknüpft.
+* **Fix**: Fehlgenerierung im Working Tree verworfen (Glossar-Links, Blueprint-v2.2-Modi, Allowlist/`term_de`/B6/B7 waren entfernt worden); D-043-Kollision vermieden — neue Entscheidung trägt D-046.
 
 ## 2026-07-30
 

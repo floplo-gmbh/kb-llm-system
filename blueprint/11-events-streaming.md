@@ -24,7 +24,7 @@ relations:
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 part_of: blueprint
-source: llm-blueprint.md v2.0.0
+source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 
 ## 11. Streaming & Event-Protokoll
@@ -58,4 +58,4 @@ Transportunabhängiges Event-Protokoll für laufende Runs — konsumiert vom Cha
 
 **Begriffe:** [event-sink](../glossary/event-sink.md)
 
-**Im Guide:** [schritt-05](../guide/schritt-05-streaming.md) · [modul-w7](../guide/module/w7-event-bus.md)
+**Im Guide:** [modul-w7](../guide/module/w7-event-bus.md) · [schritt-05](../guide/schritt-05-streaming.md)

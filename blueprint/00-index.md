@@ -12,9 +12,9 @@ status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 ---
 
-# Architektur-Blueprint: LLM-System (v2.0)
+# Architektur-Blueprint: LLM-System (v2.6)
 
-Der normative Plan, pro Kapitel geteilt. Kapitel legen fest und verlinken; Erklärungen leben in [`concepts/`](../concepts/), Begründungen in [`decisions/`](../decisions/), Begriffe in [`glossary/`](../glossary/).
+Der normative Plan, pro Kapitel geteilt. Jedes Kapitel ist **konsolidiert**: der Abschnitt `Festgelegt` ist die einzige gültige Fassung, nicht ein Grundtext mit Anbauten. Die zeitliche Entwicklung steht in [`log.md`](../log.md), die Begründungen in [`decisions/`](../decisions/). Kapitel legen fest und verlinken; Erklärungen leben in [`concepts/`](../concepts/), Begründungen in [`decisions/`](../decisions/), Begriffe in [`glossary/`](../glossary/).
 
 Empfohlene Lesereihenfolge = Kapitelreihenfolge; Kap. 2 (Glossar) und 3 (Schichtenmodell) sind das Fundament für alles Weitere.
 
@@ -33,6 +33,7 @@ Empfohlene Lesereihenfolge = Kapitelreihenfolge; Kap. 2 (Glossar) und 3 (Schicht
 | 11 | [Streaming & Event-Protokoll](./11-events-streaming.md) |
 | 12 | [Adapter A: Chat & Generative UI](./12-adapter-chat.md) |
 | 13 | [Adapter B: Background-Agents & Orchestrierung](./13-adapter-background.md) |
-| 14 | [Vergleich mit dem Feld](./14-vergleich.md) |
-| 15 | [Umsetzungs-Checkliste: Technikentscheidungen pro Zielsystem](./15-umsetzungs-checkliste.md) |
-| 16 | [Gap-Analyse & Migrations-Roadmap (Nuxony)](./16-gap-analyse.md) |
+| 14 | [Verbesserungsschleife: Rückmeldung, Triage, Beleg](./14-verbesserungsschleife.md) |
+| 15 | [Vergleich mit dem Feld](./15-vergleich.md) |
+| 16 | [Umsetzungs-Checkliste: Technikentscheidungen pro Zielsystem](./16-umsetzungs-checkliste.md) |
+| 17 | [Gap-Analyse & Migrations-Roadmap (Nuxony)](./17-gap-analyse.md) |

@@ -207,6 +207,31 @@ for p in files:
                               f"({os.path.basename(tpath)})")
                 break
 
+# ---------- B8: keine Versions-Akkretion im normativen Text ----------
+# Blueprint-Kapitel beschreiben den GUELTIGEN Stand, nicht ihre Entstehung.
+# Angehaengte "Ergaenzung vX"-Bloecke und Inline-Versionsmarker zwingen jeden Leser
+# - Mensch wie Agent - erst den ueberholten und dann den gueltigen Text zu lesen.
+# Chronologie gehoert in log.md, Begruendungen in decisions/.
+ACCRETION = [
+    (re.compile(r"^#{2,6}\s*Erg(ä|ae)nzung\s+v[0-9]", re.M | re.I),
+     "angehaengter 'Ergaenzung vX'-Block - in den Abschnitt 'Festgelegt' einarbeiten"),
+    (re.compile(r"\(v[0-9]+\.[0-9]+\)(?!\s*$)"),
+     "Inline-Versionsmarker '(vX.Y)' im Fliesstext"),
+    (re.compile(r"(ü|ue)berholt durch v[0-9]", re.I),
+     "als ueberholt markierter Text steht noch im Kapitel"),
+]
+for p_ in files:
+    r_ = rel(p_)
+    if not r_.startswith("blueprint/"):
+        continue
+    raw = open(p_, encoding="utf-8").read()
+    body = raw.split("\n---\n", 2)[-1]      # Frontmatter ausklammern (source/provenance)
+    body = re.sub(r"^# .*$", "", body, flags=re.M)  # H1 = Dokumenttitel, darf die Planversion nennen
+    for rx, msg in ACCRETION:
+        if rx.search(body):
+            errors.append(f"[B8] {r_}: {msg}")
+
+
 # ---------- Report ----------
 stale = []
 today = datetime.date.today()

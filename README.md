@@ -17,7 +17,7 @@ Ein self-contained, auditierbares LLM-/Agent-/Chatbot-System — als **verknüpf
 
 **„Ich will verstehen"** → starte in [`concepts/`](./concepts/) (Wie funktionieren die Mechanismen?) und [`glossary/`](./glossary/) (Was bedeuten die Begriffe?). Jedes Konzept ist self-contained lesbar.
 
-**„Ich will bauen"** → starte mit der [Serien-Übersicht](./guide/00-uebersicht.md). Der Guide führt in 10 Schritten + 8 Wahlmodulen vom ersten LLM-Call zum autonomen Agenten — jeder Schritt endet lauffähig und hat eine **Konformitätsprüfung**, die deine Entwickler-KI report-first gegen deinen Code ausführt.
+**„Ich will bauen"** → starte mit der [Serien-Übersicht](./guide/00-uebersicht.md). Der Guide führt in 10 Schritten + 16 Wahlmodulen vom ersten LLM-Call zum autonomen Agenten — jeder Schritt endet lauffähig und hat eine **Konformitätsprüfung**, die deine Entwickler-KI report-first gegen deinen Code ausführt.
 
 **„Ich will nachschlagen"** → der [Blueprint](./blueprint/00-index.md) ist der normative Plan (16 Kapitel), [`reference/`](./reference/) enthält die Spezifikations-Artefakte (Datenmodell, Event-Katalog, Tool-Deskriptor, Fehlertaxonomie, Umsetzungs-Checkliste), [`decisions/`](./decisions/) die Begründungen im ADR-Stil.
 
@@ -47,4 +47,4 @@ Ein self-contained, auditierbares LLM-/Agent-/Chatbot-System — als **verknüpf
 
 ## Status
 
-Ausgearbeitet, Stand Blueprint v2.3: Glossar (37 Begriffe, englische Lemmata mit deutscher Entsprechung in `term_de`), Konzepte (27), Entscheidungen (45 ADRs), Blueprint (16 verlinkte Kapitel inkl. v2.1-/v2.2-/v2.3-Ergänzungen), Guide (10 Schritte + 14 Wahlmodule), Referenz-Artefakt „Funktionskatalog der Chat-Oberfläche“. Format: OKF v0.2. Knoten mit `status: draft` sind definierte Platzhalter mit benannter normativer Quelle. Verbleibende `status: stub`-Dateien (reference/, examples/) sind definierte Platzhalter mit benannter normativer Quelle.
+Ausgearbeitet, Stand Blueprint v2.6: Glossar (37 Begriffe, englische Lemmata mit deutscher Entsprechung in `term_de`), Konzepte (29), Entscheidungen (54 ADRs), Blueprint (16 verlinkte Kapitel inkl. v2.1-/v2.2-/v2.3-Ergänzungen), Guide (10 Schritte + 16 Wahlmodule), Referenz-Artefakte „Funktionskatalog der Chat-Oberfläche“, „Prompt Caching“ und „Agent Skills — Format“. Format: OKF v0.2. Knoten mit `status: draft` sind definierte Platzhalter mit benannter normativer Quelle. Verbleibende `status: stub`-Dateien (reference/, examples/) sind definierte Platzhalter mit benannter normativer Quelle.

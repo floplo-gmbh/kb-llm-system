@@ -14,3 +14,5 @@
 * [W12 — Outbound-Interop — MCP-Server & A2A](w12-outbound-interop.md) - MCP-Server-Endpunkt und A2A-Eingang auf Basis der Action-Parität.
 * [W13 — UI-Kontext & Agent-Oberflächen](w13-agent-oberflaechen.md) - Angedockt oder Vollbild, view_screen und navigate, selektive Modellwahl.
 * [W14 — Chat-Produktoberfläche](w14-chat-produktoberflaeche.md) - Auswahlmodul für den Funktionsumfang der Chat-Oberfläche inklusive Run-Inspector.
+* [W15 — Runs mit der Entwickler-KI analysieren](w15-run-analyse.md) - Die Audit-Kette agent-erreichbar machen — Selektoren, Kennzahlen, Kanal, und die Cache-Wirkung messbar statt vermutet.
+* [W16 — Die Verbesserungsschleife bauen](w16-verbesserungsschleife.md) - Rückmeldungen belegt erfassen, zu Mustern verdichten, mit einem Eval-Szenario belegen und mit Begründung auflösen.

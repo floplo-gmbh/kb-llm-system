@@ -42,7 +42,7 @@ Zwei Fragen solltest du dabei nicht vertagen, weil sie später teuer werden:
 
 **2. [Run-Inspector](../../glossary/run-inspector.md) (Gruppe C, das Herzstück).** Ein Icon an jeder Assistant-Nachricht öffnet die Ansicht des zugehörigen Runs — eine **Lese-Sicht auf die Audit-Kette**, kein zweiter Datenpfad:
 
-- **Stufe 1:** Modell (Tier + aufgelöster [ModelRef](../../glossary/model-ref.md)), Tokens, Kosten, Dauer, Statusverlauf, Schritt-Timeline, Tool-Aufrufe mit Name und Status, geladene [Skills](../../glossary/skill.md), Instructions-Version, **aktiver Modus** (v2.2).
+- **Stufe 1:** Modell (Tier + aufgelöster [ModelRef](../../glossary/model-ref.md)), Tokens, Kosten, Dauer, Statusverlauf, Schritt-Timeline, Tool-Aufrufe mit Name und Status, geladene [Skills](../../glossary/skill.md), Instructions-Version, **aktiver Modus**.
 - **Stufe 2:** zusätzlich Tool-Argumente und -Ergebnisse, Retry-Versuche pro [Call](../../glossary/call.md), Kompaktierungs-Artefakte, Suspend-/Resume-Vorgänge.
 - **Stufe 3:** zusätzlich [System-Prompt](../../glossary/system-prompt.md), vollständige Request-/Response-Payloads, `providerOptions`.
 

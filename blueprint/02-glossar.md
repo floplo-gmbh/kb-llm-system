@@ -69,7 +69,7 @@ relations:
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-30 00:00:00+00:00 }
 part_of: blueprint
-source: llm-blueprint.md v2.0.0
+source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 
 ## 2. Glossar
@@ -120,7 +120,7 @@ Kanonisches Vokabular. Jeder Begriff hat genau eine Bedeutung; alle Kapitel refe
 | **[Semantic Recall](../glossary/semantic-recall.md)** | Wiederfinden relevanter älterer Informationen per Embedding-Suche — ein Tool, out of scope (→ Kap. 6, Standard-Tools). |
 
 
-#### Ergänzung v2.1 — Parität, Skills, Resources
+**Parität, Skills, Resources**
 
 | Begriff | Definition |
 |---|---|
@@ -139,6 +139,4 @@ Kanonisches Vokabular. Jeder Begriff hat genau eine Bedeutung; alle Kapitel refe
 
 ### Verknüpfte Knoten
 
-**Begriffe:** jede Zeile dieses Kapitels existiert als eigene Glossar-Datei in [`glossary/`](../glossary/).
-
-**v2.1:** [action](../glossary/action.md) · [skill](../glossary/skill.md) · [agent-resource](../glossary/agent-resource.md) · [agent-team](../glossary/agent-team.md) · [exposure-flag](../glossary/exposure-flag.md) · [caller](../glossary/caller.md)
+**Begriffe:** [`glossary/`](../glossary/) · [action](../glossary/action.md) · [agent-resource](../glossary/agent-resource.md) · [agent-team](../glossary/agent-team.md) · [caller](../glossary/caller.md) · [exposure-flag](../glossary/exposure-flag.md) · [skill](../glossary/skill.md)

@@ -40,7 +40,7 @@ relations:
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 part_of: blueprint
-source: llm-blueprint.md v2.0.0
+source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 
 ## 12. Adapter A: Chat & Generative UI
@@ -60,7 +60,7 @@ Der Chat-Adapter: Persistenz, HTTP-Verträge, Message-Parts, Generative UI und F
 - Frontend-Mindestanforderungen: Markdown-Streaming-Rendering, Part-Renderer-Registry, Fallback-Renderer, Draft-Handling, Statusmaschine (`ready/submitted/streaming/error`), Reconnect-Verhalten gemäß Mindestvertrag (Kap. 11).
 
 
-#### Ergänzung v2.1 — Oberflächen, UI-Kontext, Modellwahl
+**Oberflächen, UI-Kontext, Modellwahl**
 
 - **Zwei gleichwertige Chat-Oberflächen:** **angedockt** (Seitenpanel neben der Anwendung, Standard für Arbeit *in* der App) und **Vollbild** (eigener Bereich, Standard für längere Vorgänge). Beide nutzen denselben Adapter, dieselben Runs und dieselbe Historie — der Wechsel darf keinen Kontext kosten.
 - **UI-Kontext-Awareness als Pflichtpaar** ([Konzept](../concepts/ui-context-awareness.md)): `view_screen` liefert den aktuellen Navigations- und Datenzustand als Momentaufnahme; `navigate` schreibt einen **einmaligen** Navigationsbefehl, den die UI ausführt und verwirft. Dazu die Übergabe der aktuellen Selektion als Kontext-Part der nächsten Nachricht. Zustand wird **abgerufen, nicht injiziert** — er ändert sich innerhalb eines Runs.
@@ -69,11 +69,11 @@ Der Chat-Adapter: Persistenz, HTTP-Verträge, Message-Parts, Generative UI und F
 - **Datenschutz-Grenze:** Der Bildschirm-Snapshot ist zu scopen und zu filtern — alles Sichtbare kann Personenbezogenes enthalten, das nicht in jeden Prompt gehört.
 
 
-#### Ergänzung v2.1 — Funktionsumfang der Oberfläche
+**Funktionsumfang der Oberfläche**
 
 Die Frontend-Mindestanforderungen oben beschreiben, *wie* gerendert wird. Welche **Funktionen** die Oberfläche hat, ist eine Produktentscheidung — der Plan schreibt sie nicht vor, verlangt aber, dass sie **bewusst getroffen** wird:
 
-- **Verbindliche Frageliste:** Der [Funktionskatalog der Chat-Oberfläche](../reference/chat-feature-katalog.md) listet die Funktionen in sechs Gruppen (Darstellung, Chat-Verwaltung, Transparenz, Steuerung, Kontext/Ein- und Ausgabe, Betrieb) — jede einzeln implementierbar, jede mit einer Entscheidungsfrage. Vor dem Bauen wird jede Zeile mit *bauen / später / bewusst nicht* beantwortet; das Ergebnis ist ein Projektartefakt (analog Kap. 15).
+- **Verbindliche Frageliste:** Der [Funktionskatalog der Chat-Oberfläche](../reference/chat-feature-katalog.md) listet die Funktionen in sechs Gruppen (Darstellung, Chat-Verwaltung, Transparenz, Steuerung, Kontext/Ein- und Ausgabe, Betrieb) — jede einzeln implementierbar, jede mit einer Entscheidungsfrage. Vor dem Bauen wird jede Zeile mit *bauen / später / bewusst nicht* beantwortet; das Ergebnis ist ein Projektartefakt (analog Kap. 16).
 - **Chat-Verwaltung:** Chat-Liste user-gescopt (AuthZ nach Kap. 5), automatischer Titel, Umbenennen, Löschen; Archivieren, Anheften, Suche und Export optional. **Regel zum Löschen:** Ein gelöschter Chat entfernt die Chat- und Message-*Sicht* — `LlmRun`, `LlmStep`, `LlmCall` und [Payloads](../glossary/payload.md) bleiben bestehen und unterliegen ausschließlich der Retention-Regel aus Kap. 5. Nutzeraktionen dürfen die Audit-Kette nicht brechen.
 - **[Run-Inspector](../glossary/run-inspector.md) an der Nachricht:** eine Lese-Sicht auf die Audit-Kette am Ort der Antwort, in drei Sichtbarkeitsstufen (Zusammenfassung / Vorgangsdetails / Rohdaten). **Die Stufen und ihre Trennung legt der Plan fest; welche Rolle welche Stufe sieht, entscheidet der Host** ([D-041](../decisions/D-041-inspector-sichtbarkeitsstufen.md), Checkliste #27). Unverhandelbar: Stufe 3 ([System-Prompt](../glossary/system-prompt.md), rohe Payloads) ist eine eigene Berechtigung, und ihr Zugriff wird selbst auditiert.
 - **Skill-Bedienung:** expliziter Aufruf (z. B. Slash-Kommando), Anzeige der in einer Antwort geladenen [Skills](../glossary/skill.md) und die Skill-Verwaltung sind **Oberflächenfunktionen** — die Mechanik liegt in Kap. 10 und W10/W11.
@@ -83,18 +83,16 @@ Die Frontend-Mindestanforderungen oben beschreiben, *wie* gerendert wird. Welche
 - **Volle Historie statt Adapter-Fenster:** Chat und Background altern über denselben Mechanismus (Kap. 8); zwei Windowing-Implementierungen wären Drift-Garantie.
 - **Edit als V2:** Branching (mehrere Zweige, Invalidierung nachfolgender Nachrichten) ist UI- wie modellseitig teuer; Regenerate deckt den häufigsten Bedarf. Revision-Feld ab V1 hält den Weg offen.
 
-- **Transparenz als Produktmerkmal (v2.1):** Ein System, dessen erstes Prinzip Auditierbarkeit ist, sollte sie dort zeigen, wo sie erlebt wird — an der Antwort. Die Stufung existiert, weil die AuthZ-Invariante aus Kap. 5 (Payload-Einsicht ist eigene Berechtigung) sonst über die UI umgangen würde.
+- **Transparenz als Produktmerkmal:** Ein System, dessen erstes Prinzip Auditierbarkeit ist, sollte sie dort zeigen, wo sie erlebt wird — an der Antwort. Die Stufung existiert, weil die AuthZ-Invariante aus Kap. 5 (Payload-Einsicht ist eigene Berechtigung) sonst über die UI umgangen würde.
 
 ### Verknüpfte Knoten
 
-**Konzepte (Wie funktioniert es?):** [tool-interception](../concepts/tool-interception.md)
+**Konzepte (Wie funktioniert es?):** [tool-interception](../concepts/tool-interception.md) · [ui-context-awareness](../concepts/ui-context-awareness.md)
 
-**Entscheidungen (Warum so?):** [D-019](../decisions/D-019-edit-als-v2.md)
+**Entscheidungen (Warum so?):** [D-019](../decisions/D-019-edit-als-v2.md) · [D-037](../decisions/D-037-nutzer-modellwahl.md) · [D-041](../decisions/D-041-inspector-sichtbarkeitsstufen.md)
 
-**Begriffe:** [conversation-history](../glossary/conversation-history.md) · [adapter](../glossary/adapter.md)
+**Begriffe:** [adapter](../glossary/adapter.md) · [conversation-history](../glossary/conversation-history.md) · [run-inspector](../glossary/run-inspector.md)
 
-**Im Guide:** [schritt-06](../guide/schritt-06-chatbot.md) · [schritt-09](../guide/schritt-09-mensch-in-der-schleife.md) · [modul-w4](../guide/module/w4-generative-ui.md)
+**Referenz:** [Funktionskatalog](../reference/chat-feature-katalog.md)
 
-**v2.1:** [ui-context-awareness](../concepts/ui-context-awareness.md) · [D-037](../decisions/D-037-nutzer-modellwahl.md) · [W13](../guide/module/w13-agent-oberflaechen.md)
-
-**Oberfläche:** [Funktionskatalog](../reference/chat-feature-katalog.md) · [run-inspector](../glossary/run-inspector.md) · [D-041](../decisions/D-041-inspector-sichtbarkeitsstufen.md) · [W14](../guide/module/w14-chat-produktoberflaeche.md)
+**Im Guide:** [modul-w4](../guide/module/w4-generative-ui.md) · [schritt-06](../guide/schritt-06-chatbot.md) · [schritt-09](../guide/schritt-09-mensch-in-der-schleife.md) · [W13](../guide/module/w13-agent-oberflaechen.md) · [W14](../guide/module/w14-chat-produktoberflaeche.md)

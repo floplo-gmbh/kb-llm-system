@@ -11,7 +11,7 @@ okf_version: "0.2"
 # Drei Lesewege
 
 * [Ich will verstehen](concepts/) - Konzepte: Wie funktionieren die Mechanismen?
-* [Ich will bauen](guide/) - Guide: zehn Schritte und vierzehn Wahlmodule mit Konformitätsprüfungen.
+* [Ich will bauen](guide/) - Guide: zehn Schritte und sechzehn Wahlmodule mit Konformitätsprüfungen.
 * [Ich will nachschlagen](blueprint/) - Blueprint: der normative Plan in 16 Kapiteln.
 
 # Verzeichnisse

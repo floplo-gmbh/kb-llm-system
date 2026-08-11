@@ -39,7 +39,7 @@ sources:
 2. **Sichtbarkeit:** UI-interne und rein programmatische Operationen per [Exposure Flag](../glossary/exposure-flag.md) aus der Modellsicht nehmen. Nicht mehr benutzte Operationen entfernen statt exponiert liegenzulassen.
 3. **Katalog-Stufen:** Nicht alles gleichzeitig zeigen — ein kompakter Standardkatalog plus ein **Such-Tool** (`tool_search`), über das seltene Tools bei Bedarf auffindbar bleiben. Dasselbe Muster wie bei [Skills](./progressive-disclosure.md), nur für Fähigkeiten statt Wissen.
 
-**Der [Modus](../glossary/mode.md) ist die natürliche Katalog-Stufe (v2.2):** Statt eines global „kompakten Standardkatalogs" bestimmt der aktive [Modus](./chat-modes.md) den Umfang — er ist der Kontext, der ohnehin sagt, worum es gerade geht. Zwei Regeln dazu:
+**Der [Modus](../glossary/mode.md) ist die natürliche Katalog-Stufe:** Statt eines global „kompakten Standardkatalogs" bestimmt der aktive [Modus](./chat-modes.md) den Umfang — er ist der Kontext, der ohnehin sagt, worum es gerade geht. Zwei Regeln dazu:
 
 - **Default uneingeschränkt.** Ein Modus zeigt zunächst alles, was die [Agent-Definition](../glossary/agent-definition.md) erlaubt. Ein Modus ist ein Hinweis auf die Funktion, kein Käfig: auch mitten in einem Vorgang kann ein Nutzer legitim etwas Themenfremdes brauchen. `modeToolAllowlist` und `modeToolDenylist` sind optional (Formel in Kap. 6).
 - **`tool_search` sucht innerhalb des effektiven Umfangs**, nicht global. Sonst findet das Modell Werkzeuge, an denen es anschließend scheitert — verwirrender als sie nie zu sehen.

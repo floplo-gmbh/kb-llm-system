@@ -7,7 +7,7 @@ maturity: draft
 tags: [beispiel]
 relations:
 - predicate: specified_in
-  target: blueprint:kap-16
+  target: blueprint:kap-17
 status: draft
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 ---
