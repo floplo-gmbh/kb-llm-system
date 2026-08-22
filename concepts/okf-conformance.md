@@ -55,4 +55,4 @@ sources:
 
 **Entscheidung:** [D-042 — OKF v0.2 als Zielformat](../decisions/D-042-okf-v02-zielformat.md)
 
-**Werkzeug:** [`scripts/check_bundle.py`](../scripts/check_bundle.py) prüft die hier beschriebene Konformität deterministisch.
+**Werkzeug:** [`scripts/check_bundle.ts`](../scripts/check_bundle.ts) prüft die hier beschriebene Konformität deterministisch.

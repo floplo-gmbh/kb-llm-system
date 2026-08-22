@@ -43,9 +43,9 @@ Ein self-contained, auditierbares LLM-/Agent-/Chatbot-System — als **verknüpf
 
 ## Integrität
 
-Zwei Skripte, beide CI-tauglich über den Exit-Code. `deno run --allow-read --allow-write scripts/build_indexes.ts` erzeugt die neun `index.md` aus `title` + `description` der Knoten und leitet die Zählungen im Root-Index ab, statt sie zu pflegen; mit `--check` schreibt es nichts und schlägt fehl, sobald ein Index veraltet ist. `log.md` bleibt handgepflegt und wird nie überschrieben.
+Zwei Skripte, beide Deno, beide CI-tauglich über den Exit-Code. `deno run --allow-read --allow-write scripts/build_indexes.ts` erzeugt die neun `index.md` aus `title` + `description` der Knoten und leitet die Zählungen im Root-Index ab, statt sie zu pflegen; mit `--check` schreibt es nichts und schlägt fehl, sobald ein Index veraltet ist. `log.md` bleibt handgepflegt und wird nie überschrieben.
 
-`python3 scripts/check_bundle.py` prüft deterministisch in zwei Teilen: **OKF-v0.2-Konformität** (Frontmatter, `type`, reservierte Dateinamen, `status`-Vokabular, Actor-Konvention, `sources`, `okf_version`) und **Bundle-Erweiterungen** (eindeutige IDs, auflösbare Relationen, Typ-Verzeichnis-Zuordnung, keine toten Links, vorhandene `description`, `term_de` auf jedem Begriff). Erreichte `stale_after`-Daten erscheinen als Hinweis. CI-tauglich (Exit-Code).
+`deno run --allow-read scripts/check_bundle.ts` prüft deterministisch in zwei Teilen: **OKF-v0.2-Konformität** (Frontmatter, `type`, reservierte Dateinamen, `status`-Vokabular, Actor-Konvention, `sources`, `okf_version`) und **Bundle-Erweiterungen** (eindeutige IDs, auflösbare Relationen, Typ-Verzeichnis-Zuordnung, keine toten Links, vorhandene `description`, `term_de` auf jedem Begriff). Erreichte `stale_after`-Daten erscheinen als Hinweis.
 
 ## Status
 

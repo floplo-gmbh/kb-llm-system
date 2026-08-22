@@ -61,7 +61,7 @@ conventions:
   status_field: "OKF-Vokabular: draft | stable | deprecated (Default stable)"
   provenance: "generated auf jedem Knoten; sources auf abgeleiteten Knoten; verified NUR nach tatsächlicher Prüfung — nie pauschal"
 
-integrity_checks:  # deterministisch, CI-tauglich — scripts/check_bundle.py
+integrity_checks:  # deterministisch, CI-tauglich — scripts/check_bundle.ts
   okf_v02:
     - "A1 Frontmatter parsebar (außer reservierte Namen index.md, log.md)"
     - "A2 type vorhanden und nicht leer"
