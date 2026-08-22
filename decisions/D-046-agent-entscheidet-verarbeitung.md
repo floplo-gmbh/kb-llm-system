@@ -39,7 +39,7 @@ Variante 3, mit einer klaren Grenze:
 - **Die Pipeline entscheidet das *Wie*.** Capability-gerechtes Einspeisen, Formatwahl, Transport, Cache — technische Fragen, die der Agent nicht kennen soll (Kap. 9 bleibt unverändert gültig).
 - **Der Agent entscheidet das *Was*.** Welche Materialisierung eine Aufgabe verlangt, ist eine Absichtsfrage und gehört ins Modell.
 - **Ingest-Minimum als Grundlage:** deterministisch feststellbare Merkmale (Typ, Umfang, Struktur, Textverfügbarkeit) werden beim Eintreffen erhoben — ohne LLM, ohne nennenswerte Kosten. Ohne diese Beschreibung könnte der Agent nur raten.
-- **Materialisierungen sind Tools**, lesend und `parallelSafe: true` ([D-035](./D-035-parallelitaet-per-flag.md)); mehrere Inputs werden in einer Runde bearbeitet.
+- **Materialisierungen sind Tools**, lesend — ihr Geltungsbereich deklariert nur `reads` und kollidiert damit nie ([D-056](./D-056-parallelitaet-als-default.md)); mehrere Inputs werden in einer Runde gleichzeitig bearbeitet.
 - **Kostendeckel ist Teil der Entscheidung, nicht Zusatz:** deklarierte Limits pro Verarbeitungs-Tool (Umfang, Anzahl gleichzeitiger Materialisierungen); oberhalb greift das Approval-Prädikat ([D-034](./D-034-approval-praedikat.md)).
 - **Cache-Schlüssel = Input-Identität + Operation** (+ relevante Parameter). Ein Schlüssel nur über den Datei-Hash würde dem zweiten Aufrufer die Materialisierung des ersten unterschieben.
 

@@ -38,7 +38,7 @@ Domänenwissen muss dem Agenten verfügbar sein, ohne in jedem Turn Tokens und A
 
 ## Entscheidung
 
-Variante 3. Die Beschreibung benennt die **Auslösesituation**, nicht den Inhalt. Das Nachladen ist ein normaler, auditierter Schritt. Retrieval bleibt als [Tool](../glossary/tool.md) für Faktenwissen daneben bestehen (Kap. 6).
+Variante 3. Die Beschreibung benennt die **Auslösesituation**, nicht den Inhalt. *(Präzisiert durch [D-051](./D-051-skill-format-offener-standard.md): Mit dem Verzeichnisformat hat das Laden **drei** Stufen statt zwei — Metadaten immer, Körper bei Aktivierung, Beidateien auf Abruf. Am Prinzip der progressiven Offenlegung ändert das nichts.)* Das Nachladen ist ein normaler, auditierter Schritt. Retrieval bleibt als [Tool](../glossary/tool.md) für Faktenwissen daneben bestehen (Kap. 6).
 
 ## Konsequenzen
 

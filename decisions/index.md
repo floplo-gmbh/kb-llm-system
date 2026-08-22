@@ -53,3 +53,5 @@
 * [allowed-tools eines Skills verengt, erweitert nie — und erzwingt nichts](D-052-allowed-tools-verengt-nur.md) - allowed-tools eines Skills verengt, erweitert nie — und erzwingt nichts
 * [Rückmeldung ist eine Action auf Resource plus Version](D-053-feedback-als-action.md) - Rückmeldung ist eine Action auf Resource plus Version
 * [Meldungen werden aufgelöst, nicht gelöscht](D-054-aufloesung-statt-loeschung.md) - Meldungen werden aufgelöst, nicht gelöscht
+* [Concurrency-Kappe pro Modell statt globaler Konstante](D-055-concurrency-kappe-pro-modell.md) - Concurrency-Kappe pro Modell statt globaler Konstante
+* [Parallelität ist der Default; serialisiert wird über den Geltungsbereich](D-056-parallelitaet-als-default.md) - Parallelität ist der Default; serialisiert wird über den Geltungsbereich

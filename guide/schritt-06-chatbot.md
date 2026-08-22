@@ -122,4 +122,4 @@ Chat öffnen, „Merk dir: mein Projekt heißt Nordwind" senden, Antwort abwarte
 
 ## 12. Ausblick
 
-Dein Chatbot redet — aber er kann nichts *tun*: keine Suche, kein Datenzugriff, keine Aktionen. **Schritt 7: Hände** gibt ihm Tools — und dir die wichtigste Architektur-Lektion der Serie: die eigene Loop. Ab jetzt freigeschaltet: **W2 (Kontext-Management)** und **W3 ([Attachments](../glossary/attachment.md))**.
+Dein Chatbot redet — aber er kann nichts *tun*: keine Suche, kein Datenzugriff, keine Aktionen. **Schritt 7: Hände** gibt ihm Tools — und dir die wichtigste Architektur-Lektion der Serie: die eigene Loop. Ab jetzt freigeschaltet: **W14 (Chat-Produktoberfläche)** — der Funktionskatalog der Oberfläche braucht nichts als den Chat. Kontext-Management (W2), [Attachments](../glossary/attachment.md) (W3), [Skills](../glossary/skill.md) (W10) und Agent-Oberflächen (W13) hängen an Tools bzw. am Step-Modell und kommen nach Schritt 7 bzw. 8.

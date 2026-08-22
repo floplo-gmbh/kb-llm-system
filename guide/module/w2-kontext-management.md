@@ -7,14 +7,14 @@ maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on
-  target: guide:schritt-06
+  target: guide:schritt-08
 - predicate: uses
   target: concept:context-compaction
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 modul: W2
 serie: LLM-System von Grund auf
-voraussetzung: Schritt 6 (dringend empfohlen vor Schritt 10)
+voraussetzung: Schritt 8 (dringend empfohlen vor Schritt 10)
 ---
 
 # Wahlmodul W2 — Kontext-Management

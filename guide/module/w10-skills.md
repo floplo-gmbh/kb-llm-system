@@ -7,7 +7,7 @@ maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on
-  target: guide:schritt-06
+  target: guide:schritt-07
 - predicate: uses
   target: concept:progressive-disclosure
 - predicate: decided_in
@@ -18,7 +18,7 @@ status: stable
 generated: { by: claude/opus-5, at: 2026-07-30 00:00:00+00:00 }
 modul: W10
 serie: LLM-System von Grund auf
-voraussetzung: Schritt 6
+voraussetzung: Schritt 7
 ---
 
 # Wahlmodul W10 — Skills & progressive Offenlegung
@@ -51,7 +51,7 @@ Sobald das Portal mehrere fachliche Aufgaben trägt, reicht die feine Körnung n
 11. **Default-Modus benennen** (`defaultModeKey`) — er ist ein Modus wie jeder andere, nur markiert als Einstieg.
 12. **Modus-Sektion in die Assembly** an Position 2, mit dem aktiven Schlüssel **im Klartext**. In die [Instructions](../../glossary/instructions.md) kommt der Satz, dass und wie gewechselt werden kann.
 13. **`switch_mode`-Tool** — normaler, auditierter Tool-Step; danach wird der Prompt neu komponiert, die Historie bleibt.
-14. **Interne Skills** anlegen, wo Modus-Körper zu lang würden: `modes/<slug>/skills/<name>.md` (modus-gebunden) oder `internal-skills/<slug>.md` (global). Sie stehen **nicht** im Skill-Katalog und werden aus dem Körper heraus benannt.
+14. **Interne Skills** anlegen, wo Modus-Körper zu lang würden: `modes/<slug>/skills/<name>/SKILL.md` (modus-gebunden) oder `internal-skills/<slug>/SKILL.md` (global). Sie stehen **nicht** im Skill-Katalog und werden aus dem Körper heraus benannt.
 15. **Erst bei vielen Modi** ein `mode_search`-Tool — vorher gehören alle Modus-Beschreibungen in die Sektion.
 16. **Eval-Szenarien erweitern:** nicht nur „wird der richtige Skill geladen", sondern auch „wird der richtige Modus gewählt".
 
@@ -75,8 +75,8 @@ Sobald das Portal mehrere fachliche Aufgaben trägt, reicht die feine Körnung n
 | W10.14 | **Negativ:** Kein Modus verschiebt Identität, Guardrails, Berechtigungen oder den Werkzeugumfang über die [Agent-Definition](../../glossary/agent-definition.md) hinaus | Review der Modus-Körper + Umfangs-Test ([D-043](../../decisions/D-043-modus-als-prompt-sektion.md)) | gewählt (ab Modi) |
 | W10.15 | `tool_search` findet nur Werkzeuge des effektiven Modus-Umfangs | Suche in einem verengten Modus | gewählt (ab Modi) |
 | W10.16 | **Cache-Grenze hält:** Zwei aufeinanderfolgende Turns ohne Modus- und Memory-Änderung erzeugen einen byte-identischen Prompt-Präfix; Uhrzeit und Portal-Position stehen nicht im System-Prompt | Payload-Vergleich zweier Turns ([D-044](../../decisions/D-044-cache-grenze.md)) | ja |
+| W10.17 | [User Specifications](../../glossary/user-specifications.md) wirken nur auf Form und werden über ein validierendes [Tool](../../glossary/tool.md) geschrieben; ein Versuch, Guardrails darüber zu ändern, wird abgewiesen | Negativtest ([D-045](../../decisions/D-045-user-specifications.md)) | gewählt |
 | W10.18 | Jedes Skill-Verzeichnis besteht den Format-Check: Ordnername = `name`, Zeichensatz, `description` unter 1024 Zeichen, keine unbekannten Top-Level-Schlüssel, keine spitzen Klammern | Linter-Lauf über alle Skills + ein absichtlich gebrochener Skill | ja |
 | W10.19 | Beidateien aus `references/`/`assets/` gehen **nicht** mit dem Körper in den Kontext | Payload-Inspektion nach `load_skill` bei einem Skill mit Beidateien | ja |
 | W10.20 | Eigene Felder stehen unter `metadata`, nicht als Top-Level-Schlüssel | Frontmatter-Dump aller Skills ([D-051](../../decisions/D-051-skill-format-offener-standard.md)) | ja |
 | W10.21 | **Negativ:** Ein Skill mit weit gesetztem `allowed-tools` erweitert den effektiven Werkzeugumfang nicht | Negativtest mit einem Skill, der ein nicht erlaubtes Tool listet ([D-052](../../decisions/D-052-allowed-tools-verengt-nur.md)) | ja |
-| W10.17 | [User Specifications](../../glossary/user-specifications.md) wirken nur auf Form und werden über ein validierendes [Tool](../../glossary/tool.md) geschrieben; ein Versuch, Guardrails darüber zu ändern, wird abgewiesen | Negativtest ([D-045](../../decisions/D-045-user-specifications.md)) | gewählt |

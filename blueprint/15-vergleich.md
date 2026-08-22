@@ -47,9 +47,9 @@ Einordnung gegen Mastra, Vercel AI SDK, Symfony AI und Pydantic AI: was übernom
 **agent-native als Vergleichskandidat**
 
 - **Neuer Kandidat: agent-native** (BuilderIO, MIT, TypeScript/Nitro/Drizzle). Der einzige Vergleichskandidat, der nicht nur ein Agent-SDK ist, sondern ein **agent-natives Anwendungs-Framework**: eine Operationsdefinition bedient UI, Agent, HTTP, MCP, A2A und CLI.
-- **Übernommen:** Action-Parität, [Exposure Flags](../glossary/exposure-flag.md), progressive Offenlegung über [Skills](../glossary/skill.md), Resource-Scope-Kaskade, Caller-Attribution im Audit, Tool-Katalog-Skalierung, Approval-Prädikat, Output-Schema auf Tool-Ebene, Parallelität per Flag, Eval-Gate in CI.
+- **Übernommen:** Action-Parität, [Exposure Flags](../glossary/exposure-flag.md), progressive Offenlegung über [Skills](../glossary/skill.md), Resource-Scope-Kaskade, Caller-Attribution im Audit, Tool-Katalog-Skalierung, Approval-Prädikat, Output-Schema auf Tool-Ebene, Eval-Gate in CI — und der Anstoß, Parallelität nicht pauschal zu vertagen (dort ein Flag am Tool; hier inzwischen Default parallel mit Serialisierung über den Geltungsbereich, [D-056](../decisions/D-056-parallelitaet-als-default.md)).
 - **Bewusst nicht übernommen:** Multiplayer-Kollaboration mit dem Agenten als Editor-Peer, die selbstmodifizierende Anwendung, Template-/Marketplace-Ökosystem, Multi-Tenancy und Billing, Sandbox-Extensions — Anwendungs-Framework-Themen, an denen ein system-agnostischer Blueprint zerfasern würde.
-- **Unabhängig bestätigt:** In-Loop-Prozessoren, Durable Resume/Suspend, Human-in-the-Loop-Approval, durable Background-Runs und deterministische Code-Checks existieren dort unter anderen Namen — eine externe Bestätigung der Kapitel 7, 8 und 9.
+- **Unabhängig bestätigt:** In-Loop-Prozessoren, Durable Resume/Suspend, Human-in-the-Loop-Approval, durable Background-Runs und deterministische Code-Checks existieren dort unter anderen Namen — eine externe Bestätigung der Kapitel 7, 8 und 13.
 
 ### Verknüpfte Knoten
 

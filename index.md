@@ -12,7 +12,7 @@ okf_version: "0.2"
 
 * [Ich will verstehen](concepts/) - Konzepte: Wie funktionieren die Mechanismen?
 * [Ich will bauen](guide/) - Guide: zehn Schritte und sechzehn Wahlmodule mit Konformitätsprüfungen.
-* [Ich will nachschlagen](blueprint/) - Blueprint: der normative Plan in 16 Kapiteln.
+* [Ich will nachschlagen](blueprint/) - Blueprint: der normative Plan in 17 Kapiteln.
 
 # Verzeichnisse
 

@@ -7,14 +7,14 @@ maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on
-  target: guide:schritt-06
+  target: guide:schritt-07
 - predicate: uses
   target: concept:ui-context-awareness
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-25 00:00:00+00:00 }
 modul: W13
 serie: LLM-System von Grund auf
-voraussetzung: Schritt 6
+voraussetzung: Schritt 7
 ---
 
 # Wahlmodul W13 — UI-Kontext & Agent-Oberflächen

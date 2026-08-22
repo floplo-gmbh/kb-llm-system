@@ -45,12 +45,12 @@ Am Ende existiert ein **Modellkatalog** mit Capabilities und Preisen, ein **zwei
 **a) Modellkatalog** — bisher war `ModelRef` nur ein Wertobjekt; jetzt bekommt es einen Katalog dahinter:
 
 ```
-LlmProvider { key, name, endpointConfig }
-LlmModel    { providerKey, modelId, capabilities: {tools, json_schema, thinking, vision, audio}, contextLength, status }
+LlmProvider { key, name, endpointConfig }   // inkl. maxConcurrent: Provider-Default der Kappe (D-055)
+LlmModel    { providerKey, modelId, capabilities: {tools, json_schema, thinking, vision, audio}, contextLength, status, maxConcurrent? }   // optionaler Override
 LlmPricing  { modelRef, validFrom, inputPerMTok, outputPerMTok }
 ```
 
-Der Client löst jeden Request gegen den Katalog auf: unbekanntes Modell → `PermanentError`; die Capabilities werden ab Schritt 4/5/7 zu Prüfpunkten. Befüllung per Seed (YAML/Code) — Pflege ist Betriebsaufgabe (Checkliste #19).
+Der Client löst jeden Request gegen den Katalog auf: unbekanntes Modell → `PermanentError`; die Capabilities werden ab Schritt 4/5/7 zu Prüfpunkten. Befüllung per Seed (YAML/Code) — Pflege ist Betriebsaufgabe (Checkliste #19). Dazu gehört `maxConcurrent`: Die Kappe ist Betriebspolitik (Konto, Tarif), keine Capability — Auflösung Modell-Override → Provider-Default → **1** ([D-055](../decisions/D-055-concurrency-kappe-pro-modell.md)); konsumiert wird sie von einem Limiter **an der Ressource**, den die Loop aus Schritt 7 gar nicht kennt.
 
 **b) Der zweite Provider — und damit die SPI.** Mit einem [Adapter](../glossary/adapter.md) ist „provider-abstrakt" eine Behauptung; mit zweien ist es ein Vertrag. Extrahiere aus deinem Schritt-1-Adapter die [sechs SPI-Pflichten](../concepts/provider-spi.md) als explizite Schnittstelle: Request-Mapping, Sync-Parsing, Stream-Parsing (Platzhalter bis Schritt 5), Usage-Extraktion, Fehler-Mapping, Capability-Deklaration. Der zweite Adapter implementiert nur diese Schnittstelle — wenn dabei Provider-Wissen außerhalb des Adapters nötig wird, ist die Naht undicht.
 
@@ -64,7 +64,7 @@ Neu: `LlmProvider`, `LlmModel`, `LlmPricing`, `LlmUsageDaily`. Erweitert: `LlmCa
 
 ## 6. Was du bewusst NICHT baust
 
-- **Keine [ModelTiers](../glossary/model-tier.md)** → Wahlmodul W8. Der Katalog trägt sie schon (mehrere [ModelRefs](../glossary/model-ref.md) pro Tier wären nur eine Tabelle), aber semantische Aliasse brauchen erst die Delegation als Anwendungsfall.
+- **Keine semantischen [ModelTier](../glossary/model-tier.md)-Aliasse** → Wahlmodul W8. Der Katalog trägt sie schon (mehrere [ModelRefs](../glossary/model-ref.md) pro Tier wären nur eine Tabelle), und die Auflösung `modelRef | tier` sitzt ohnehin in L1 (Blueprint Kap. 4) — die Module, die einen System-Task auf `fast` legen (W2, W3), brauchen genau diese Auflösung und nichts weiter. Was auf W8 wartet, ist die *Verwendung* der Tiers als Delegations-Vokabular.
 - **Kein Provider-Fallback bei Ausfall** → V2 (Blueprint Kap. 4). Retry ja, Provider-Wechsel nein.
 - **Kein Pricing-Auto-Sync** von Provider-APIs → Betriebs-Feature, Checkliste #19.
 - **Keine Quotas** → W1. Kosten *messen* kommt vor Kosten *begrenzen*.
@@ -122,4 +122,4 @@ Retry-Beweis: Rate-Limit provozieren (oder im Adapter simulieren) → `run:show`
 
 ## 12. Ausblick
 
-Dein System spricht mit mehreren Providern, übersteht Rate-Limits und kennt seine Kosten. Aber es liefert Prosa — und Prosa muss man parsen. **Schritt 4: Das LLM als Funktion** macht aus `complete()` einen typisierten Funktionsaufruf mit garantiert schema-konformem JSON. Ab jetzt freigeschaltet: **W1 (Admin-UI & Quotas)**.
+Dein System spricht mit mehreren Providern, übersteht Rate-Limits und kennt seine Kosten. Aber es liefert Prosa — und Prosa muss man parsen. **Schritt 4: Das LLM als Funktion** macht aus `complete()` einen typisierten Funktionsaufruf mit garantiert schema-konformem JSON. Ab jetzt freigeschaltet: **W1 (Admin-UI & Quotas)** und **W15 (Runs mit der Entwickler-KI analysieren)**.

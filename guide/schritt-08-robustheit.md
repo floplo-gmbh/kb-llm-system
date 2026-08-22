@@ -115,4 +115,4 @@ Neu: `LlmStep { id, runId, index, type (llm|tool), status, startedAt, finishedAt
 
 ## 12. Ausblick
 
-Robust — aber autoritär: Der [Agent](../glossary/agent.md) führt jedes Tool sofort aus. Bevor er E-Mails *senden* darf, braucht es den Menschen in der Schleife. **Schritt 9** verallgemeinert `SUSPENDED` zum generischen Suspend/Resume mit Approval. Ab jetzt freigeschaltet: **W7 (Event-Bus & Policy)** und **W8 (Tiers & Sub-Agents)**.
+Robust — aber autoritär: Der [Agent](../glossary/agent.md) führt jedes Tool sofort aus. Bevor er E-Mails *senden* darf, braucht es den Menschen in der Schleife. **Schritt 9** verallgemeinert `SUSPENDED` zum generischen Suspend/Resume mit Approval. Ab jetzt freigeschaltet: **W7 (Event-Bus & Policy)**, **W8 (Tiers & Sub-Agents)**, **W2 (Kontext-Management)** und **W3 ([Attachments](../glossary/attachment.md))** — die letzten beiden brauchen die Step-Timeline, die du gerade gebaut hast.

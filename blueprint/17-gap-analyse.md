@@ -83,7 +83,7 @@ Ein Review gegen das agent-native-Framework (BuilderIO) deckte eine systematisch
 
 **[Adapter](../glossary/adapter.md)/UI (Kap. 12):** angedockte und Vollbild-Oberfläche · UI-Kontext-Awareness (`view_screen`/`navigate`) · selektive Modellwahl durch den Nutzer.
 
-**Präzisierungen bestehender Entscheidungen:** Approval als Prädikat mit fail-closed ([D-034](../decisions/D-034-approval-praedikat.md)) · Output-Schema auf Tool-Ebene ([D-036](../decisions/D-036-output-schema-tool-ebene.md)) · Parallelität per Flag statt Vertagung ([D-035](../decisions/D-035-parallelitaet-per-flag.md)) · Learnings-Erfassung als [Skill](../glossary/skill.md) ([D-040](../decisions/D-040-learnings-als-skill.md)) · Eval-Gate in CI ([D-038](../decisions/D-038-eval-gate-in-ci.md)).
+**Präzisierungen bestehender Entscheidungen:** Approval als Prädikat mit fail-closed ([D-034](../decisions/D-034-approval-praedikat.md)) · Output-Schema auf Tool-Ebene ([D-036](../decisions/D-036-output-schema-tool-ebene.md)) · Parallelität statt Vertagung ([D-035](../decisions/D-035-parallelitaet-per-flag.md), inzwischen abgelöst durch [D-056](../decisions/D-056-parallelitaet-als-default.md)) · Learnings-Erfassung als [Skill](../glossary/skill.md) ([D-040](../decisions/D-040-learnings-als-skill.md)) · Eval-Gate in CI ([D-038](../decisions/D-038-eval-gate-in-ci.md)).
 
 **Geprüft und verworfen:** „maximale Iterationen" und „MCP-Server einbinden" standen auf der Kandidatenliste, waren aber bereits abgedeckt (`maxSteps`/[D-007](../decisions/D-007-limits-als-failed.md) bzw. Wahlmodul W5).
 

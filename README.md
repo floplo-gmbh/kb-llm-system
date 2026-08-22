@@ -19,7 +19,7 @@ Ein self-contained, auditierbares LLM-/Agent-/Chatbot-System — als **verknüpf
 
 **„Ich will bauen"** → starte mit der [Serien-Übersicht](./guide/00-uebersicht.md). Der Guide führt in 10 Schritten + 16 Wahlmodulen vom ersten LLM-Call zum autonomen Agenten — jeder Schritt endet lauffähig und hat eine **Konformitätsprüfung**, die deine Entwickler-KI report-first gegen deinen Code ausführt.
 
-**„Ich will nachschlagen"** → der [Blueprint](./blueprint/00-index.md) ist der normative Plan (16 Kapitel), [`reference/`](./reference/) enthält die Spezifikations-Artefakte (Datenmodell, Event-Katalog, Tool-Deskriptor, Fehlertaxonomie, Umsetzungs-Checkliste), [`decisions/`](./decisions/) die Begründungen im ADR-Stil.
+**„Ich will nachschlagen"** → der [Blueprint](./blueprint/00-index.md) ist der normative Plan (17 Kapitel), [`reference/`](./reference/) enthält die Spezifikations-Artefakte (Datenmodell, Event-Katalog, Tool-Deskriptor, Fehlertaxonomie, Umsetzungs-Checkliste), [`decisions/`](./decisions/) die Begründungen im ADR-Stil.
 
 ## Wie das Bundle organisiert ist
 
@@ -43,8 +43,10 @@ Ein self-contained, auditierbares LLM-/Agent-/Chatbot-System — als **verknüpf
 
 ## Integrität
 
+Zwei Skripte, beide CI-tauglich über den Exit-Code. `deno run --allow-read --allow-write scripts/build_indexes.ts` erzeugt die neun `index.md` aus `title` + `description` der Knoten und leitet die Zählungen im Root-Index ab, statt sie zu pflegen; mit `--check` schreibt es nichts und schlägt fehl, sobald ein Index veraltet ist. `log.md` bleibt handgepflegt und wird nie überschrieben.
+
 `python3 scripts/check_bundle.py` prüft deterministisch in zwei Teilen: **OKF-v0.2-Konformität** (Frontmatter, `type`, reservierte Dateinamen, `status`-Vokabular, Actor-Konvention, `sources`, `okf_version`) und **Bundle-Erweiterungen** (eindeutige IDs, auflösbare Relationen, Typ-Verzeichnis-Zuordnung, keine toten Links, vorhandene `description`, `term_de` auf jedem Begriff). Erreichte `stale_after`-Daten erscheinen als Hinweis. CI-tauglich (Exit-Code).
 
 ## Status
 
-Ausgearbeitet, Stand Blueprint v2.6: Glossar (37 Begriffe, englische Lemmata mit deutscher Entsprechung in `term_de`), Konzepte (29), Entscheidungen (54 ADRs), Blueprint (16 verlinkte Kapitel inkl. v2.1-/v2.2-/v2.3-Ergänzungen), Guide (10 Schritte + 16 Wahlmodule), Referenz-Artefakte „Funktionskatalog der Chat-Oberfläche“, „Prompt Caching“ und „Agent Skills — Format“. Format: OKF v0.2. Knoten mit `status: draft` sind definierte Platzhalter mit benannter normativer Quelle. Verbleibende `status: stub`-Dateien (reference/, examples/) sind definierte Platzhalter mit benannter normativer Quelle.
+Ausgearbeitet, Stand Blueprint v2.6: Glossar (38 Begriffe, englische Lemmata mit deutscher Entsprechung in `term_de`), Konzepte (29), Entscheidungen (55 ADRs), Blueprint (17 verlinkte Kapitel inkl. v2.1-/v2.2-/v2.3-Ergänzungen), Guide (10 Schritte + 16 Wahlmodule), Referenz-Artefakte „Funktionskatalog der Chat-Oberfläche“, „Prompt Caching“ und „Agent Skills — Format“. Format: OKF v0.2. Knoten mit `status: draft` sind definierte Platzhalter mit benannter normativer Quelle. Verbleibende `status: stub`-Dateien (reference/, examples/) sind definierte Platzhalter mit benannter normativer Quelle.

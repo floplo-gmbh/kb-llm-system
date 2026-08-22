@@ -47,6 +47,8 @@ relations:
   target: decision:D-049-cache-klassen-im-call
 - predicate: decided_in
   target: decision:D-050-kostenabgleich-provider
+- predicate: decided_in
+  target: decision:D-055-concurrency-kappe-pro-modell
 - predicate: taught_in
   target: guide:modul-w15
 status: stable
@@ -127,8 +129,8 @@ Speicherneutral (Tabelle, Dokument oder S3-Referenz ist Implementierung), verbin
 
 | Entity | Kernfelder |
 |---|---|
-| `LlmProvider` | key, name, endpointConfig |
-| `LlmModel` | providerKey, modelId, capabilities, contextLength, status |
+| `LlmProvider` | key, name, endpointConfig (mit **maxConcurrent** als Provider-Default, [D-055](../decisions/D-055-concurrency-kappe-pro-modell.md)) |
+| `LlmModel` | providerKey, modelId, capabilities, contextLength, status, **maxConcurrent?** (Modell-Override, [D-055](../decisions/D-055-concurrency-kappe-pro-modell.md)) |
 | `LlmTierMapping` | tier, modelRefs[] mit Priorität, scope (Umgebung/Mandant) |
 | `LlmPricing` | modelRef, validFrom, inputPreis/MTok, outputPreis/MTok, **cacheReadPreis/MTok, cacheWritePreis/MTok je TTL-Klasse** — zeitversioniert |
 
@@ -160,6 +162,7 @@ Speicherneutral (Tabelle, Dokument oder S3-Referenz ist Implementierung), verbin
 | `AgentWorkingMemory` | definitionKey, scopeType, scopeId, document (JSON), updatedAt | Agent (Kap. 8) |
 | `Attachment` / `AttachmentRepresentation` | Original + n Repräsentationen (kind, ref, producedByRunId?) | Attachment (Kap. 9) |
 | `Chat` / `ChatMessage` | Chat: threadId; Message: parts, supersededBy?/revision | Chat (Kap. 12) |
+| `AgentResourceFeedback` | Meldung an einer Agent-Resource: resourcePath, resourceScope, resourceVersion, category, runId, status — Feldliste in Kap. 14 | Agent (Kap. 14) |
 
 **Verbindliche Modell-Entscheidungen:** (1) `LlmStep` ist das Rückgrat der Runtime-Runs — `LlmCall` und `LlmToolExecution` sind typ-spezifische Detailsätze *unter* einem Step, nicht lose am Run; Single-Invocation-Runs sind die definierte Ausnahme (`stepId` NULL, `runId` direkt). (2) `LlmCall` mit `attempt`-Feld, 1:n am LLM-Step — die [Invocation](../glossary/invocation.md)≠Call-Trennung (Kap. 2) im Datenmodell; Retries sichtbar, Tokens pro Roundtrip, keine NULL-Lücken. (3) Payloads als austauschbare, verschlüsselte Storage-Referenz, entkoppelt von Call/ToolExecution (Blob-Entity empfohlen, Inline-Refs zulässig). (4) Ein Turn (User-Nachricht + Antwort) ist keine Entity — es ist schlicht ein `LlmRun` am [Thread](../glossary/thread.md) (Kap. 2).
 
@@ -177,7 +180,7 @@ Speicherneutral (Tabelle, Dokument oder S3-Referenz ist Implementierung), verbin
 
 **Konzepte (Wie funktioniert es?):** [audit-as-tooling](../concepts/audit-as-tooling.md) · [audit-chain](../concepts/audit-chain.md)
 
-**Entscheidungen (Warum so?):** [D-002](../decisions/D-002-payloads-byte-exakt.md) · [D-022](../decisions/D-022-single-invocation-runs.md) · [D-023](../decisions/D-023-payload-blob-empfehlung.md) · [D-024](../decisions/D-024-kette-im-llm-modul.md) · [D-030](../decisions/D-030-audit-aufrufer-dimension.md) · [D-041](../decisions/D-041-inspector-sichtbarkeitsstufen.md) · [D-047](../decisions/D-047-audit-leseschnittstelle-agent.md) · [D-048](../decisions/D-048-abgeleitete-kennzahlen-default.md) · [D-049](../decisions/D-049-cache-klassen-im-call.md) · [D-050](../decisions/D-050-kostenabgleich-provider.md)
+**Entscheidungen (Warum so?):** [D-002](../decisions/D-002-payloads-byte-exakt.md) · [D-022](../decisions/D-022-single-invocation-runs.md) · [D-023](../decisions/D-023-payload-blob-empfehlung.md) · [D-024](../decisions/D-024-kette-im-llm-modul.md) · [D-030](../decisions/D-030-audit-aufrufer-dimension.md) · [D-041](../decisions/D-041-inspector-sichtbarkeitsstufen.md) · [D-047](../decisions/D-047-audit-leseschnittstelle-agent.md) · [D-048](../decisions/D-048-abgeleitete-kennzahlen-default.md) · [D-049](../decisions/D-049-cache-klassen-im-call.md) · [D-050](../decisions/D-050-kostenabgleich-provider.md) · [D-055](../decisions/D-055-concurrency-kappe-pro-modell.md)
 
 **Begriffe:** [caller](../glossary/caller.md) · [payload](../glossary/payload.md) · [pricing](../glossary/pricing.md) · [run-inspector](../glossary/run-inspector.md) · [subject](../glossary/subject.md) · [topic](../glossary/topic.md)
 

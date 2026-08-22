@@ -53,6 +53,8 @@ Am Ende ist Suspend/Resume **generisch**: Ein Tool-Step kann auf typisierten ext
 
 **d) `send_email` als erstes Approval-Tool:** `flags: { idempotent: false, critical: false, requiresApproval: true }` — und damit ist das Referenzszenario von Schritt 10 vorbereitet.
 
+**e) `requiresApproval` ist nicht nur ein Boolean:** Das Feld akzeptiert auch ein Prädikat `(args, ctx) => bool`, damit „Freigabe ab 10.000 €" nicht als `if` im Tool landet. Es wird **fail closed** ausgewertet — wirft oder scheitert das Prädikat, gilt Approval als erforderlich ([D-034](../decisions/D-034-approval-praedikat.md), Blueprint Kap. 6).
+
 ## 5. Datenmodell-Delta
 
 Erweitert: `LlmStep.suspendReason?`, `LlmStep.suspendPayloadRef?`, `LlmStep.resumeInputRef?`, `LlmStep.expectedInputSchema?`; `LlmRun.statusReason` nutzt die drei Suspend-Reasons. (Alternativ als `LlmRunArtifact(type=suspend_request)` — beides blueprint-konform; wichtig ist: Schema + Payload persistiert, Input auditiert.)
@@ -87,6 +89,7 @@ Im Chat: „Schreib Max eine E-Mail, dass das Meeting auf 15 Uhr verschoben ist.
 | 9.6 | Alle drei Suspend-Fälle nutzen denselben Mechanismus (ein Codepfad, drei Reasons) | Code-Inspektion: keine drei Parallel-Implementierungen | ja |
 | 9.7 | Chat rendert `awaiting_approval` als Standard-Darstellung mit Args + Approve/Reject | UI-Test | ja |
 | 9.8 | Resume ist berechtigungsgeprüft und auditiert (wer, wann, welcher Input) | `run:show` + AuthZ-Test | ja |
+| 9.9 | Ein Prädikat als `requiresApproval` wird fail closed ausgewertet: wirft es, wird suspendiert statt ausgeführt | Testlauf mit absichtlich werfendem Prädikat ([D-034](../decisions/D-034-approval-praedikat.md)) | ja |
 
 ## 10. Entscheidungen dieses Schritts — und warum
 

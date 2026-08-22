@@ -37,7 +37,7 @@ Mechanik: [Action-Parität](../../concepts/action-parity.md) und [Tool-Katalog-S
 4. **[Exposure Flags](../../glossary/exposure-flag.md)** ergänzen (`agentTool`, `httpEndpoint`, `publicAgent`, `sandboxCallable`) mit permissiven Defaults; UI-Kleinkram und auth-nahe Operationen sofort restriktiv setzen ([D-029](../../decisions/D-029-expositions-flags.md)).
 5. **Caller-Audit** (`ActionExecution` mit `caller`, Identität, redigierten Argumenten, optional `runId`/`stepId`) — ohne diesen Punkt ist das Modul **nicht** abgeschlossen ([D-030](../../decisions/D-030-audit-aufrufer-dimension.md)).
 6. **Katalog-Hygiene:** CRUD-artig schneiden, ungenutzte Operationen aus der Modellsicht nehmen; ab ~25 Tools kompakter Standardkatalog + `tool_search`.
-7. Optional, aber billig: `outputSchema` mit `warn`-Strategie ([D-036](../../decisions/D-036-output-schema-tool-ebene.md)) und `parallelSafe` auf lesenden Operationen ([D-035](../../decisions/D-035-parallelitaet-per-flag.md)).
+7. Optional, aber billig: `outputSchema` mit `warn`-Strategie ([D-036](../../decisions/D-036-output-schema-tool-ebene.md)). **Nicht optional:** der Geltungsbereich `scope(args)` je Operation — bei lesenden Operationen nur `reads`, bei schreibenden die tatsächlich berührte Entität statt eines pauschalen `<typ>:*` ([D-056](../../decisions/D-056-parallelitaet-als-default.md)).
 
 ## Konformitätsprüfung
 

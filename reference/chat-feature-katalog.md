@@ -2,7 +2,7 @@
 id: reference:chat-feature-katalog
 type: reference
 title: Funktionskatalog der Chat-Oberfläche
-description: 32 Funktionen der Chat-Oberfläche in sechs Gruppen, jede mit Entscheidungsfrage
+description: 41 Funktionen der Chat-Oberfläche in sechs Gruppen, jede mit Entscheidungsfrage
   und Voraussetzung.
 maturity: final
 tags: [spezifikation]

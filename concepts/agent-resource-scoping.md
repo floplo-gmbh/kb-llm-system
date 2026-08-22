@@ -50,8 +50,8 @@ Der **Pfad bestimmt die Verwendung** (Konvention statt Typ-Explosion):
 | `memory/…`, `LEARNINGS.md` | Zustand bzw. geteilte Lernpunkte |
 | `mcp-servers/<slug>.json` | MCP-Registrierung |
 | `modes/<slug>.md` | [Modus](../glossary/mode.md) — Beschreibung (Auslösesituation), Körper, optionaler Werkzeugumfang |
-| `modes/<slug>/skills/<name>.md` | interner, modus-gebundener [Skill](../glossary/skill.md) — nicht im Nutzerkatalog |
-| `internal-skills/<slug>.md` | interner, **globaler** Skill — immer verfügbar, für den Nutzer nicht einsehbar |
+| `modes/<slug>/skills/<name>/SKILL.md` | interner, modus-gebundener [Skill](../glossary/skill.md) — nicht im Nutzerkatalog |
+| `internal-skills/<slug>/SKILL.md` | interner, **globaler** Skill — immer verfügbar, für den Nutzer nicht einsehbar |
 | `user-specifications.md` | [Form-Vorgaben des Nutzers](../glossary/user-specifications.md), nur über validierendes [Tool](../glossary/tool.md) beschreibbar |
 
 **Auflösung beim Lesen:** Für einen Pfad gewinnt der spezifischste Scope — `global → organization → personal`. Nichts wird kopiert; die Kaskade wird zur Laufzeit aufgelöst, und die effektive Fassung ist anzeigbar („woher kommt dieser Wert?").

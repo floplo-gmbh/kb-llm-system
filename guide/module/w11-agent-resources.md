@@ -49,4 +49,4 @@ Mechanik: [Agent-Resources & Scope-Kaskade](../../concepts/agent-resource-scopin
 | W11.5 | Instructions bleiben versioniert; das Audit referenziert weiterhin eine stabile Version | `run:show` nach Resource-Änderung | ja |
 | W11.6 | Persönliche Ressourcen sind gegen fremden Zugriff geschützt (Owner-Scoping) | AuthZ-Test mit zwei Nutzern | ja |
 | W11.7 | Maximal drei Ebenen; keine vierte Vererbungsstufe eingeführt | Schema-/Code-Review | ja |
-| W11.8 | Sub-Agent-Profile aus `agents/*` sind als Delegationsziele nutzbar und tragen `parentRunId` | Delegations-Testlauf | nein |
+| W11.8 | Sub-Agent-Profile aus `agents/*` sind als Delegationsziele nutzbar und tragen `parentRunId` | Delegations-Testlauf — setzt **W8** voraus (dort kommt `run_agent`) | nein |

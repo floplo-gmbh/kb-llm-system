@@ -17,6 +17,10 @@ relations:
   target: decision:D-032-ein-chat-dynamische-aufloesung
 - predicate: decided_in
   target: decision:D-035-parallelitaet-per-flag
+- predicate: decided_in
+  target: decision:D-055-concurrency-kappe-pro-modell
+- predicate: decided_in
+  target: decision:D-056-parallelitaet-als-default
 - predicate: uses
   target: concept:write-before-execute
 - predicate: uses
@@ -76,7 +80,7 @@ Die chat-freie Loop: LLM-Invocation in Schleife mit Tool-Ausführung, definierte
 - Die Runtime ist **eigenständig und adapter-frei** — Chat, Cron und Orchestrator konsumieren sie.
 - **Die Loop gehört der Runtime:** Fremd-SDKs (Symfony AI, Vercel AI SDK, …) dürfen unterhalb der L1-Naht helfen (Wire-Protokoll, SPI-Implementierung), aber **nie den Kontrollfluss oberhalb besitzen**. Eine geliehene Loop kann Step-Grenzen, Cancel-Poll und Suspend nicht garantieren.
 - **Die Loop:** (1) Kontext bauen (Steps → MessageBag, [Context Processors](../glossary/context-processor.md)), (2) LLM-Step, (3) bei `finishReason: tool_calls` → Tool-Steps, (4) Abbruchbedingungen prüfen (`maxSteps`, Token-/Kostenbudget, Timeout, Cancel-Flag), (5) → (1). Sie gilt für Runtime-Runs; Single-Invocation-Runs laufen ohne Loop direkt über L1 (→ Kap. 5).
-- **Terminal-Status:** `COMPLETED`, `FAILED` (mit Reason-Code — auch Limit-Überschreitung: `FAILED(code=limit_reached)`), `CANCELLED`, `SUSPENDED`.
+- **Run-Status:** terminal sind `COMPLETED`, `FAILED` (mit Reason-Code — auch Limit-Überschreitung: `FAILED(code=limit_reached)`) und `CANCELLED`. `SUSPENDED` ist **kein** Endzustand, sondern ein wartender: der Run wird per Resume fortgesetzt und endet erst danach terminal (siehe Suspend/Resume unten).
 - **Step-Persistenz:** Status `RUNNING` schreiben + committen → ausführen → Ergebnis schreiben + committen (write-before-execute). Keine DB-Transaktion über LLM-/Tool-Ausführung hinweg.
 - **Crash-Recovery nach Step-Typ:** `RUNNING`-LLM-Step ohne Ergebnis → gefahrlos neu ausführen. `RUNNING`-Tool-Step → **Tools deklarieren Idempotenz**; idempotente werden wiederholt, nicht-idempotente führen zu `SUSPENDED(reason=uncertain_tool_state)` mit expliziter Entscheidung (Mensch/Policy). Jeder Tool-Step erhält einen **Idempotenz-Key** über den Tool-Kontext (Exactly-Once durchreichbar an externe APIs).
 - **Kontext-Rekonstruktion deterministisch:** `MessageBag = f(Input, Steps[], persistierte Kompaktierungs-Artefakte)`. Kompaktierung wird beim Resume **nie neu berechnet** — Summaries/Trimmings sind persistierte Run-State-Artefakte; Resume ist ein reiner Lese-und-Weiter-Vorgang.
@@ -90,14 +94,17 @@ Die chat-freie Loop: LLM-Invocation in Schleife mit Tool-Ausführung, definierte
 - **Watchdog/Reaper — verwaiste Runs werden aktiv gefunden:** Der ausführende Worker schreibt periodisch (an jeder Step-Grenze + Intervall während langer Calls) `heartbeatAt` + `workerId` an den Run. Ein **Reaper-Prozess** (host-gescheduled, wie alles) scannt periodisch nach `RUNNING`-Runs mit überfälligem Heartbeat, emittiert `run.orphan_detected`, nimmt einen **Lock pro Run** (Schutz gegen Doppel-Recovery und gegen noch lebende Worker) und stößt die normale Recovery an: LLM-Step → Re-Enqueue in die Worker-Queue; nicht-idempotenter Tool-Step → `SUSPENDED(uncertain_tool_state)`. Der Reaper führt **nie selbst aus** — er diagnostiziert und delegiert. Ohne dieses Stück ist Resumability ein Feature, das nie ausgelöst wird.
 - L3 emittiert `run.*` / `step.*`-Events (→ Kap. 3).
 
-**V2:** Parallele Tool-Calls — V1 führt Tool-Calls einer Runde sequenziell in LLM-Reihenfolge aus; V1-Pflicht ist nur, dass Tool-Steps derselben Runde keine künstliche Abhängigkeit außer ihrem Index tragen, sodass `parallelToolCalls: true` später rein additiv ist. Tier-Eskalation als Retry-Strategie (opt-in).
+**V2:** Tier-Eskalation als Retry-Strategie (opt-in).
 
 
 **dynamische Auflösung, Agent-Teams, Parallelität**
 
 - **Auflösung pro Turn statt statisch pro Definition:** [Skills](../glossary/skill.md) und Tool-Sichtbarkeit werden situativ aufgelöst; die [Agent-Definition](../glossary/agent-definition.md) beschreibt den *Rahmen* (Identität, Guardrails, Limits, erlaubte Tiers), nicht mehr den Anwendungsfall ([D-032](../decisions/D-032-ein-chat-dynamische-aufloesung.md)). **Statisch bleiben Identität, Guardrails und Limits** — dynamisch ist nur, was der [Agent](../glossary/agent.md) *weiß* und *tun kann*.
 - **[Agent-Teams](../glossary/agent-team.md):** Sub-Agent-Profile (`agents/<slug>.md`, → Kap. 8) sind benannte Delegationsziele mit Rolle, Beschreibung und optionalem Tier — für den Orchestrator wählbar, für Menschen adressierbar. Technisch unverändert Delegation über Tools mit `parentRunId`.
-- **Parallelität ist nicht mehr pauschal V2:** Default sequenziell; Tools mit `parallelSafe: true` (typisch: lesende Operationen) dürfen innerhalb einer Runde nebenläufig laufen. Mutierende Operationen serialisieren weiterhin, die Crash-Recovery bleibt unverändert konservativ ([D-035](../decisions/D-035-parallelitaet-per-flag.md)).
+- **Parallelität ist der Default, nicht die Ausnahme:** Die Tool-Calls einer Runde werden nebenläufig ausgeführt. Serialisiert wird genau dort, wo zwei Aufrufe **denselben Geltungsbereich schreiben** — die `writes` aus der Deklaration `scope(args)` schneiden sich (→ Kap. 6). Lesen kollidiert nicht. Über die Ausnahme entscheidet **die Runtime, nie der [Agent](../glossary/agent.md)**: Reihenfolgebedarf drückt er aus, indem er zwei Runden nimmt; ein Signal innerhalb einer Runde existiert nicht und wird nicht eingeführt ([D-056](../decisions/D-056-parallelitaet-als-default.md)). Kein Toolname steht dafür im Loop-Code.
+- **Ergebnisreihenfolge ist unabhängig von der Ausführungsreihenfolge:** Tool-Ergebnisse gehen **immer in der Eingangsreihenfolge der `tool_calls`** zurück ans Modell, egal welcher Aufruf zuerst fertig war.
+- **Wie viele gleichzeitig laufen, entscheidet nicht der Scheduler:** Er startet; begrenzt wird an der Ressource — durch die Concurrency-Kappe des tatsächlich aufgerufenen Modells ([D-055](../decisions/D-055-concurrency-kappe-pro-modell.md)). Ein wartender Aufruf ist trotzdem ein nebenläufiger Aufruf.
+- **Die Crash-Recovery bleibt pro Tool-Step konservativ.** Mehrere gleichzeitig unsichere Tool-Zustände einer Runde sind mehrere Steps mit je eigenem Ergebnis, kein Sonderfall: `SUSPENDED(reason=uncertain_tool_state)` gilt pro Step. Das war der Einwand, mit dem Parallelität ursprünglich vertagt wurde ([D-035](../decisions/D-035-parallelitaet-per-flag.md), abgelöst).
 
 **Modus-Auflösung**
 
@@ -115,7 +122,7 @@ Die chat-freie Loop: LLM-Invocation in Schleife mit Tool-Ausführung, definierte
 - **Kooperative Cancellation:** harte Abbrüche mitten im Tool erzeugen genau die inkonsistenten Zustände, die das Step-Modell verhindern soll.
 - **Suspend in V1 statt V2:** `SUSPENDED` existiert wegen Crash-Recovery ohnehin; die Verallgemeinerung ist billig, und Tool-Approval ist für seiteneffekt-behaftete Agents (E-Mail-Versand) Grundausstattung, kein Luxus.
 - **Datei → DB-Seeding statt zwei Wahrheiten:** Git-Diffs für Prompts + genau eine Runtime-Wahrheit + Audit-Referenzierbarkeit.
-- **Parallelität verschoben:** geringer Latenzgewinn in den Referenz-Use-Cases vs. mehrere gleichzeitig unsichere Tool-Zustände in der Crash-Recovery.
+- **Parallelität — von der Vertagung über das Flag zum Default:** Ursprünglich verschoben (geringer Latenzgewinn in den Referenz-Use-Cases vs. mehrere gleichzeitig unsichere Tool-Zustände in der Crash-Recovery), dann per `parallelSafe` opt-in geöffnet ([D-035](../decisions/D-035-parallelitaet-per-flag.md)), heute Default mit Serialisierung über den Geltungsbereich ([D-056](../decisions/D-056-parallelitaet-als-default.md)). Der Einwand, der beide Zwischenstufen erledigt: Innerhalb einer Runde kann es gar keine Datenabhängigkeit geben — das Modell setzt alle `tool_calls` ab, bevor es ein Ergebnis gesehen hat. Übrig bleiben Schreibkonflikte, und die hängen am Argument, nicht am Tool.
 - **Keine freie Modellwahl durch das LLM:** Ein Agent, der sich selbst hochstufen kann, sprengt sein eigenes Budget; Modellwahl muss aus der Definition erklärbar bleiben. Delegation über vordefinierte Sub-Agent-Tools erreicht dasselbe sauber.
 - **Reaper diagnostiziert, führt nicht aus:** Recovery-Ausführung gehört in die normale Worker-Infrastruktur (Locks, Nebenläufigkeit, Monitoring inklusive); ein ausführender Reaper wäre ein zweiter, schlechter Worker.
 
@@ -125,7 +132,7 @@ Die chat-freie Loop: LLM-Invocation in Schleife mit Tool-Ausführung, definierte
 
 **Konzepte (Wie funktioniert es?):** [chat-modes](../concepts/chat-modes.md) · [cooperative-cancellation](../concepts/cooperative-cancellation.md) · [declarative-agent-seeding](../concepts/declarative-agent-seeding.md) · [reaper-pattern](../concepts/reaper-pattern.md) · [step-state-machine](../concepts/step-state-machine.md) · [sub-agent-delegation](../concepts/sub-agent-delegation.md) · [suspend-resume](../concepts/suspend-resume.md) · [write-before-execute](../concepts/write-before-execute.md)
 
-**Entscheidungen (Warum so?):** [D-005](../decisions/D-005-suspended-statt-auto-retry.md) · [D-006](../decisions/D-006-kompaktierung-artefakte-persistieren.md) · [D-007](../decisions/D-007-limits-als-failed.md) · [D-008](../decisions/D-008-cancellation-kooperativ.md) · [D-009](../decisions/D-009-write-before-execute.md) · [D-010](../decisions/D-010-suspend-in-v1.md) · [D-011](../decisions/D-011-datei-db-seeding.md) · [D-012](../decisions/D-012-keine-freie-modellwahl.md) · [D-013](../decisions/D-013-reaper-diagnostiziert.md) · [D-014](../decisions/D-014-loop-ownership.md) · [D-032](../decisions/D-032-ein-chat-dynamische-aufloesung.md) · [D-035](../decisions/D-035-parallelitaet-per-flag.md) · [D-043](../decisions/D-043-modus-als-prompt-sektion.md)
+**Entscheidungen (Warum so?):** [D-005](../decisions/D-005-suspended-statt-auto-retry.md) · [D-006](../decisions/D-006-kompaktierung-artefakte-persistieren.md) · [D-007](../decisions/D-007-limits-als-failed.md) · [D-008](../decisions/D-008-cancellation-kooperativ.md) · [D-009](../decisions/D-009-write-before-execute.md) · [D-010](../decisions/D-010-suspend-in-v1.md) · [D-011](../decisions/D-011-datei-db-seeding.md) · [D-012](../decisions/D-012-keine-freie-modellwahl.md) · [D-013](../decisions/D-013-reaper-diagnostiziert.md) · [D-014](../decisions/D-014-loop-ownership.md) · [D-032](../decisions/D-032-ein-chat-dynamische-aufloesung.md) · [D-035](../decisions/D-035-parallelitaet-per-flag.md) · [D-043](../decisions/D-043-modus-als-prompt-sektion.md) · [D-055](../decisions/D-055-concurrency-kappe-pro-modell.md) · [D-056](../decisions/D-056-parallelitaet-als-default.md)
 
 **Begriffe:** [agent-team](../glossary/agent-team.md) · [mode](../glossary/mode.md) · [run-state](../glossary/run-state.md) · [step](../glossary/step.md)
 

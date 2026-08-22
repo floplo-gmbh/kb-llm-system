@@ -12,7 +12,7 @@ relations:
   target: blueprint:kap-07
 - predicate: taught_in
   target: guide:schritt-07
-status: stable
+status: deprecated
 generated: { by: claude/opus-5, at: 2026-07-25 00:00:00+00:00 }
 sources:
 - id: agent-native
@@ -23,6 +23,8 @@ sources:
 ---
 
 # D-035 — Parallele Tool-Calls per Flag statt pauschaler Vertagung
+
+> **Abgelöst durch [D-056](./D-056-parallelitaet-als-default.md)** (`status: deprecated`). Das Flag `parallelSafe` existiert nicht mehr; Default ist parallel, serialisiert wird über den deklarierten Geltungsbereich eines Aufrufs. Warum die Abwägung hier nicht mehr trägt: Sie unterstellt, es gäbe innerhalb einer Runde Abhängigkeiten zu schützen — das Modell setzt aber alle `tool_calls` ab, bevor es ein Ergebnis gesehen hat, sodass nur Schreibkonflikte übrig bleiben, und die hängen am Argument, nicht am Tool. Dieser Knoten bleibt als Historie stehen und wird nicht mehr gepflegt.
 
 ## Kontext
 
@@ -42,3 +44,5 @@ Variante 3. Damit wird aus einer Vertagung ein Vertrag: Die Deklaration liegt be
 
 - Positiv: spürbar schnellere Recherche-Runden (n Lese-Tools gleichzeitig) ohne Risiko bei Seiteneffekten; die Crash-Recovery bleibt so konservativ wie zuvor.
 - Negativ: ein weiteres Deklarations-Flag — die Ehrlichkeit der Deklaration ist wieder die Voraussetzung, wie bei `idempotent`.
+
+**Nachfolge:** Die Frage „welche [Calls](../glossary/call.md) dürfen nebenläufig laufen" beantwortet jetzt [D-056](./D-056-parallelitaet-als-default.md) über den Geltungsbereich statt über ein Flag; „wie viele gleichzeitig" regelt unverändert die Concurrency-Kappe [D-055](./D-055-concurrency-kappe-pro-modell.md).

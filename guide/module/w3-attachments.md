@@ -8,7 +8,7 @@ maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on
-  target: guide:schritt-06
+  target: guide:schritt-08
 - predicate: uses
   target: concept:attachment-pipeline
 - predicate: uses
@@ -19,7 +19,7 @@ status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 modul: W3
 serie: LLM-System von Grund auf
-voraussetzung: Schritt 6
+voraussetzung: Schritt 8 (W3.10 zusätzlich Schritt 9)
 ---
 
 # Wahlmodul W3 — Attachments & Multimodalität
@@ -40,7 +40,7 @@ Mechanik: [Attachment-Pipeline](../../concepts/attachment-pipeline.md). Reihenfo
 4. **Preprocessing:** deterministisch (pdftotext) = Metadaten; LLM-basiert (Bildbeschreibung) = eigene Runs ([Topic](../../glossary/topic.md) `attachment_description`, `fast`). **Lazy default.**
 5. **Output-Seite:** Message-Part `file` + Event `attachment.created` für Agent-Artefakte.
 6. **Ingest-Minimum** erheben: Typ, Umfang, Struktur, Textverfügbarkeit — deterministisch, ohne LLM. Das ist die Entscheidungsgrundlage des Agenten, nicht die Verarbeitung.
-7. **Materialisierungs-Tools** bereitstellen (Textextraktion, Bildbeschreibung, Transkription, Tabellenextraktion, Zusammenfassung, Indexierung): lesend, `parallelSafe: true`, jeweils mit deklariertem Umfangslimit. Der Agent wählt situativ ([D-046](../../decisions/D-046-agent-entscheidet-verarbeitung.md)).
+7. **Materialisierungs-Tools** bereitstellen (Textextraktion, Bildbeschreibung, Transkription, Tabellenextraktion, Zusammenfassung, Indexierung): lesend (Geltungsbereich nur `reads`, damit nie kollidierend), jeweils mit deklariertem Umfangslimit. Der Agent wählt situativ ([D-046](../../decisions/D-046-agent-entscheidet-verarbeitung.md)).
 8. **Cache-Schlüssel prüfen:** Identität **plus Operation** — sonst bekommt der zweite Aufrufer die Materialisierung des ersten.
 9. **Kostendeckel:** oberhalb der Limits greift das Approval-Prädikat ([D-034](../../decisions/D-034-approval-praedikat.md)) statt stiller Verarbeitung.
 
@@ -55,6 +55,6 @@ Mechanik: [Attachment-Pipeline](../../concepts/attachment-pipeline.md). Reihenfo
 | W3.5 | Vom [Agent](../../glossary/agent.md) erzeugte Dateien erscheinen als `file`-Part + `attachment.created` | [Tool](../../glossary/tool.md) mit Dateierzeugung testen | ja |
 | W3.6 | Ingest-Minimum ist deterministisch und LLM-frei | Upload-Test: Merkmale erhoben, kein Run erzeugt | ja |
 | W3.7 | Der Agent wählt die Materialisierung über Tools; es existiert **keine** feste Verarbeitungskette pro Dateityp — es sei denn, die [Agent-Definition](../../glossary/agent-definition.md) erklärt eager ausdrücklich | Code-Analyse + zwei Testläufe mit derselben Datei und verschiedenen Aufgaben: verschiedene Materialisierungen | ja |
-| W3.8 | Mehrere Dateien werden in einer Runde parallel materialisiert (`parallelSafe`) | Testlauf mit drei Dateien; Step-Timeline prüfen | ja |
+| W3.8 | Mehrere Dateien werden in einer Runde parallel materialisiert (lesender Geltungsbereich, keine Kollision) | Testlauf mit drei Dateien; Step-Timeline prüfen | ja |
 | W3.9 | Cache-Schlüssel enthält Operation, nicht nur Input-Identität | Dieselbe Datei mit zwei Operationen: zwei Cache-Einträge, korrekte Ergebnisse | ja |
 | W3.10 | Umfangslimits greifen; oberhalb wird Freigabe verlangt statt still verarbeitet | Testlauf mit übergroßem Dokument | ja |
