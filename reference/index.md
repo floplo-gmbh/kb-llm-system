@@ -7,4 +7,4 @@
 * [Fehlertaxonomie (4 Klassen)](fehlertaxonomie.md) - Stub: die vier Fehlerklassen der Invocation; normative Quelle ist Blueprint-Kapitel 4. *(Entwurf)*
 * [Prompt Caching — Mechanik, Provider-Matrix, Betriebsregeln](prompt-caching.md) - Die Anbieter-Ebene zur Cache-Grenze aus D-044 — Fachbegriffe, prefix-basierte Mechanik, Provider-Matrix, Invalidierungsregeln und die Messgrößen, die das Audit dafür führen muss.
 * [Tool-Deskriptor (4 Flags)](tool-deskriptor.md) - Stub: Tool-Deskriptor mit Verhaltens- und Exposure Flags; normative Quelle ist Blueprint-Kapitel 6. *(Entwurf)*
-* [Umsetzungs-Checkliste (49 Fragen)](umsetzungs-checkliste.md) - Stub: die Technikentscheidungen pro Zielsystem; normative Quelle ist Blueprint-Kapitel 16. *(Entwurf)*
+* [Umsetzungs-Checkliste (50 Fragen)](umsetzungs-checkliste.md) - Stub: die Technikentscheidungen pro Zielsystem; normative Quelle ist Blueprint-Kapitel 16. *(Entwurf)*

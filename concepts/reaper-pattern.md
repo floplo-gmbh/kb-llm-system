@@ -31,4 +31,6 @@ generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 
 **Vorstufe (v1):** Ohne Heartbeat/Steps kann ein Cleanup nur zeitbasiert raten — dann ausschließlich `FAILED(code=orphaned)` markieren, konservativer TTL, nie Recovery versuchen. Bewusster Wegwerf-Code Richtung v2.
 
+**Wartend ist nicht verwaist.** Der Reaper sucht `RUNNING`-Runs mit überfälligem Heartbeat; ein suspendierter Run hat keinen laufenden Heartbeat und ist kein Kandidat. Überfällige *wartende* Runs sind eine zweite, davon unabhängige Frage ([D-065](../decisions/D-065-zeitbasis-und-suspend-frist.md)) — ob derselbe Prozess sie beantwortet, ist Host-Sache.
+
 **Grenzen:** Recovery-Latenz = Scan-Intervall + Queue; Heartbeat-Timeout muss deutlich über dem längsten legitimen [Step](../glossary/step.md) liegen.

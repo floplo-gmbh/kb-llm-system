@@ -58,12 +58,12 @@ Am Ende ist Suspend/Resume **generisch**: Ein Tool-Step kann auf typisierten ext
 
 ## 5. Datenmodell-Delta
 
-Erweitert: `LlmStep.suspendReason?`, `LlmStep.suspendPayloadRef?`, `LlmStep.resumeInputRef?`, `LlmStep.expectedInputSchema?`; `LlmRun.statusReason` nutzt die vier Suspend-Reasons. (Alternativ als `LlmRunArtifact(type=suspend_request)` — beides blueprint-konform; wichtig ist: Schema + Payload persistiert, Input auditiert.)
+Erweitert: `LlmStep.suspendReason?`, `LlmStep.suspendPayloadRef?`, `LlmStep.resumeInputRef?`, `LlmStep.expectedInputSchema?`; `LlmRun.statusReason` nutzt die vier Suspend-Reasons. (Alternativ als `LlmRunArtifact(type=suspend_request)` — beides blueprint-konform; wichtig ist: Schema + Payload persistiert, Input auditiert.) Zusätzlich am Run: `suspendedAt?`, `suspendedMsTotal`, `suspendDueAt?` — die Zeitbasis des Timeouts (Kap. 5, [D-065](../decisions/D-065-zeitbasis-und-suspend-frist.md)).
 
 ## 6. Was du bewusst NICHT baust
 
 - **Keine Approval-Policies** (wer darf freigeben, Vier-Augen) → Host-Sache; die Resume-API prüft Berechtigung über die bestehende AuthZ-Invariante.
-- **Keine Timeouts/Eskalation** für wartende Runs → V2; die Admin-Warteschlange macht sie sichtbar.
+- **Keine *Durchsetzung* der Suspend-Frist** → V2. Gesetzt und angezeigt wird sie schon jetzt: Ein Suspend mit eigener Wartequelle schreibt `suspendDueAt`, ein propagierter (`awaiting_child_input`) verweist stattdessen über `waitingRunId` auf den wartenden Run ([D-061](../decisions/D-061-suspend-propagation.md)); die Admin-Warteschlange sortiert danach und markiert Überfälliges. Was fehlt, ist der Prozess, der daraus eine Konsequenz zieht. Die Vertagung ist normativ festgehalten ([D-065](../decisions/D-065-zeitbasis-und-suspend-frist.md), Kap. 7 „V2") — du darfst dich darauf verlassen, dass die Runtime keinen wartenden Run von selbst beendet.
 - **Kein Notification-Kanal-Ausbau** → ein Log/Webhook auf `run.suspended` genügt heute; W7 systematisiert das.
 
 ## 7. Stack-Entscheidungen
@@ -91,6 +91,8 @@ Im Chat: „Schreib Max eine E-Mail, dass das Meeting auf 15 Uhr verschoben ist.
 | 9.7 | Chat rendert `awaiting_approval` als Standard-Darstellung mit Args + Approve/Reject | UI-Test | ja |
 | 9.8 | Resume ist berechtigungsgeprüft und auditiert (wer, wann, welcher Input) | `run:show` + AuthZ-Test | ja |
 | 9.9 | Ein Prädikat als `requiresApproval` wird fail closed ausgewertet: wirft es, wird suspendiert statt ausgeführt | Testlauf mit absichtlich werfendem Prädikat ([D-034](../decisions/D-034-approval-praedikat.md)) | ja |
+| 9.10 | Ein Run, der länger suspendiert war als sein Zeitbudget, ist nach dem Resume **nicht** abgelaufen | Suspend auslösen, Wartezeit > Timeout verstreichen lassen, resumen — der Run läuft weiter | ja |
+| 9.11 | **Negativ:** Die Runtime beendet keinen wartenden Run von selbst, auch nicht nach `suspendDueAt` | Überfälligen Suspend stehen lassen; Status bleibt `SUSPENDED` | ja |
 
 ## 10. Entscheidungen dieses Schritts — und warum
 

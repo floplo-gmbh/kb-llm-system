@@ -58,6 +58,14 @@ Variante 3.
 - **Keine Uhr läuft im Suspend.** Für jeden Run der Kette gilt: Timeout misst aktive Arbeitszeit,
   nicht Wandzeit; der Heartbeat pausiert. Ein suspendierter Run ist für den Reaper kein Kandidat.
   Diese Regel ist **nicht optional** — ohne sie ist die Propagation wertlos.
+- **Ein propagierter Suspend hat keine eigene Frist.** `awaiting_child_input` ist der einzige
+  Suspend-Grund ohne eigene Wartequelle: Der Run wartet nicht auf einen Menschen, sondern auf
+  einen Run, der seinerseits schon eine Frist hat. Also setzt er selbst kein `suspendDueAt`,
+  sondern verweist über `waitingRunId` auf den wartenden Run und liest dessen Frist
+  ([D-065](./D-065-zeitbasis-und-suspend-frist.md)). Eine mitpropagierte Kopie wäre driftend —
+  wird die Frist unten verlängert, müssten alle Vorfahren nachgezogen werden. Dieselbe Linie
+  wie beim Baum-Budget: abgeleitet, nicht zweitgeführt
+  ([D-057](./D-057-delegationsbaum-budget.md)).
 
 ## Konsequenzen
 
@@ -74,3 +82,6 @@ Variante 3.
   Arbeitspaket, nicht in ein späteres.
 - Nicht Teil dieser Entscheidung: ob eine Delegate-Definition approval-pflichtige Tools führen
   *darf*. Das ist Definitions- und Host-Sache.
+- Konsequenz für die Anzeige: „Überfällig" ist im Baum eine Eigenschaft **eines** Runs, nicht
+  aller. Der [Run-Inspector](../glossary/run-inspector.md) muss den wartenden Run zeigen, nicht
+  die Kette der Mitwartenden als gleichermaßen überfällig markieren.

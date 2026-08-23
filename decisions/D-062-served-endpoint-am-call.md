@@ -65,8 +65,11 @@ Der [Adapter](../glossary/adapter.md) kennt die Anbieterfelder, das Datenmodell 
    nicht mit dem angeforderten oder dem zuletzt gesehenen Endpoint aufgefüllt werden — sonst
    wird aus einer Wissenslücke stillschweigend eine Falschaussage, und zwar genau in den Daten,
    mit denen die Cache-Analyse arbeitet.
-2. **Ein verletzter harter Pin ist ein Befund.** `routingMode = hard` und `servedEndpoint`
-   außerhalb der Pin-Liste → das System meldet, statt es zu verbuchen. Deterministisch prüfbar.
+2. **Ein verletzter harter Pin ist ein Befund — und nie stumm.** `routingMode = hard` und
+   `servedEndpoint` außerhalb der Pin-Liste → das System erzeugt **immer** ein Bus-Event
+   (`call.routing_violation`, → Kap. 11), statt es nur zu verbuchen. Ob der [Run](../glossary/run.md)
+   zusätzlich scheitert, entscheidet `onViolation` an der Routing-Policy
+   ([D-064](./D-064-routing-policy-pro-einsatzzweck.md)). Deterministisch prüfbar.
 
 ## Konsequenzen
 

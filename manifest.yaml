@@ -2,7 +2,7 @@
 bundle:
   id: bundle:llm-system
   title: "LLM-System von Grund auf — Blueprint, Guide & Wissensbasis"
-  version: 0.12.0
+  version: 0.13.0
   okf_version: "0.2"
   language: de
   license: TBD   # z. B. CC-BY-SA-4.0 für Inhalte
@@ -24,7 +24,8 @@ bundle:
     Auflösung statt Löschung. Ab Blueprint v2.7 mit Delegationsbaum: Budgets, Tiefe,
     Untrusted-Vererbung und Suspend-Propagation gelten baumweit. Ab Blueprint v2.8 mit
     Endpoint-Ebene: beobachteter Endpoint am Call, endpoint-abhängiger Katalog,
-    Cache-Affinität und Routing-Policy pro Einsatzzweck. Glossar-Lemmata
+    Cache-Affinität und Routing-Policy pro Einsatzzweck. Ab Blueprint v2.9 mit Zeitbasis:
+    der Run-Timeout misst aktive Arbeitszeit, und Warten hat eine Frist. Glossar-Lemmata
     sind englisch, die deutsche Entsprechung steht als `term_de` daneben.
 
 entrypoints:

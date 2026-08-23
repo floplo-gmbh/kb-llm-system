@@ -51,7 +51,9 @@ LlmModelEndpoint { providerKey, modelId, endpointSlug, capabilities?, quantizati
 LlmPricing  { modelRef, endpointSlug?, validFrom, inputPerMTok, outputPerMTok }   // endpointSlug null = gilt für alle Endpoints des Modells
 ```
 
-Der Client löst jeden Request gegen den Katalog auf: unbekanntes Modell → `PermanentError`; die Capabilities werden ab Schritt 4/5/7 zu Prüfpunkten. Bei Aggregatoren hängen Capabilities, Quantisierung und Kappe am [Endpoint](../glossary/endpoint.md) — die Auflösung läuft **Endpoint-Override → Modell-Wert → Provider-Default**. Befüllung per Seed (YAML/Code) — Pflege ist Betriebsaufgabe (Checkliste #19). Dazu gehört `maxConcurrent`: Die Kappe ist Betriebspolitik (Konto, Tarif), keine Capability — Auflösung Modell-Override → Provider-Default → **1** ([D-055](../decisions/D-055-concurrency-kappe-pro-modell.md)); konsumiert wird sie von einem Limiter **an der Ressource**, den die Loop aus Schritt 7 gar nicht kennt.
+Der Client löst jeden Request gegen den Katalog auf: unbekanntes Modell → `PermanentError`; die Capabilities werden ab Schritt 4/5/7 zu Prüfpunkten. Bei Aggregatoren hängen Capabilities und Quantisierung am [Endpoint](../glossary/endpoint.md) — die Auflösung läuft **Endpoint-Override → Modell-Wert → Provider-Default**. Befüllung per Seed (YAML/Code) — Pflege ist Betriebsaufgabe (Checkliste #19).
+
+`maxConcurrent` ist der **ausdrückliche Sonderfall**: Die Kappe ist Betriebspolitik (Konto, Tarif), keine Capability, und ihre Auflösung hängt vom Routing-Modus ab. Bei `routingMode: hard` steht der Endpoint vor dem Call fest — dann gilt Endpoint-Override → Modell-Wert → Provider-Default → **1** und der Limiter keyt auf `(ModelRef, Endpoint)`. In allen anderen Routing-Modi bleibt es bei Modell-Override → Provider-Default → **1** mit Keying nach `ModelRef` — nicht weil das genauer wäre, sondern weil der Endpoint zum Entscheidungszeitpunkt nicht feststeht ([D-055](../decisions/D-055-concurrency-kappe-pro-modell.md), [D-064](../decisions/D-064-routing-policy-pro-einsatzzweck.md)). Konsumiert wird die Kappe von einem Limiter **an der Ressource**, den die Loop aus Schritt 7 gar nicht kennt.
 
 **b) Der zweite Provider — und damit die SPI.** Mit einem [Adapter](../glossary/adapter.md) ist „provider-abstrakt" eine Behauptung; mit zweien ist es ein Vertrag. Extrahiere aus deinem Schritt-1-Adapter die [sechs SPI-Pflichten](../concepts/provider-spi.md) als explizite Schnittstelle: Request-Mapping, Sync-Parsing, Stream-Parsing (Platzhalter bis Schritt 5), Usage-Extraktion, Fehler-Mapping, Capability-Deklaration. Der zweite Adapter implementiert nur diese Schnittstelle — wenn dabei Provider-Wissen außerhalb des Adapters nötig wird, ist die Naht undicht.
 
@@ -96,7 +98,7 @@ Endpoint-Beweis (bei Aggregator-Anbindung): `run:show` zeigt am Call den tatsäc
 
 | # | Check | Bestehenskriterium | Pflicht |
 |---|---|---|---|
-| 3.1 | Modellkatalog existiert (`LlmProvider`, `LlmModel` mit Capabilities + `contextLength`, `LlmPricing` mit `validFrom`) | Schema + gefüllter Seed | ja |
+| 3.1 | Modellkatalog existiert (`LlmProvider`, `LlmModel` mit Capabilities + `contextLength`, `LlmPricing` mit `validFrom`); **bei Aggregator-Anbindung** zusätzlich `LlmModelEndpoint` und `LlmPricing` mit `endpointSlug?` — bei Direktanbindung ist die Tabelle leer und der Check trivial erfüllt | Schema + gefüllter Seed | ja |
 | 3.2 | Unbekanntes Modell → `PermanentError` vor jedem HTTP-Call | Testaufruf mit Fantasie-Modell; kein Wire-Request abgesetzt | ja |
 | 3.3 | Zwei Provider-Adapter implementieren dieselbe explizite SPI-Schnittstelle | Interface existiert; beide Adapter implementieren es; keine Provider-Verzweigung (`if provider == …`) außerhalb der Adapter | ja |
 | 3.4 | Vier Fehlerklassen existieren; Adapter mappen Provider-Fehler darauf | Typen + Mapping-Code; Testlauf ungültiger Key → `PermanentError` | ja |
@@ -105,6 +107,7 @@ Endpoint-Beweis (bei Aggregator-Anbindung): `run:show` zeigt am Call den tatsäc
 | 3.7 | Kosten in Mikro-Währungseinheiten (Integer) pro Call + Summe am Run; Preiszeile per `validFrom`-Lookup | Testaufruf, Werte gegen Handrechnung; Suche nach Float-Geld: keine Treffer | ja |
 | 3.8 | `LlmUsageDaily` wird bei `run.completed` fortgeschrieben (upsert pro date/topic/model) | Zwei Testaufrufe, Aggregat prüfen | ja |
 | 3.9 | **Negativ:** Kein Konsument außer dem Retry-Wrapper fängt `TransientError` zum Wiederholen | Suche nach Retry-Logik außerhalb des Wrappers: keine Treffer | ja |
+| 3.10 | Bei Aggregator-Anbindung trägt jeder Call `servedEndpoint`, oder `null` bei nicht meldendem Provider — nie den angeforderten Wert | zwei Testaufrufe, Feldinspektion | ja |
 
 ## 10. Entscheidungen dieses Schritts — und warum
 

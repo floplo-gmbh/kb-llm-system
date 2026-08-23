@@ -66,8 +66,12 @@ Mechanik: [Audit-Kette als Werkzeug der Entwickler-KI](../../concepts/audit-as-t
 | W15.11 | Dieselbe Frage über zwei Kanäle liefert dieselbe Antwort | ein Aufruf über CLI, einer über MCP, Vergleich | ja |
 | W15.12 | Die Präfix-Drift-Prüfung läuft in der CI und schlägt bei absichtlicher Verletzung fehl | Negativtest: volatiler Wert vor die Cache-Grenze schieben | ja |
 | W15.13 | **Negativ:** Es existiert kein Analyse-Datenpfad neben der Audit-Kette | Code-Review: keine eigene Analyse-Tabelle, kein paralleler Schreibweg | ja |
-| W15.14 | Hit Rate und Write Waste sind je Topic und [Agent-Definition](../../glossary/agent-definition.md) abrufbar | ein Aufruf über einen Zeitraum | nein |
+| W15.14 | Hit Rate und Write Waste sind je Topic, [Agent-Definition](../../glossary/agent-definition.md) **und `servedEndpoint`** abrufbar; bei Aggregator-Providern wird ein Aggregat ohne Endpoint-Dimension als solches gekennzeichnet und nicht als Kennzahl ausgegeben | ein Aufruf über einen Zeitraum mit mindestens zwei bedienenden Endpoints | nein |
 | W15.15 | Der Kosten-Drift hat einen Schwellwert und meldet den Preiskatalog, nicht den Run | Konfiguration + ein provozierter Drift | nein |
+| W15.16 | `servedEndpoint` ist bei nicht meldenden [Providern](../../glossary/provider.md) `null`, nie der angeforderte oder zuletzt gesehene Wert | Testlauf gegen einen Provider ohne Endpoint-Meldung; zusätzlich Code-Review auf Auffüll-Logik | ja |
+| W15.17 | Ein Call mit `routingMode = hard` und `servedEndpoint` außerhalb der Pin-Liste erzeugt einen sichtbaren Befund | Negativtest: Pin auf einen Endpoint setzen, Antwort eines anderen simulieren | ja |
+| W15.18 | Die Endpoint-Hop-Rate wird berechnet und ist je Thread und Zeitraum abrufbar | ein Aufruf über einen Thread mit provoziertem Hop | nein |
+| W15.19 | **Negativ:** Kein Cache-Aggregat wird ohne Endpoint-Dimension als Kennzahl ausgegeben, wenn Calls mehrerer Endpoints darin liegen | Abfrage über einen Zeitraum mit gemischten Endpoints | nein |
 
 ## Stack-Entscheidungen
 

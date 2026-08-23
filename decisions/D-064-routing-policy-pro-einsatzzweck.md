@@ -51,14 +51,25 @@ Variante 3. Normiert wird **ausschließlich**:
 - `routingMode: none | sticky | hard`
 - bei `hard`: eine geordnete Liste erlaubter Endpoint-Slugs (opak)
 - optional: eine erlaubte Quantisierungsmenge (opak)
+- `onViolation: report | fail` — was bei einem verletzten harten Pin geschieht, Default `report`
 
 Alles Weitere — Sortierung, Preisdeckel, Latenzschwellen, Datenrichtlinien-Filter — bleibt Stufe 3
 des [dreistufigen Parametermodells](../concepts/parameter-modell.md). Der minimale Vertrag steht
 auf Stufe 1, **weil er kostenrelevant und auditierbar sein muss**, nicht weil er häufig ist.
 
+**Warum `onViolation` zwei Werte braucht:** Ein Pin trägt zwei verschiedene Motive, und sie
+verlangen verschiedenes Verhalten. Ein Pin aus **Kosten- oder Cache-Gründen**, der verletzt wird,
+ist ärgerlich und teuer — den Run zu kippen wäre absurd, er hat eine gültige Antwort. Ein Pin aus
+**Compliance-Gründen** (Residenz, Retention, Zero-Retention, → Kap. 5) ist anders: Jeder weitere
+Schritt baut auf Daten auf, die bereits einen unzulässigen Weg genommen haben — stillschweigend
+weiterzulaufen hieße, den Verstoß zu vervielfachen. Ein Feld kann beides nicht bedienen; deshalb
+`report` als Default und `fail` für den Compliance-Fall. **Bei `fail` ist die Anfrage trotzdem
+schon draußen** — der Abbruch schützt die Folgeschritte, nicht den bereits erfolgten Call. Wer das
+anders erwartet, hat eine falsche Zusicherung im Kopf.
+
 Verbindlich:
 
-1. **Die Policy hängt am Einsatzzweck**, nicht am System: Sie ist Feld der
+1. **Die Endpoint-Routing-Policy hängt am Einsatzzweck**, nicht am System: Sie ist Feld der
    [Agent-Definition](../glossary/agent-definition.md) (`routingPolicy?`), Default `none`.
 2. **Die Nebenwirkung ist ausgeschrieben:** `hard` deaktiviert die anbieterseitige
    Ausfallumleitung und typischerweise auch die anbieterseitige Cache-Affinität. Wer hart pinnt,
@@ -80,3 +91,8 @@ Verbindlich:
 - Grenze: Eine eigene Router-Logik oberhalb des Providers (automatische Endpoint-Auswahl durch
   das System) wird **nicht** eingeführt — sie kollidierte mit
   [D-012](./D-012-keine-freie-modellwahl.md) und dem V2-Provider-Fallback.
+- Nebeneffekt: `hard` bringt neben der Determinismus-Zusage auch ein präziseres
+  Concurrency-Keying — nur bei einem harten Pin steht der Endpoint vor dem Call fest, sodass der
+  Limiter auf `(ModelRef, Endpoint)` keyen kann statt nur auf `ModelRef`
+  ([D-055](./D-055-concurrency-kappe-pro-modell.md)). Ein Effekt, der die Pin-Entscheidung
+  mitträgt.

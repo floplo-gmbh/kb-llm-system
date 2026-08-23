@@ -138,6 +138,20 @@ des Eltern-Runs erbt und dessen Cache mitnutzt). Er hat einen realen Kostenvorte
 Optimierung und keine Fähigkeit; V1 hält nur die Negativ-Aussage fest, dass Kind-Runs mit frischem
 Kontext starten.
 
+**Nachtrag zum Sub-Agent-Review (August 2026)**
+
+Die Nachprüfung des eingearbeiteten Patches zeigte, dass [D-061](../decisions/D-061-suspend-propagation.md)
+zwei Eigenschaften voraussetzt, die das Bundle nicht herstellte: die Messbasis des Run-Timeouts
+und die Existenz einer Frist für wartende Runs. Der Delegations-Bullet in Kap. 7 behauptete beides,
+der Loop-Bullet derselben Seite widersprach ihm implizit, und die Vertagung der Frist stand
+ausschließlich im Guide. [D-065](../decisions/D-065-zeitbasis-und-suspend-frist.md) reicht beide
+Hälften als **eine** Entscheidung nach — einzeln angewandt verschlechtert jede von beiden das
+Verhalten — und hebt die V2-Vertagung in den normativen Teil.
+
+Der Fall ist ein Beleg für zwei bereits benannte Muster: **Interdependente Korrekturen dürfen nicht
+getrennt ausgeliefert werden**, und **eine Vertagung, die nur im Guide steht, ist für abgeleitete
+Systeme nicht existent**.
+
 ### Verknüpfte Knoten
 
 **Konzepte (Wie funktioniert es?):** [chat-modes](../concepts/chat-modes.md) · [progressive-materialization](../concepts/progressive-materialization.md)

@@ -34,7 +34,7 @@ Mechanik: [Sub-Agent-Delegation](../../concepts/sub-agent-delegation.md). Reihen
 3. **`run_agent`-Tool:** startet einen Kind-Run (`parentRunId`, `rootRunId`, `depth`), wartet auf Abschluss, gibt das Ergebnis als ToolResult zurück; **keine freie Modellwahl** — Delegates pinnen ihre Tiers ([D-012](../../decisions/D-012-keine-freie-modellwahl.md)). Das Tool trägt `returnsUntrustedContent` ([D-060](../../decisions/D-060-delegation-erbt-untrusted.md)).
 4. **Stream-Multiplexing:** Kind-Events im Eltern-Stream, `streamChildren` default `lifecycle_only` (mit W7). `run.suspended` eines Kindes kommt auch bei `lifecycle_only` durch.
 5. **Baum-Semantik:** Budget an der Wurzel eröffnen, beim Start jedes Kind-Runs schneiden, beim Abschluss zurückschreiben (unter dem Run-Lock). Tiefe prüfen und das Delegations-Tool bei Erreichen **aus der aufgelösten Allowlist entfernen** — kein Fehler ([D-057](../../decisions/D-057-delegationsbaum-budget.md), [D-058](../../decisions/D-058-delegationstiefe.md)).
-6. **Suspend-Propagation:** Kind `SUSPENDED` → Eltern-Tool-Step `SUSPENDED(awaiting_child_input)` bis zur Wurzel; Uhr pausiert auf jeder Ebene ([D-061](../../decisions/D-061-suspend-propagation.md)).
+6. **Suspend-Propagation:** Kind `SUSPENDED` → Eltern-Tool-Step `SUSPENDED(awaiting_child_input)` bis zur Wurzel; Uhr pausiert auf jeder Ebene; die Frist wird **nicht** mitkopiert, sondern über `waitingRunId` gelesen ([D-061](../../decisions/D-061-suspend-propagation.md)).
 
 ## Konformitätsprüfung
 
@@ -50,3 +50,4 @@ Mechanik: [Sub-Agent-Delegation](../../concepts/sub-agent-delegation.md). Reihen
 | W8.8 | **Negativ:** Am Tiefenlimit wird kein Fehler geworfen — das Tool fehlt schlicht | Payload-Inspektion + Prüfung, dass kein Retry-Zyklus entsteht | ja |
 | W8.9 | Ergebnis des Delegations-Tools läuft durch den Daten-Envelope | Payload-Inspektion des Eltern-Runs | ja |
 | W8.10 | Kind-Suspend propagiert; Eltern-Run steht auf `SUSPENDED(awaiting_child_input)`, Timeout und Heartbeat laufen nicht weiter | Testlauf mit approval-pflichtigem Tool im Delegate; nach Wartezeit > Timeout ist der Baum noch resumebar | ja |
+| W8.11 | **Negativ:** Ein Eltern-[Run](../../glossary/run.md) mit `awaiting_child_input` führt **kein** eigenes `suspendDueAt`; die Frist steht nur am wartenden Run | DB-Prüfung nach propagiertem Suspend: `suspendDueAt` ist auf allen Ebenen außer der Suspend-Quelle leer, `waitingRunId` zeigt auf diese | ja |

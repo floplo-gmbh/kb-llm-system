@@ -63,3 +63,4 @@
 * [Beobachteter Endpoint am Call — angefordert ist nicht bedient](D-062-served-endpoint-am-call.md) - Beobachteter Endpoint am Call — angefordert ist nicht bedient
 * [Cache-Affinität — thread-stabiler Schlüssel, vom Adapter übersetzt](D-063-affinitaetsschluessel-am-thread.md) - Cache-Affinität — thread-stabiler Schlüssel, vom Adapter übersetzt
 * [Routing-Policy pro Einsatzzweck — minimaler Vertrag, Rest Passthrough](D-064-routing-policy-pro-einsatzzweck.md) - Routing-Policy pro Einsatzzweck — minimaler Vertrag, Rest Passthrough
+* [Timeout misst aktive Arbeitszeit, und ein wartender Run hat eine Frist](D-065-zeitbasis-und-suspend-frist.md) - Timeout misst aktive Arbeitszeit, und ein wartender Run hat eine Frist
