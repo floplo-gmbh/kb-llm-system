@@ -106,6 +106,38 @@ Eine Durchsicht der Operations-Oberflächen und der Chat-Struktur legte zwei Lü
 
 Kap. 9 beantwortete *wann* [Attachments](../glossary/attachment.md) verarbeitet werden (lazy default), ließ aber *was* offen: feste Verarbeitungsketten sind für unbekannte Absicht zu teuer und oft falsch. Jetzt entscheidet die Pipeline das *Wie* der Einspeisung und der [Agent](../glossary/agent.md) situativ das *Was* über Materialisierungs-[Tools](../glossary/tool.md) ([D-046](../decisions/D-046-agent-entscheidet-verarbeitung.md), [Progressive Materialisierung](../concepts/progressive-materialization.md)). Dasselbe Muster schließt die Musterfamilie mit Wissen (progressive Offenlegung) und Fähigkeiten (Tool-Katalog-Skalierung).
 
+**Sub-Agent-Review gegen fremde Harnesses (August 2026)**
+
+Ein Abgleich der Delegationsmechanik mit Claude Code, Vercel AI SDK 6, OpenAI Agents SDK,
+DeepSeek Harness, Hermes (Nous Research) und Pi zeigte, dass der Plan die Delegation korrekt
+*konstruiert*, aber ihre **Baum-Eigenschaften** nicht normiert hatte — dieselbe Klasse von Lücke
+wie beim Runtime-Review: *was* passiert, war spezifiziert, *worüber summiert wird*, nicht.
+
+1. **Baum-Budget** (Kap. 7, 5) — Limits gelten für den [Delegationsbaum](../glossary/delegation-tree.md),
+   nie additiv pro Run ([D-057](../decisions/D-057-delegationsbaum-budget.md)).
+2. **Tiefe und Fan-out** (Kap. 7) — Default 1, Tool-Entzug statt Fehler am Limit; Fan-out als eigene
+   Kappe neben der Modell-Kappe aus D-055 ([D-058](../decisions/D-058-delegationstiefe.md)).
+3. **Handoff-Abgrenzung** (Kap. 7) — Rollenwechsel ist Modus, Beauftragung ist Delegation, ein
+   drittes Konstrukt gibt es nicht ([D-059](../decisions/D-059-handoff-ist-modus-wechsel.md)).
+4. **Untrusted-Vererbung** (Kap. 6) — Delegations-Tools tragen `returnsUntrustedContent` per Default;
+   der Envelope endet nicht an der Delegationsgrenze
+   ([D-060](../decisions/D-060-delegation-erbt-untrusted.md)).
+5. **Suspend-Propagation** (Kap. 7, 11) — Suspend eines Kindes läuft bis zur Wurzel, und auf jeder
+   Ebene pausiert die Uhr ([D-061](../decisions/D-061-suspend-propagation.md)). Diese Korrektur
+   gehört zwingend in dasselbe Arbeitspaket wie die Umstellung des Run-Timeouts auf aktive
+   Arbeitszeit — einzeln angewandt verschlechtert jede von beiden das Verhalten.
+
+**Geprüft und verworfen:** **Peer-Kommunikation zwischen Kind-Runs** (im Feld als „Agent Teams"
+oder „Bot Mode" geführt: Worker, die einander direkt Nachrichten schicken). Der Grund ist
+strukturell, nicht ideologisch — `parentRunId` spannt einen Baum auf, und Kostenzuordnung,
+Logging-Baum und Event-Multiplexing (Kap. 11) hängen alle an dieser Baumform. Querkanten machen
+daraus einen Graphen und kosten genau die drei Eigenschaften, für die die Delegation gebaut wurde.
+Der [Agent-Team](../glossary/agent-team.md)-Begriff bleibt deshalb, was er ist: eine Authoring-Schicht
+über der Delegation. — Ebenfalls verworfen: ein **Fork** (Kind-Run, der Historie und Prompt-Präfix
+des Eltern-Runs erbt und dessen Cache mitnutzt). Er hat einen realen Kostenvorteil, ist aber eine
+Optimierung und keine Fähigkeit; V1 hält nur die Negativ-Aussage fest, dass Kind-Runs mit frischem
+Kontext starten.
+
 ### Verknüpfte Knoten
 
 **Konzepte (Wie funktioniert es?):** [chat-modes](../concepts/chat-modes.md) · [progressive-materialization](../concepts/progressive-materialization.md)

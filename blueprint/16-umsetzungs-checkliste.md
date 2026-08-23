@@ -75,6 +75,12 @@ Diese Entscheidungen trifft der Host, nicht der Plan. Ohne sie ist keine Umsetzu
 | 41 | **Triage-Rhythmus** | Sofort reagieren oder sammeln und gebündelt abarbeiten? Ab welcher Häufung wird ein Muster zum Vorgang? | 14 |
 | 42 | **Kategorien-Vokabular** | Welche geschlossene Liste? Dass es eine geschlossene ist, gibt der Plan vor — welche Werte darin stehen, nicht. | 14 |
 | 43 | **Melde- und Auflösungsberechtigung** | Wer darf melden (jeder Nutzer, nur Angemeldete, nur bestimmte Rollen)? Wer darf auflösen? Wer darf aus einer Meldung einen Resource-Entwurf erzeugen? | 14 |
+| 44 | **Baum-Budget** | Welches Gesamtbudget ([Steps](../glossary/step.md), Token, Kosten, aktive Zeit) gilt für einen [Delegationsbaum](../glossary/delegation-tree.md)? Wird es an der Wurzel-Definition gesetzt, pro Mandant oder global? | 7 |
+| 45 | **Tiefe & Fan-out** | Welche maximale Delegationstiefe erlaubst du je Definition (Default 1)? Wie viele direkte Kind-Runs dürfen gleichzeitig laufen? | 7 |
+| 46 | **Wartende Bäume** | Wie lange darf ein Baum suspendiert bleiben, bevor er verfällt? Wer wird benachrichtigt, wenn ein Kind tief im Baum auf Freigabe wartet? | 7, 11 |
+| 47 | **Endpoint-Politik** | Welche [Endpoints](../glossary/endpoint.md) sind je Modell zugelassen? Wird gepinnt, sticky geroutet oder frei geleitet — und pro [Topic](../glossary/topic.md) unterschiedlich? Was passiert, wenn ein gepinnter Endpoint ausfällt: scheitern oder umleiten? | 4 |
+| 48 | **Endpoint- und Preispflege** | Wie kommen Endpoints, ihre Preise, Capabilities und Quantisierungen in den Katalog? Wer merkt, wenn ein Anbieter die [Quantization](../glossary/quantization.md) eines Endpoints ändert? Und: Bekommt `LlmUsageDaily` eine Endpoint-Dimension — Kostenzuordnung gegen Kardinalität? (Ergänzt #19, ersetzt es nicht.) | 4, 5 |
+| 49 | **Affinitätsschlüssel** | Woraus wird er abgeleitet, wie lange gilt er, und ist es akzeptabel, dass er den Anbieter erreicht? | 4, 7 |
 
 ### Decision Log
 - **Checkliste statt Vorgaben:** Der Plan entscheidet Architektur, nicht Technik; die Liste macht den Rest der Arbeit sichtbar, ohne ihn vorwegzunehmen. Die ausgefüllte Instanz gehört in die jeweilige Gap-Analyse, damit die Checkliste selbst wiederverwendbar bleibt.

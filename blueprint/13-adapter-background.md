@@ -40,7 +40,7 @@ Agents ohne Chat-UI: Trigger, Monitoring, Orchestrierung, Sub-Agents. Referenzsz
 - **Idempotenter Run-Start:** `startRun(definitionKey, input, trigger, idempotencyKey?)` — zweiter Aufruf mit gleichem Key liefert den existierenden Run zurück (Unique-Constraint auf `(definitionKey, idempotencyKey)`). Doppelte Zustellung (Webhooks, Queues, Cron-Retries) ist Alltag; Deduplizierung gehört in den Vertrag, nicht in jeden [Adapter](../glossary/adapter.md).
 - **Scheduling gehört dem Host:** Das System stellt die Trigger-API `startRun(…)`; wer sie aufruft (Cron, Messenger, systemd-Timer), ist Host-Sache. Das `trigger`-Feld im Frontmatter ist Dokumentation/Seeding-Information für den Host-Scheduler — kein interner Scheduler.
 - **Concurrency pro Definition:** `concurrency: { mode: skip | queue | parallel, max? }`, Default **`skip`** mit `run.skipped`-Event; umgesetzt über einen Run-Lock pro `(definition, scope)`.
-- Sub-Agents als [Tool](../glossary/tool.md) mit `parentRunId` (→ Kap. 7); Stream-Multiplexing gemäß Kap. 11.
+- Sub-Agents als [Tool](../glossary/tool.md) mit `parentRunId` (→ Kap. 7); Stream-Multiplexing gemäß Kap. 11. Budget, Tiefe und Suspend-Verhalten gelten baumweit (→ Kap. 7); ein Orchestrator-Run ist die Wurzel seines Baums, ein A2A-Auftrag startet einen eigenen.
 - Das E-Mail-Beispiel wird als **durchgespieltes Szenario** dokumentiert (Definition → Trigger → [Steps](../glossary/step.md) → Events → Audit). Hinweis: `email_read` trägt `returnsUntrustedContent` (Kap. 6) — externe Mail-Inhalte laufen durch den Daten-Envelope.
 
 

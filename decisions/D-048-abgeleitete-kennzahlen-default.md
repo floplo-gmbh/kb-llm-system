@@ -49,6 +49,7 @@ Variante 3.
 | Token und Kosten | je [Step](../glossary/step.md) und je [Call](../glossary/call.md), inklusive Retries |
 | Struktur-Fingerprint | Sektionsfolge, Instructions-Version, aktiver [Modus](../glossary/mode.md), Hash des Werkzeugkatalogs |
 | Verlaufsform | Schrittzahl, [Tool](../glossary/tool.md)-Sequenz, Abbruchgründe |
+| Endpoint-Hop-Rate | Anteil aufeinanderfolgender Calls eines [Threads](../glossary/thread.md), die ein anderer [Endpoint](../glossary/endpoint.md) bedient hat ([D-062](./D-062-served-endpoint-am-call.md)) |
 
 **Rohpayload-Zugriff ist Stufe 3** im Sinne von [D-041](./D-041-inspector-sichtbarkeitsstufen.md): eigene Berechtigung, eigener Audit-Satz, unabhängig vom Kanal.
 

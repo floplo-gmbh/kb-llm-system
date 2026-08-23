@@ -25,7 +25,7 @@ generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 
 **Mechanismus:**
 
-1. **Format:** Frontmatter (`key`, `name`, `model` *oder* `tier`, `tools`, `ui`, `limits`, `thinking`, `memory`, `contextProcessors`, optional `trigger`) + Prosa = [Instructions](../glossary/instructions.md).
+1. **Format:** Frontmatter (`key`, `name`, `model` *oder* `tier`, `tools`, `ui`, `limits`, `thinking`, `memory`, `contextProcessors`, optional `trigger`, optional `maxDelegationDepth` — Default `1` — und `maxChildConcurrency`, → [D-058](../decisions/D-058-delegationstiefe.md), optional `routingPolicy`, → [D-064](../decisions/D-064-routing-policy-pro-einsatzzweck.md)) + Prosa = [Instructions](../glossary/instructions.md).
 2. **Seeding:** Ein idempotenter Sync-Befehl lädt Dateien in die Agent-Definition-Registry; ein geänderter Content-Hash erzeugt eine neue Instructions-Version (alte → RETIRED). **Datei ist Quelle, DB ist Laufzeitwahrheit** ([D-011](../decisions/D-011-datei-db-seeding.md)).
 3. **Eine Registry, eine Runtime:** Der deklarative [Modus](../glossary/mode.md) ist eine Ladeschicht — programmatische und deklarative Agents sind zur Laufzeit ununterscheidbar.
 

@@ -30,7 +30,7 @@ Kap. 1 führte ein Evals-/Testing-Framework als Nicht-Ziel. Mit Skills, dynamisc
 
 1. **Nicht-Ziel beibehalten** — Prompt-, Skill- und Tool-Änderungen werden dauerhaft ungeprüft ausgeliefert.
 2. **Vollständiges Eval-Framework spezifizieren** — sprengt den Rahmen des Plans und dupliziert existierende Werkzeuge.
-3. **Anforderung statt Framework:** Der Plan verlangt ein **Eval-Gate in CI** — eine Menge fixierter Szenarien mit deterministisch prüfbaren Erwartungen (Tool-Auswahl, Skill-Ladung, Approval-Auslösung, Schema-Konformität), die bei Änderungen an [Instructions](../glossary/instructions.md), Skills oder Tool-Katalog läuft. Die Werkzeugwahl bleibt frei.
+3. **Anforderung statt Framework:** Der Plan verlangt ein **Eval-Gate in CI** — eine Menge fixierter Szenarien mit deterministisch prüfbaren Erwartungen (Tool-Auswahl, Skill-Ladung, Approval-Auslösung, Schema-Konformität), die bei Änderungen an [Instructions](../glossary/instructions.md), Skills oder Tool-Katalog läuft — und bei [Endpoint](../glossary/endpoint.md)- oder Quantisierungswechsel, denn das ist die Änderung, die man nicht im Diff sieht, weil sie außerhalb des Repositories passiert. Die Werkzeugwahl bleibt frei.
 
 ## Entscheidung
 

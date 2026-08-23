@@ -1,5 +1,47 @@
 # Änderungshistorie
 
+## 2026-08-23
+
+**Blueprint v2.7: Delegationsbaum**
+
+* **Creation**: Fünf ADRs ([D-057](decisions/D-057-delegationsbaum-budget.md) bis [D-061](decisions/D-061-suspend-propagation.md)) normieren die Baum-Eigenschaften der Sub-Agent-Delegation: Budget baumweit statt pro Run, Tiefen-Default 1 mit Tool-Entzug am Limit, Abgrenzung von Handoff gegen Modus-Wechsel und Delegation, Untrusted-Vererbung durch Delegations-Tools, Suspend-Propagation bis zur Wurzel. Neuer Begriff [Delegation Tree](glossary/delegation-tree.md). Kap. 16 wächst auf 46 Fragen. Verworfen: Peer-Kommunikation zwischen Kind-Runs, Fork mit geteiltem Prompt-Cache.
+
+**Blueprint v2.8: Endpoint-Ebene**
+
+* **Creation**: Drei ADRs normieren die dritte Adressierungsebene unterhalb von Provider und ModelRef: [D-062](decisions/D-062-served-endpoint-am-call.md) hält den beobachteten Endpoint am Call fest (`servedEndpoint`, `servedModelId`, `servedQuantization`, `providerGenerationId`, `routingMode` — unbekannt ist `null`, nicht geraten; ein verletzter harter Pin ist ein Befund), [D-063](decisions/D-063-affinitaetsschluessel-am-thread.md) führt Cache-Affinität über einen thread-stabilen, opaken Affinitätsschlüssel ein (Runtime führt ihn am Thread, der Adapter übersetzt), [D-064](decisions/D-064-routing-policy-pro-einsatzzweck.md) normiert die Routing-Policy pro Einsatzzweck (`none | sticky | hard`, Pin-Liste, Quantisierungsmenge — der Rest bleibt Passthrough). Neue Begriffe [Endpoint](glossary/endpoint.md) und [Quantization](glossary/quantization.md), neues Konzept [Cache-Affinität](concepts/endpoint-affinity.md). Neue Entity `LlmModelEndpoint`, `LlmPricing` bekommt `endpointSlug?` im Schlüssel (`null` = gilt für alle Endpoints), `AgentDefinition` das Feld `routingPolicy?`. Kap. 16 wächst auf 49 Fragen.
+* **Update**: [Prompt Caching](reference/prompt-caching.md) deckt Aggregatoren ab — Router-Zeile in der Provider-Matrix, Sticky Routing, Quantisierung als eigene Achse, Abgrenzung Response-Caching, Endpoint-Hop-Rate als neue Kennzahl; `stale_after` neu gesetzt.
+
+Datei — Art der Änderung — Arbeitspaket (generierte `index.md`-Dateien ausgenommen):
+
+| Datei | Art | Paket |
+|---|---|---|
+| `glossary/endpoint.md` | neu | AP-1 |
+| `glossary/quantization.md` | neu | AP-1 |
+| `glossary/provider.md`, `glossary/model-ref.md` | Satz + Link | AP-1 |
+| `blueprint/02-glossar.md` | zwei Begriffszeilen + `defines`-Relationen | AP-1 |
+| `guide/schritt-05-streaming.md`, `concepts/cooperative-cancellation.md` | B7-Link auf `endpoint.md` | AP-1 |
+| `decisions/D-062-served-endpoint-am-call.md` | neu | AP-2 |
+| `blueprint/05-audit-datenmodell.md` | `served*`-Felder am `LlmCall`, Modell-Entscheidung (6) | AP-2 |
+| `blueprint/04-llm-invocation.md` | SPI-Pflicht 4 um Endpoint-Extraktion | AP-2 |
+| `glossary/call.md`, `guide/schritt-03-modelle-fehler-geld.md`, `guide/module/w15-run-analyse.md` | Feld + Invarianten in Kurzform | AP-2 |
+| `blueprint/05-audit-datenmodell.md` | `LlmModelEndpoint`, `endpointSlug?` im Pricing-Schlüssel, Modell-Entscheidung (7) | AP-3 |
+| `blueprint/04-llm-invocation.md` | Capability-Prüfung bei Aggregatoren | AP-3 |
+| `concepts/parameter-modell.md`, `concepts/provider-spi.md`, `guide/schritt-03-modelle-fehler-geld.md` | Auflösungsregel wortgleich, SPI-Pflichten 4/6 präzisiert | AP-3 |
+| `concepts/endpoint-affinity.md`, `decisions/D-063-affinitaetsschluessel-am-thread.md` | neu | AP-4 |
+| `glossary/thread.md`, `decisions/D-044-cache-grenze.md`, `blueprint/07-agent-runtime.md`, `blueprint/04-llm-invocation.md` | Affinitätsschlüssel am Thread, Adapter-Übersetzung | AP-4 |
+| `decisions/D-064-routing-policy-pro-einsatzzweck.md` | neu | AP-5 |
+| `blueprint/04-llm-invocation.md` | Routing-Policy-Bullet, Fehlertaxonomie, V2-Hinweis | AP-5 |
+| `blueprint/05-audit-datenmodell.md`, `glossary/agent-definition.md`, `blueprint/07-agent-runtime.md`, `concepts/declarative-agent-seeding.md` | Feld `routingPolicy?` an allen vier Feldlisten | AP-5 |
+| `concepts/parameter-modell.md` | minimaler Routing-Vertrag auf Stufe 1 | AP-5 |
+| `reference/prompt-caching.md` | Endpoint-Dimension + Endpoint-Hop-Rate in den Kennzahlen | AP-6 |
+| `decisions/D-048-abgeleitete-kennzahlen-default.md`, `guide/module/w15-run-analyse.md` | Endpoint-Hop-Rate im Default, Selektor `servedEndpoint` | AP-6 |
+| `decisions/D-062-served-endpoint-am-call.md`, `blueprint/05-audit-datenmodell.md` | `LlmUsageDaily`-Frage als Host-Entscheidung markiert | AP-6 |
+| `reference/prompt-caching.md` | Aggregator-Zeile, Sticky Routing, Quantisierung, Response-Caching-Abgrenzung, Betriebsregeln 3+9 | AP-7 |
+| `blueprint/16-umsetzungs-checkliste.md` | #47–49 (Endpoint-Politik, Endpoint- und Preispflege, Affinitätsschlüssel) | AP-8 |
+| `decisions/D-038-eval-gate-in-ci.md` | Auslöserliste um Endpoint-/Quantisierungswechsel | AP-8 |
+| `blueprint/05-audit-datenmodell.md` | `servedEndpoint` als Compliance-Nachweis, Replay-Voraussetzung | AP-8 |
+| `reference/umsetzungs-checkliste.md` | Titel 46 → 49 Fragen | AP-8 |
+
 ## 2026-08-22
 
 **Parallelität als Default — und ein Konsistenz-Durchgang über das ganze Bundle**

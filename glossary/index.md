@@ -2,7 +2,7 @@
 
 * [Action](action.md) - Eine Operation der Host-Anwendung mit Namen, Eingabe-Schema und einer Implementierung — definiert einmal, konsumiert von mehreren Channels: UI, Agent (als Tool), HTTP, MCP, CLI.
 * [Adapter](adapter.md) - Ein Konsument der Agent-Runtime: Chat, Background/Cron, Orchestrator, CLI.
-* [Agent-Definition](agent-definition.md) - Die Konfiguration eines Agents: Instructions-Referenz, ModelRef oder Tier, Tool-/UI-Allowlists, Limits, Context Processors, Concurrency, optional resultSchema; ab v2.2 defaultModeKey und modeSwitch.
+* [Agent-Definition](agent-definition.md) - Die Konfiguration eines Agents: Instructions-Referenz, ModelRef oder Tier, Tool-/UI-Allowlists, Limits, Context Processors, Concurrency, optional resultSchema; ab v2.2 defaultModeKey und modeSwitch; ab v2.7 die Delegations-Parameter maxDelegationDepth und maxChildConcurrency; ab v2.8 die Routing-Policy routingPolicy.
 * [Agent-Resource](agent-resource.md) - Der gemeinsame Datentyp aller anpassbaren Agent-Bestandteile: { path, scope, owner?, content }.
 * [Agent-Team](agent-team.md) - Eine Menge benannter Sub-Agent-Profile (Agent-Definitionen mit Rolle, Beschreibung und optionalem Tier), die ein Orchestrator gezielt beauftragen kann und die für Menschen adressierbar sind…
 * [Agent](agent.md) - Ausführungsform, bei der das LLM den Kontrollfluss entscheidet: Tool-Wahl und Iteration bis zu einer Stop-Bedingung.
@@ -12,6 +12,8 @@
 * [Channel](channel.md) - Der Weg, über den eine Action ausgelöst wird — frontend, tool, http, cli, mcp, a2a, system.
 * [Context Processor](context-processor.md) - Ein Glied der Pipeline, die vor jedem LLM-Call den Message-Kontext transformiert: process(messages, budget, runContext) → messages.
 * [Conversation History](conversation-history.md) - Die persistierten Chat-Nachrichten eines Chats — ein Konzept des Chat-Adapters, nicht der Runtime.
+* [Delegation Tree](delegation-tree.md) - Die transitive Hülle eines Wurzel-Runs und aller über parentRunId daran hängenden Kind-Runs — die Einheit, über die Budgets, Kosten und Limits summiert werden.
+* [Endpoint](endpoint.md) - Die konkrete, vom Provider bediente Ausführungsstelle eines Modells — bei Aggregatoren der Upstream-Anbieter samt Variante und Region, bei Direktanbindung meist implizit.
 * [Event-Sink](event-sink.md) - Ein Konsument des Event-Busses (Logging, Frontend-Stream, Monitoring).
 * [Exposure Flag](exposure-flag.md) - Ein Flag am Tool-/Action-Deskriptor, das steuert, an welchen Channels eine Operation angeboten wird — nicht, wer sie aufrufen darf.
 * [Instructions](instructions.md) - Der statische, versionierte Prompt-Kern einer Agent-Definition (Status ACTIVE/RETIRED).
@@ -22,6 +24,7 @@
 * [Payload](payload.md) - Der Request-/Response-Körper im Wire-Format, unverändert und byte-exakt persistiert (D-002).
 * [Pricing](pricing.md) - Zeitlich versionierte Preiszeile pro Modell (Input-/Output-Preis pro Million Tokens, validFrom).
 * [Provider](provider.md) - Anbieter eines LLM-Endpunkts (Anthropic, Mistral, OpenRouter, …).
+* [Quantization](quantization.md) - Präzision der Modellgewichte an einem Endpoint — eine eigene Achse, die nicht verlässlich im Endpoint-Slug steckt und sich ohne Slug-Änderung ändern kann.
 * [Resource Feedback](resource-feedback.md) - Eine belegte Meldung, dass eine Agent-Resource in einer bestimmten Version im Betrieb nicht getragen hat.
 * [Run-Inspector](run-inspector.md) - Die Ansicht der Audit-Kette am Ort der Antwort — aufrufbar direkt an einer Chat-Nachricht statt in einer separaten Betreiber-Oberfläche.
 * [Run State](run-state.md) - Der technische Ausführungszustand eines Runs: seine Steps, Artefakte und Statusmaschine.

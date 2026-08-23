@@ -53,7 +53,7 @@ stream.failed           { errorClass }
 
 Konsumenten sehen nie Provider-Chunks. Wichtig fürs Audit: Der Client sammelt die Deltas und finalisiert den `LlmCall` wie gewohnt — Response-Payload = zusammengesetzter Rohstrom bzw. finale Repräsentation, Usage aus dem Stream (**keine NULL-Tokens im Streaming-Fall** — das ist SPI-Pflicht #4).
 
-**c) Thinking normalisiert:** `thinking: { enabled, budgetTokens? }` als Kern-Parameter, gemappt pro [Provider](../glossary/provider.md), Capability-geprüft, der gemappte Wert geloggt ([D-003](../decisions/D-003-thinking-normalisiert.md)). Reasoning-Deltas laufen als eigener Event-Typ — anzeigen oder nicht entscheidet später die Routing-Policy (W7), heute schlicht der Endpoint.
+**c) Thinking normalisiert:** `thinking: { enabled, budgetTokens? }` als Kern-Parameter, gemappt pro [Provider](../glossary/provider.md), Capability-geprüft, der gemappte Wert geloggt ([D-003](../decisions/D-003-thinking-normalisiert.md)). Reasoning-Deltas laufen als eigener Event-Typ — anzeigen oder nicht entscheidet später die Routing-Policy (W7), heute schlicht der [Endpoint](../glossary/endpoint.md).
 
 **d) SSE-Endpoint + Testseite:** ein HTTP-Endpoint, der `stream()` konsumiert und SSE-Frames schreibt (`event:`-Typ + JSON-`data:`, Heartbeat alle ~15 s gegen Proxy-Timeouts), plus eine einzelne HTML-Seite mit `EventSource`. Noch kein Chat — nur der Beweis, dass Deltas bis in den Browser fließen.
 

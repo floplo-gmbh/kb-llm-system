@@ -47,10 +47,11 @@ Am Ende existiert ein **Modellkatalog** mit Capabilities und Preisen, ein **zwei
 ```
 LlmProvider { key, name, endpointConfig }   // inkl. maxConcurrent: Provider-Default der Kappe (D-055)
 LlmModel    { providerKey, modelId, capabilities: {tools, json_schema, thinking, vision, audio}, contextLength, status, maxConcurrent? }   // optionaler Override
-LlmPricing  { modelRef, validFrom, inputPerMTok, outputPerMTok }
+LlmModelEndpoint { providerKey, modelId, endpointSlug, capabilities?, quantization?, maxConcurrent?, status }   // Endpoint-Override, bei Direktanbindung leer
+LlmPricing  { modelRef, endpointSlug?, validFrom, inputPerMTok, outputPerMTok }   // endpointSlug null = gilt für alle Endpoints des Modells
 ```
 
-Der Client löst jeden Request gegen den Katalog auf: unbekanntes Modell → `PermanentError`; die Capabilities werden ab Schritt 4/5/7 zu Prüfpunkten. Befüllung per Seed (YAML/Code) — Pflege ist Betriebsaufgabe (Checkliste #19). Dazu gehört `maxConcurrent`: Die Kappe ist Betriebspolitik (Konto, Tarif), keine Capability — Auflösung Modell-Override → Provider-Default → **1** ([D-055](../decisions/D-055-concurrency-kappe-pro-modell.md)); konsumiert wird sie von einem Limiter **an der Ressource**, den die Loop aus Schritt 7 gar nicht kennt.
+Der Client löst jeden Request gegen den Katalog auf: unbekanntes Modell → `PermanentError`; die Capabilities werden ab Schritt 4/5/7 zu Prüfpunkten. Bei Aggregatoren hängen Capabilities, Quantisierung und Kappe am [Endpoint](../glossary/endpoint.md) — die Auflösung läuft **Endpoint-Override → Modell-Wert → Provider-Default**. Befüllung per Seed (YAML/Code) — Pflege ist Betriebsaufgabe (Checkliste #19). Dazu gehört `maxConcurrent`: Die Kappe ist Betriebspolitik (Konto, Tarif), keine Capability — Auflösung Modell-Override → Provider-Default → **1** ([D-055](../decisions/D-055-concurrency-kappe-pro-modell.md)); konsumiert wird sie von einem Limiter **an der Ressource**, den die Loop aus Schritt 7 gar nicht kennt.
 
 **b) Der zweite Provider — und damit die SPI.** Mit einem [Adapter](../glossary/adapter.md) ist „provider-abstrakt" eine Behauptung; mit zweien ist es ein Vertrag. Extrahiere aus deinem Schritt-1-Adapter die [sechs SPI-Pflichten](../concepts/provider-spi.md) als explizite Schnittstelle: Request-Mapping, Sync-Parsing, Stream-Parsing (Platzhalter bis Schritt 5), Usage-Extraktion, Fehler-Mapping, Capability-Deklaration. Der zweite Adapter implementiert nur diese Schnittstelle — wenn dabei Provider-Wissen außerhalb des Adapters nötig wird, ist die Naht undicht.
 
@@ -60,7 +61,7 @@ Der Client löst jeden Request gegen den Katalog auf: unbekanntes Modell → `Pe
 
 ## 5. Datenmodell-Delta
 
-Neu: `LlmProvider`, `LlmModel`, `LlmPricing`, `LlmUsageDaily`. Erweitert: `LlmCall.cost`, `LlmRun.costTotal`; `attempt` wird jetzt real benutzt.
+Neu: `LlmProvider`, `LlmModel`, `LlmPricing`, `LlmUsageDaily`. Erweitert: `LlmCall.cost`, `LlmRun.costTotal`; `attempt` wird jetzt real benutzt. Bei Aggregator-Providern trägt der Call zusätzlich den beobachteten [Endpoint](../glossary/endpoint.md) — `servedEndpoint`, `servedModelId`, `servedQuantization`, `providerGenerationId`, `routingMode` ([D-062](../decisions/D-062-served-endpoint-am-call.md)); was der Provider nicht meldet, bleibt `null` und wird nicht geraten.
 
 ## 6. Was du bewusst NICHT baust
 
@@ -74,7 +75,7 @@ Neu: `LlmProvider`, `LlmModel`, `LlmPricing`, `LlmUsageDaily`. Erweitert: `LlmCa
 | Checkliste | Frage | Worauf es ankommt |
 |---|---|---|
 | #11 | Zweiter Provider | Bewusst einen mit *anderem* Wire-Format wählen (z. B. Anthropic neben einem OpenAI-kompatiblen) — sonst beweist der zweite Adapter nichts. |
-| #19 | Katalog-Pflege | Seed-Datei vs. Migrationen vs. Admin-UI; wie kommen Preisänderungen rein (neue Zeile, nie Update — `validFrom`!)? |
+| #19 | Katalog-Pflege | Seed-Datei vs. Migrationen vs. Admin-UI; wie kommen Preisänderungen rein (neue Zeile, nie Update — `validFrom`!)? Bei Aggregatoren zusätzlich: Wie kommen Endpoints, ihre Preise und Quantisierungen in den Katalog? |
 
 ## 8. Definition of Done — der manuelle Beweis
 
@@ -86,6 +87,8 @@ $ llm:run:list --topic playground
 ```
 
 Retry-Beweis: Rate-Limit provozieren (oder im Adapter simulieren) → `run:show` zeigt **einen** Run mit Call `attempt=1` (429) und Call `attempt=2` (stop).
+
+Endpoint-Beweis (bei Aggregator-Anbindung): `run:show` zeigt am Call den tatsächlich bedienenden [Endpoint](../glossary/endpoint.md) (`servedEndpoint`) — meldet der Provider nichts, steht dort `null`, nicht der angeforderte Wert.
 
 ## 9. Konformitätsprüfung (für die Entwickler-KI)
 

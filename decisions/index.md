@@ -55,3 +55,11 @@
 * [Meldungen werden aufgelöst, nicht gelöscht](D-054-aufloesung-statt-loeschung.md) - Meldungen werden aufgelöst, nicht gelöscht
 * [Concurrency-Kappe pro Modell statt globaler Konstante](D-055-concurrency-kappe-pro-modell.md) - Concurrency-Kappe pro Modell statt globaler Konstante
 * [Parallelität ist der Default; serialisiert wird über den Geltungsbereich](D-056-parallelitaet-als-default.md) - Parallelität ist der Default; serialisiert wird über den Geltungsbereich
+* [Der Delegationsbaum ist die Budget- und Limit-Einheit](D-057-delegationsbaum-budget.md) - Der Delegationsbaum ist die Budget- und Limit-Einheit
+* [Delegationstiefe — Default 1, und am Limit wird das Tool entzogen](D-058-delegationstiefe.md) - Delegationstiefe — Default 1, und am Limit wird das Tool entzogen
+* [Handoff ist ein Modus-Wechsel — Delegation gibt die Kontrolle nie ab](D-059-handoff-ist-modus-wechsel.md) - Handoff ist ein Modus-Wechsel — Delegation gibt die Kontrolle nie ab
+* [Delegations-Tools tragen returnsUntrustedContent per Default](D-060-delegation-erbt-untrusted.md) - Delegations-Tools tragen returnsUntrustedContent per Default
+* [Suspend propagiert entlang des Delegationsbaums](D-061-suspend-propagation.md) - Suspend propagiert entlang des Delegationsbaums
+* [Beobachteter Endpoint am Call — angefordert ist nicht bedient](D-062-served-endpoint-am-call.md) - Beobachteter Endpoint am Call — angefordert ist nicht bedient
+* [Cache-Affinität — thread-stabiler Schlüssel, vom Adapter übersetzt](D-063-affinitaetsschluessel-am-thread.md) - Cache-Affinität — thread-stabiler Schlüssel, vom Adapter übersetzt
+* [Routing-Policy pro Einsatzzweck — minimaler Vertrag, Rest Passthrough](D-064-routing-policy-pro-einsatzzweck.md) - Routing-Policy pro Einsatzzweck — minimaler Vertrag, Rest Passthrough

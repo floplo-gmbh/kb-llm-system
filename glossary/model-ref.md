@@ -18,4 +18,4 @@ generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 
 # ModelRef
 
-Wertobjekt **`(providerKey, modelId)`** — macht „Modellwahl" zu einer präzisen Angabe statt eines Strings irgendwo. Überall, wo ein ModelRef erwartet wird, ist alternativ ein [ModelTier](./model-tier.md) erlaubt.
+Wertobjekt **`(providerKey, modelId)`** — macht „Modellwahl" zu einer präzisen Angabe statt eines Strings irgendwo. Überall, wo ein ModelRef erwartet wird, ist alternativ ein [ModelTier](./model-tier.md) erlaubt. Ein ModelRef adressiert das angeforderte Modell, nicht den bedienenden [Endpoint](./endpoint.md) — beides fällt nur bei Direktanbindung zusammen.

@@ -18,6 +18,8 @@ generated: { by: claude/opus-5, at: 2026-07-10 00:00:00+00:00 }
 
 # D-010 — Generisches Suspend/Resume in V1 statt V2
 
+> **Erweitert durch [D-061](./D-061-suspend-propagation.md)** (2026-08-23): Aus den drei Fällen werden vier — ein suspendierter Kind-Run propagiert entlang des Delegationsbaums bis zur Wurzel. Mechanismus und Statusmaschine bleiben unverändert; dieser Knoten bleibt die Grundsatzentscheidung für Suspend in V1.
+
 ## Kontext
 
 Human-in-the-loop (Tool-Approval, Rückfragen) ließe sich auf V2 verschieben. Aber SUSPENDED existiert wegen Crash-Recovery (D-005) ohnehin.
@@ -30,7 +32,7 @@ Human-in-the-loop (Tool-Approval, Rückfragen) ließe sich auf V2 verschieben. A
 
 ## Entscheidung
 
-Variante 3. Drei Fälle, ein Mechanismus: Tool-Approval, Rückfrage an den User, Crash-Recovery-Suspension.
+Variante 3. Ein Mechanismus für die drei Fälle Tool-Approval, Rückfrage an den User und Crash-Recovery-Suspension. (Zum Zeitpunkt dieser Entscheidung drei; der vierte Fall — Delegation — kommt mit [D-061](./D-061-suspend-propagation.md) dazu.)
 
 ## Konsequenzen
 

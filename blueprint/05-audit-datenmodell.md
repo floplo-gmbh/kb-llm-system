@@ -49,6 +49,8 @@ relations:
   target: decision:D-050-kostenabgleich-provider
 - predicate: decided_in
   target: decision:D-055-concurrency-kappe-pro-modell
+- predicate: decided_in
+  target: decision:D-062-served-endpoint-am-call
 - predicate: taught_in
   target: guide:modul-w15
 status: stable
@@ -78,7 +80,7 @@ Vollständige, einsehbare, replay-fähige Aufzeichnung jedes LLM-Vorgangs inklus
 - Payloads werden **exakt im gesendeten Format** persistiert (Request und Response), Speicherort austauschbar (DB, S3, …).
 - **Payload-Speicherung als Anforderung, nicht als Entity-Vorgabe:** Payloads liegen als austauschbare, verschlüsselte Storage-Referenz vor, von `LlmCall`/`LlmToolExecution` entkoppelt. Ein dediziertes Blob-Entity (`LlmPayloadBlob`) ist die **Empfehlung** bei Payload-Sharing/Deduplizierung; Inline-Referenzen (Storage-Key + Verschlüsselungs-Metadaten am Call/Tool-Satz) sind zulässig.
 - **Argument-Erfassung mit Redaktion:** Zugangsdaten und deklarierte Geheimfelder werden vor dem Schreiben entfernt.
-- **Retention + Encryption-at-rest der Payloads sind Plan-Anforderung** (konfigurierbare Retention, verschlüsselte Payloads); Umsetzung host-spezifisch. **Retention schlägt Nutzeraktion:** Das Löschen eines Chats entfernt die Chat-Sicht, nicht die Audit-Kette (Kap. 12).
+- **Retention + Encryption-at-rest der Payloads sind Plan-Anforderung** (konfigurierbare Retention, verschlüsselte Payloads); Umsetzung host-spezifisch. **Retention schlägt Nutzeraktion:** Das Löschen eines Chats entfernt die Chat-Sicht, nicht die Audit-Kette (Kap. 12). `servedEndpoint` ist dabei nicht nur ein Kostenfeld, sondern der **Nachweis, wohin die Daten tatsächlich gegangen sind** — die Endpunktwahl ist eine Compliance-Entscheidung (Residenz, Aufbewahrung, Zero-Retention), und das Feld unterliegt der Aufbewahrungsfrist der Audit-Kette, nicht der der Kennzahlen.
 
 **Token, Kosten, Preise**
 
@@ -99,7 +101,7 @@ Vollständige, einsehbare, replay-fähige Aufzeichnung jedes LLM-Vorgangs inklus
 
 **Die Leseseite — drei Sichten, eine Kette**
 
-- **Reader/Replay ist Pflicht-Feature**, nicht optional — ein Audit ohne Rückweg ist unvollständig.
+- **Reader/Replay ist Pflicht-Feature**, nicht optional — ein Audit ohne Rückweg ist unvollständig. Ein Replay gegen einen anderen [Endpoint](../glossary/endpoint.md) oder eine andere [Quantization](../glossary/quantization.md) ist **kein Replay** — `servedEndpoint` und `servedQuantization` sind Voraussetzung für diese Zusage.
 - **Admin-UI-Minimum (als Anforderung, nicht nur Schema):** (1) Run-Liste mit Filtern (Status, Topic, Zeitraum, Kosten), (2) Run-Detail mit Step-Timeline und **Payload-Viewer** („genau wie gesendet"), (3) Usage-Dashboard auf Tagesaggregaten, (4) Warteschlange suspendierter Runs mit Resume/Approve-Aktion.
 - **[Run-Inspector](../glossary/run-inspector.md)** als dritte Sicht, aufrufbar an der einzelnen Chat-Nachricht (Kap. 12). Er ist eine **Lese-Sicht ohne zweiten Datenpfad** — was er zeigt, muss aus Run, Steps, Calls und Artefakten rekonstruierbar sein. Umgesetzt über die drei Sichtbarkeitsstufen aus [D-041](../decisions/D-041-inspector-sichtbarkeitsstufen.md); die Zuordnung von Rollen zu Stufen ist Host-Entscheidung (Checkliste #27).
 - **Reader und Replay haben zwei Konsumenten:** Mensch und Entwickler-KI ([Audit als Werkzeug](../concepts/audit-as-tooling.md), [D-047](../decisions/D-047-audit-leseschnittstelle-agent.md)). Jede Leseoperation liefert auf Anforderung maschinenlesbar; die gerenderte Fassung ist eine Projektion darauf, nicht umgekehrt.
@@ -131,23 +133,24 @@ Speicherneutral (Tabelle, Dokument oder S3-Referenz ist Implementierung), verbin
 |---|---|
 | `LlmProvider` | key, name, endpointConfig (mit **maxConcurrent** als Provider-Default, [D-055](../decisions/D-055-concurrency-kappe-pro-modell.md)) |
 | `LlmModel` | providerKey, modelId, capabilities, contextLength, status, **maxConcurrent?** (Modell-Override, [D-055](../decisions/D-055-concurrency-kappe-pro-modell.md)) |
+| `LlmModelEndpoint` | providerKey, modelId, endpointSlug, capabilities?, quantization?, maxConcurrent?, status — Endpoint-Override, bei Direktanbindung leer |
 | `LlmTierMapping` | tier, modelRefs[] mit Priorität, scope (Umgebung/Mandant) |
-| `LlmPricing` | modelRef, validFrom, inputPreis/MTok, outputPreis/MTok, **cacheReadPreis/MTok, cacheWritePreis/MTok je TTL-Klasse** — zeitversioniert |
+| `LlmPricing` | modelRef, **endpointSlug?** (`null` = gilt für alle Endpoints dieses Modells, nicht „unbekannt"), validFrom, inputPreis/MTok, outputPreis/MTok, **cacheReadPreis/MTok, cacheWritePreis/MTok je TTL-Klasse** — zeitversioniert |
 
 **Block 2 — Definition (Modul [Agent](../glossary/agent.md), L3):**
 
 | Entity | Kernfelder |
 |---|---|
-| `AgentDefinition` | key, name, modelRef\|tier, toolAllowlist, uiAllowlist, limits, memoryConfig, contextProcessors, concurrency, resultSchema?, source (code\|file), contentHash, **defaultModeKey**, **modeSwitch** (`model` \| `user` \| `both` \| `fixed`) |
+| `AgentDefinition` | key, name, modelRef\|tier, toolAllowlist, uiAllowlist, limits, memoryConfig, contextProcessors, concurrency, **routingPolicy?** ([D-064](../decisions/D-064-routing-policy-pro-einsatzzweck.md)), resultSchema?, source (code\|file), contentHash, **defaultModeKey**, **modeSwitch** (`model` \| `user` \| `both` \| `fixed`), **maxDelegationDepth?** (Default `1`), **maxChildConcurrency?** ([D-058](../decisions/D-058-delegationstiefe.md)) |
 | `AgentInstructionsVersion` | definitionKey, version, content, status (ACTIVE/RETIRED), hash — Seeding-Ziel (Kap. 7/10) |
 
 **Block 3 — Ausführung & Audit (Modul Llm, L1 — Schema in L1, geschrieben von L3, vgl. Kap. 3):**
 
 | Entity | Kernfelder | Relation |
 |---|---|---|
-| `LlmRun` | id, threadId?, **parentRunId?**, definitionKey + instructionsVersion, topic, subjectType/-Id, trigger, **idempotencyKey?**, status + statusReason, **heartbeatAt, workerId** (Reaper, Kap. 7), tier + **resolvedModelRef**, Token-/Kostensummen | 1:n Steps bzw. 1:n Calls |
+| `LlmRun` | id, threadId?, **parentRunId?**, **rootRunId**, **depth**, definitionKey + instructionsVersion, topic, subjectType/-Id, trigger, **idempotencyKey?**, status + statusReason, **heartbeatAt, workerId** (Reaper, Kap. 7), tier + **resolvedModelRef**, Token-/Kostensummen | 1:n Steps bzw. 1:n Calls |
 | `LlmStep` | id, runId, **index**, type (llm\|tool), status (RUNNING/COMPLETED/FAILED), startedAt/finishedAt | **das Resume-Rückgrat** (Kap. 7); nur bei Runtime-Runs |
-| `LlmCall` | id, runId, **stepId?** (NULL bei Single-Invocation-Runs), **attempt**, modelRef, requestPayloadRef, responsePayloadRef, inputTokens, outputTokens, **uncachedInputTokens, cacheReadTokens, cacheWriteTokens, cacheWriteByTtl, cacheMode**, **costEstimated, costReported?, costSource?**, finishReason, latency | 1:n pro LLM-Step (Retries sichtbar) |
+| `LlmCall` | id, runId, **stepId?** (NULL bei Single-Invocation-Runs), **attempt**, modelRef, **servedEndpoint?, servedModelId?, servedQuantization?, providerGenerationId?, routingMode**, requestPayloadRef, responsePayloadRef, inputTokens, outputTokens, **uncachedInputTokens, cacheReadTokens, cacheWriteTokens, cacheWriteByTtl, cacheMode**, **costEstimated, costReported?, costSource?**, finishReason, latency | 1:n pro LLM-Step (Retries sichtbar) |
 | `LlmToolExecution` | id, stepId, toolKey, source (internal\|mcp), argsRef, resultRef, **idempotencyKey**, error | 1:1 pro Tool-Step |
 | `LlmRunArtifact` | id, runId, type (compaction_summary \| suspend_request \| …), contentRef, ersetzte Step-Range | Resume-Determinismus (Kap. 7/8) |
 | `ActionExecution` | id, actionKey, caller, actorId, orgId?, argsRef, resultRef?, error?, runId?, stepId?, targetType?, targetId?, startedAt, finishedAt | die Aufrufer-Spur; `LlmToolExecution` ist der Agent-Spezialfall auf denselben `actionKey` |
@@ -164,7 +167,11 @@ Speicherneutral (Tabelle, Dokument oder S3-Referenz ist Implementierung), verbin
 | `Chat` / `ChatMessage` | Chat: threadId; Message: parts, supersededBy?/revision | Chat (Kap. 12) |
 | `AgentResourceFeedback` | Meldung an einer Agent-Resource: resourcePath, resourceScope, resourceVersion, category, runId, status — Feldliste in Kap. 14 | Agent (Kap. 14) |
 
-**Verbindliche Modell-Entscheidungen:** (1) `LlmStep` ist das Rückgrat der Runtime-Runs — `LlmCall` und `LlmToolExecution` sind typ-spezifische Detailsätze *unter* einem Step, nicht lose am Run; Single-Invocation-Runs sind die definierte Ausnahme (`stepId` NULL, `runId` direkt). (2) `LlmCall` mit `attempt`-Feld, 1:n am LLM-Step — die [Invocation](../glossary/invocation.md)≠Call-Trennung (Kap. 2) im Datenmodell; Retries sichtbar, Tokens pro Roundtrip, keine NULL-Lücken. (3) Payloads als austauschbare, verschlüsselte Storage-Referenz, entkoppelt von Call/ToolExecution (Blob-Entity empfohlen, Inline-Refs zulässig). (4) Ein Turn (User-Nachricht + Antwort) ist keine Entity — es ist schlicht ein `LlmRun` am [Thread](../glossary/thread.md) (Kap. 2).
+**Verbindliche Modell-Entscheidungen:** (1) `LlmStep` ist das Rückgrat der Runtime-Runs — `LlmCall` und `LlmToolExecution` sind typ-spezifische Detailsätze *unter* einem Step, nicht lose am Run; Single-Invocation-Runs sind die definierte Ausnahme (`stepId` NULL, `runId` direkt). (2) `LlmCall` mit `attempt`-Feld, 1:n am LLM-Step — die [Invocation](../glossary/invocation.md)≠Call-Trennung (Kap. 2) im Datenmodell; Retries sichtbar, Tokens pro Roundtrip, keine NULL-Lücken. (3) Payloads als austauschbare, verschlüsselte Storage-Referenz, entkoppelt von Call/ToolExecution (Blob-Entity empfohlen, Inline-Refs zulässig). (4) Ein Turn (User-Nachricht + Antwort) ist keine Entity — es ist schlicht ein `LlmRun` am [Thread](../glossary/thread.md) (Kap. 2). (5) **Der [Delegationsbaum](../glossary/delegation-tree.md) ist keine Entity.** Er ist die transitive Hülle über `parentRunId` und damit eine Abfrage. Baumweite Summen (Steps, Token, Kosten) werden **abgeleitet**, nicht zweitgeführt — die Werte liegen pro Run bereits vor. Was am Run zusätzlich stehen muss, ist die **Wurzel-Referenz** (`rootRunId`, bei der Wurzel gleich `id`) und die **aufgelöste Tiefe** (`depth`, Wurzel `0`): ohne beides ist die Budgetprüfung beim Start eines Kind-Runs eine rekursive Abfrage statt eines Lesezugriffs ([D-057](../decisions/D-057-delegationsbaum-budget.md), [D-058](../decisions/D-058-delegationstiefe.md)).
+
+(6) **Der beobachtete [Endpoint](../glossary/endpoint.md) gehört an den Call.** `servedEndpoint`, `servedModelId`, `servedQuantization`, `providerGenerationId` und `routingMode` halten fest, wer tatsächlich bedient hat und welche Routing-Policy angefordert war — `modelRef` bleibt die Anforderung. Zwei Invarianten: **Unbekannt ist `null`, nicht geraten** — ein [Provider](../glossary/provider.md), der nichts meldet, wird nicht mit dem angeforderten oder zuletzt gesehenen Endpoint aufgefüllt. **Ein verletzter harter Pin ist ein Befund** — `routingMode = hard` und `servedEndpoint` außerhalb der Pin-Liste wird gemeldet, nicht verbucht ([D-062](../decisions/D-062-served-endpoint-am-call.md)). Ob `LlmUsageDaily` eine Endpoint-Dimension bekommt (Kostenzuordnung vs. Kardinalität), ist bewusst Host-Entscheidung (Checkliste #48), keine stillschweigend offene Stelle.
+
+(7) **Preis und Capability sind endpoint-abhängig.** `LlmModelEndpoint` hält je Endpoint die Abweichungen vom Modellkatalog (Capabilities, [Quantization](../glossary/quantization.md), `maxConcurrent`, Status); die Auflösung läuft **Endpoint-Override → Modell-Wert → Provider-Default** — dieselbe Denkfigur wie bei der Concurrency-Kappe ([D-055](../decisions/D-055-concurrency-kappe-pro-modell.md)). `LlmPricing` bekommt `endpointSlug?` im Schlüssel: `null` heißt ausdrücklich *gilt für alle Endpoints dieses Modells*, nicht *unbekannt*. Bei Direktanbindung bleibt die Tabelle leer.
 
 ### Decision Log
 - **Eine materialisierte Aggregationsebene:** Runs sind die Quelle der Wahrheit; jede weitere Materialisierung ist Cache mit Invalidierungskosten und wird erst bei nachgewiesenem Bedarf gebaut.
@@ -180,7 +187,7 @@ Speicherneutral (Tabelle, Dokument oder S3-Referenz ist Implementierung), verbin
 
 **Konzepte (Wie funktioniert es?):** [audit-as-tooling](../concepts/audit-as-tooling.md) · [audit-chain](../concepts/audit-chain.md)
 
-**Entscheidungen (Warum so?):** [D-002](../decisions/D-002-payloads-byte-exakt.md) · [D-022](../decisions/D-022-single-invocation-runs.md) · [D-023](../decisions/D-023-payload-blob-empfehlung.md) · [D-024](../decisions/D-024-kette-im-llm-modul.md) · [D-030](../decisions/D-030-audit-aufrufer-dimension.md) · [D-041](../decisions/D-041-inspector-sichtbarkeitsstufen.md) · [D-047](../decisions/D-047-audit-leseschnittstelle-agent.md) · [D-048](../decisions/D-048-abgeleitete-kennzahlen-default.md) · [D-049](../decisions/D-049-cache-klassen-im-call.md) · [D-050](../decisions/D-050-kostenabgleich-provider.md) · [D-055](../decisions/D-055-concurrency-kappe-pro-modell.md)
+**Entscheidungen (Warum so?):** [D-002](../decisions/D-002-payloads-byte-exakt.md) · [D-022](../decisions/D-022-single-invocation-runs.md) · [D-023](../decisions/D-023-payload-blob-empfehlung.md) · [D-024](../decisions/D-024-kette-im-llm-modul.md) · [D-030](../decisions/D-030-audit-aufrufer-dimension.md) · [D-041](../decisions/D-041-inspector-sichtbarkeitsstufen.md) · [D-047](../decisions/D-047-audit-leseschnittstelle-agent.md) · [D-048](../decisions/D-048-abgeleitete-kennzahlen-default.md) · [D-049](../decisions/D-049-cache-klassen-im-call.md) · [D-050](../decisions/D-050-kostenabgleich-provider.md) · [D-055](../decisions/D-055-concurrency-kappe-pro-modell.md) · [D-062](../decisions/D-062-served-endpoint-am-call.md)
 
 **Begriffe:** [caller](../glossary/caller.md) · [payload](../glossary/payload.md) · [pricing](../glossary/pricing.md) · [run-inspector](../glossary/run-inspector.md) · [subject](../glossary/subject.md) · [topic](../glossary/topic.md)
 

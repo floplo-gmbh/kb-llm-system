@@ -39,13 +39,14 @@ Am Ende ist Suspend/Resume **generisch**: Ein Tool-Step kann auf typisierten ext
 
 ## 4. Architektur dieses Schritts
 
-**a) Der generische Mechanismus** ([Konzept](../concepts/suspend-resume.md)) — drei Fälle, eine Mechanik:
+**a) Der generische Mechanismus** ([Konzept](../concepts/suspend-resume.md)) — vier Fälle, eine Mechanik:
 
 | Fall | Auslöser | reason | Resume-Input |
 |---|---|---|---|
 | Approval | Runtime, vor Tool-Ausführung (`requiresApproval`) | `awaiting_approval` | `{ approved: bool, comment? }` |
 | Rückfrage | [Tool](../glossary/tool.md) gibt Suspend-Signal zurück (z. B. `ask_user`) | `awaiting_input` | tool-definiertes Schema |
 | Crash | Recovery bei unsicherem Tool-Zustand (Schritt 8) | `uncertain_tool_state` | `{ action: retry\|skip\|fail }` |
+| Delegation | Kind-Run suspendiert (z. B. Approval im Delegate); propagiert bis zur Wurzel | `awaiting_child_input` (Eltern-Run) | Resume adressiert den wartenden Run ([D-061](../decisions/D-061-suspend-propagation.md), vertieft in W8) |
 
 **b) Ablauf Approval:** Loop erreicht Tool-Step mit `requiresApproval` → Step wird mit Status `SUSPENDED` + erwartetem Input-Schema + den Tool-Args als Payload persistiert → [Run](../glossary/run.md) `SUSPENDED(awaiting_approval)` → Event `run.suspended { schema, payload }` → Prozess endet. **Resume:** `POST /runs/{id}/resume { input }` → Input gegen das Schema validieren → bei `approved` Tool ausführen, sonst FAILED-Result ans LLM („vom Nutzer abgelehnt" — das LLM kann reagieren) → Loop läuft weiter (neuer Prozess, Kontext aus Steps — genau dafür war Schritt 8b).
 
@@ -57,7 +58,7 @@ Am Ende ist Suspend/Resume **generisch**: Ein Tool-Step kann auf typisierten ext
 
 ## 5. Datenmodell-Delta
 
-Erweitert: `LlmStep.suspendReason?`, `LlmStep.suspendPayloadRef?`, `LlmStep.resumeInputRef?`, `LlmStep.expectedInputSchema?`; `LlmRun.statusReason` nutzt die drei Suspend-Reasons. (Alternativ als `LlmRunArtifact(type=suspend_request)` — beides blueprint-konform; wichtig ist: Schema + Payload persistiert, Input auditiert.)
+Erweitert: `LlmStep.suspendReason?`, `LlmStep.suspendPayloadRef?`, `LlmStep.resumeInputRef?`, `LlmStep.expectedInputSchema?`; `LlmRun.statusReason` nutzt die vier Suspend-Reasons. (Alternativ als `LlmRunArtifact(type=suspend_request)` — beides blueprint-konform; wichtig ist: Schema + Payload persistiert, Input auditiert.)
 
 ## 6. Was du bewusst NICHT baust
 
@@ -86,14 +87,14 @@ Im Chat: „Schreib Max eine E-Mail, dass das Meeting auf 15 Uhr verschoben ist.
 | 9.3 | Resume validiert den Input gegen das Schema; ungültiger Input → 422, Run bleibt SUSPENDED | Testaufruf mit kaputtem Input | ja |
 | 9.4 | Resume läuft in neuem Prozess weiter; Kontext deterministisch aus Steps (kein In-Memory-Rest) | Resume nach Prozessende; Payload-Vergleich | ja |
 | 9.5 | Reject → FAILED-Tool-Result ans LLM; der Run endet mit sinnvoller Antwort, nicht mit Absturz | Reject-Testlauf | ja |
-| 9.6 | Alle drei Suspend-Fälle nutzen denselben Mechanismus (ein Codepfad, drei Reasons) | Code-Inspektion: keine drei Parallel-Implementierungen | ja |
+| 9.6 | Alle vier Suspend-Fälle nutzen denselben Mechanismus (ein Codepfad, vier Reasons) | Code-Inspektion: keine vier Parallel-Implementierungen | ja |
 | 9.7 | Chat rendert `awaiting_approval` als Standard-Darstellung mit Args + Approve/Reject | UI-Test | ja |
 | 9.8 | Resume ist berechtigungsgeprüft und auditiert (wer, wann, welcher Input) | `run:show` + AuthZ-Test | ja |
 | 9.9 | Ein Prädikat als `requiresApproval` wird fail closed ausgewertet: wirft es, wird suspendiert statt ausgeführt | Testlauf mit absichtlich werfendem Prädikat ([D-034](../decisions/D-034-approval-praedikat.md)) | ja |
 
 ## 10. Entscheidungen dieses Schritts — und warum
 
-**Ein Mechanismus für drei Fälle** ([D-010](../decisions/D-010-suspend-in-v1.md)): Approval, Rückfrage und Crash-Entscheidung sind dieselbe Frage — „warte auf Payload, der Schema X erfüllt". Drei Implementierungen wären dreifache Wartung für eine Idee.
+**Ein Mechanismus für vier Fälle** ([D-010](../decisions/D-010-suspend-in-v1.md), [D-061](../decisions/D-061-suspend-propagation.md)): Approval, Rückfrage, Crash-Entscheidung und Suspend-Propagation im Delegationsbaum sind dieselbe Frage — „warte auf Payload, der Schema X erfüllt". Vier Implementierungen wären vierfache Wartung für eine Idee.
 
 **Approval in der Runtime, nicht im Tool** ([D-017](../decisions/D-017-approval-in-runtime.md)): Policy und Fähigkeit getrennt — nachträglich auf jedes Tool legbar, auch auf MCP-Tools, ohne eine Zeile Tool-Code.
 

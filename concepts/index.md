@@ -9,6 +9,7 @@
 * [Kontext-Kompaktierung](context-compaction.md) - Prozessor-Pipeline aus Limiter, Trimmer und Compactor — mit Schutzzonen und persistierten Artefakten.
 * [Kooperative Cancellation](cooperative-cancellation.md) - Cancel als DB-Flag mit garantierter Wirkung an der nächsten Step-Grenze statt als Prozess-Kill.
 * [Deklarative Agents & Seeding](declarative-agent-seeding.md) - Agents als Markdown-Datei mit idempotentem Seeding: Datei ist Quelle, DB ist Laufzeitwahrheit.
+* [Cache-Affinität über einen thread-stabilen Schlüssel](endpoint-affinity.md) - Ein thread-stabiler, opaker Affinitätsschlüssel verhindert Endpoint-Hopping — die Runtime führt ihn, der Adapter übersetzt ihn in den Mechanismus des Providers.
 * [Event-Bus & Routing-Policy](event-routing-policy.md) - Dezentral emittierte Events, zentral gesammelt; eine deklarative Policy entscheidet über Sichtbarkeit und Persistenz.
 * [Verbesserungsschleife](improvement-loop.md) - Wie aus einzelnen Fehlschlägen belegte Muster und daraus bessere Resource-Versionen werden — der Rückkanal des Systems.
 * [JSON-Schema-Strategiekette](json-schema-strategiekette.md) - Nativ, Tool-Trick oder Prompt-Retry — mit lokaler Validierung als unverhandelbarer Konstante.

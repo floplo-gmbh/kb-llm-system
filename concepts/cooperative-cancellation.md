@@ -29,6 +29,6 @@ generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 2. Die Loop **pollt an jeder Step-Grenze**; zusätzlich wird der laufende HTTP-Call abgebrochen, wo der Client das kann.
 3. Laufende **nicht-idempotente Tools werden zu Ende geführt**, nie abgewürgt.
 
-**Garantie:** Wirkung **spätestens an der nächsten Step-Grenze** ([D-008](../decisions/D-008-cancellation-kooperativ.md)). Der Endpoint setzt das Flag; die Runtime garantiert die Wirkung — damit ist Cancel ehrlich statt kosmetisch.
+**Garantie:** Wirkung **spätestens an der nächsten Step-Grenze** ([D-008](../decisions/D-008-cancellation-kooperativ.md)). Der [Endpoint](../glossary/endpoint.md) setzt das Flag; die Runtime garantiert die Wirkung — damit ist Cancel ehrlich statt kosmetisch.
 
 **Grenzen:** Vor Existenz des Step-Modells pollt man an den vorhandenen Runden-Grenzen — mit entsprechend schwächerer, aber dokumentierter Garantie.

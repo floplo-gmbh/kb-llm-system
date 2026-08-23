@@ -47,6 +47,10 @@ relations:
 - predicate: defines
   target: term:model-tier
 - predicate: defines
+  target: term:endpoint
+- predicate: defines
+  target: term:quantization
+- predicate: defines
   target: term:provider
 - predicate: defines
   target: term:topic
@@ -101,6 +105,8 @@ Kanonisches Vokabular. Jeder Begriff hat genau eine Bedeutung; alle Kapitel refe
 | **[System-Prompt](../glossary/system-prompt.md)** | Komponiertes Endergebnis der Prompt-Assembly-Pipeline (→ Kap. 10): Instructions + dynamische Sektionen + Overrides. |
 | **[ModelRef](../glossary/model-ref.md)** | Wertobjekt `(providerKey, modelId)` — macht „Modellwahl" zu einem präzisen Begriff. |
 | **[ModelTier](../glossary/model-tier.md)** | Semantischer Modell-Alias (`fast`, `standard`, `reasoning`), vom Modellkatalog zur Laufzeit in einen ModelRef aufgelöst; überall erlaubt, wo ein ModelRef erwartet wird. Audit loggt Tier **und** aufgelösten ModelRef. |
+| **[Endpoint](../glossary/endpoint.md)** | Die konkrete, vom Provider bediente Ausführungsstelle eines Modells — bei Aggregatoren der Upstream-Anbieter samt Variante und Region, bei Direktanbindung meist implizit. ModelRef benennt, *was angefordert wurde*; der Endpoint benennt, *wer tatsächlich bedient hat*. |
+| **[Quantization](../glossary/quantization.md)** | Präzision der Modellgewichte an einem Endpoint — eine eigene Achse, die nicht verlässlich im Endpoint-Slug steckt und sich ohne Slug-Änderung ändern kann. |
 | **[Provider](../glossary/provider.md) / Model / [Pricing](../glossary/pricing.md)** | Anbieter eines LLM-Endpunkts / konkrete Modell-ID mit Capability-Flags / zeitlich versionierte Preiszeile. |
 | **[Topic](../glossary/topic.md) / [Subject](../glossary/subject.md)** | Pflicht-Klassifikator „warum existiert der Run" / polymorphe Verknüpfung „womit hängt er fachlich zusammen". |
 | **[Tool](../glossary/tool.md)** | Vom LLM aufrufbare Fähigkeit; intern (native Klasse/Funktion) oder extern (MCP via Gateway). |

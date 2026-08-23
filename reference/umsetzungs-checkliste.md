@@ -1,7 +1,7 @@
 ---
 id: reference:umsetzungs-checkliste
 type: reference
-title: Umsetzungs-Checkliste (43 Fragen)
+title: Umsetzungs-Checkliste (49 Fragen)
 description: 'Stub: die Technikentscheidungen pro Zielsystem; normative Quelle ist
   Blueprint-Kapitel 16.'
 maturity: draft
@@ -13,6 +13,6 @@ status: draft
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
 ---
 
-# Umsetzungs-Checkliste (43 Fragen)
+# Umsetzungs-Checkliste (49 Fragen)
 
 **Stub** — normative Quelle ist derzeit [blueprint:kap-16](../blueprint/). Extraktion in ein eigenständiges Spec-Artefakt steht aus; bis dahin gilt das Blueprint-Kapitel wörtlich.
