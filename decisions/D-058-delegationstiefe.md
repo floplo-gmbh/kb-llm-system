@@ -52,6 +52,12 @@ Variante 3.
    nicht erzwungen.
 3. **Fan-out ist eine eigene Kappe**, gekeyed pro Eltern-Run: maximale Zahl gleichzeitig laufender
    direkter Kind-Runs. Sie ist unabhängig von der Modell-Kappe und wirkt zusätzlich zu ihr.
+   Konsumiert wird sie wie jene von einem **Limiter an der Ressource** — hier dem Eltern-Run —,
+   nicht vom Scheduler der Loop: Die Loop startet weiterhin alle Tool-Calls einer Runde
+   gleichzeitig und serialisiert nur bei Schreibkonflikt im Geltungsbereich
+   ([D-056](./D-056-parallelitaet-als-default.md)); mehrere Delegations-Calls einer Runde
+   werden am Limiter eingereiht, nicht in der Loop sortiert
+   ([D-055](./D-055-concurrency-kappe-pro-modell.md)).
 4. **Die Zahlen sind Host-Sache** (Kap. 16); der Plan legt Default und Mechanik fest.
 
 ## Konsequenzen

@@ -23,19 +23,19 @@ Präzisierung an D-061, D-065, Kap. 5 und Kap. 7, neue Prüfung W8.11.
 
 ## 2026-08-23
 
-**Blueprint v2.7: Delegationsbaum**
+**Blueprint v2.9: Zeitbasis und Suspend-Frist**
 
-* **Creation**: Fünf ADRs ([D-057](decisions/D-057-delegationsbaum-budget.md) bis [D-061](decisions/D-061-suspend-propagation.md)) normieren die Baum-Eigenschaften der Sub-Agent-Delegation: Budget baumweit statt pro Run, Tiefen-Default 1 mit Tool-Entzug am Limit, Abgrenzung von Handoff gegen Modus-Wechsel und Delegation, Untrusted-Vererbung durch Delegations-Tools, Suspend-Propagation bis zur Wurzel. Neuer Begriff [Delegation Tree](glossary/delegation-tree.md). Kap. 16 wächst auf 46 Fragen. Verworfen: Peer-Kommunikation zwischen Kind-Runs, Fork mit geteiltem Prompt-Cache.
+* **Creation**: [D-065](decisions/D-065-zeitbasis-und-suspend-frist.md) normiert, dass der Run-Timeout aktive Arbeitszeit misst und dass jeder Suspend eine Frist setzt. Beide Hälften gehören zusammen — einzeln angewandt verschlechtert jede das Verhalten. Die V2-Vertagung der Frist-Durchsetzung wandert aus dem Guide in Kap. 7. Kap. 16 wächst auf 50 Fragen. Neue Run-Felder: `suspendedAt`, `suspendedMsTotal`, `suspendDueAt`.
+* **Update**: Nachtrag zum Endpoint-Plan — `maxConcurrent`-Auflösung modusabhängig (Endpoint-Ebene nur bei `hard`, Limiter keyt dann auf `(ModelRef, Endpoint)`), Konformitätsprüfungen für die Endpoint-Invarianten (W15.16/17 Pflicht, W15.18/19), und der verletzte harte Pin bekommt einen Adressaten: `onViolation: report | fail` an der Routing-Policy, Bus-Event `call.routing_violation`.
 
 **Blueprint v2.8: Endpoint-Ebene**
 
 * **Creation**: Drei ADRs normieren die dritte Adressierungsebene unterhalb von Provider und ModelRef: [D-062](decisions/D-062-served-endpoint-am-call.md) hält den beobachteten Endpoint am Call fest (`servedEndpoint`, `servedModelId`, `servedQuantization`, `providerGenerationId`, `routingMode` — unbekannt ist `null`, nicht geraten; ein verletzter harter Pin ist ein Befund), [D-063](decisions/D-063-affinitaetsschluessel-am-thread.md) führt Cache-Affinität über einen thread-stabilen, opaken Affinitätsschlüssel ein (Runtime führt ihn am Thread, der Adapter übersetzt), [D-064](decisions/D-064-routing-policy-pro-einsatzzweck.md) normiert die Routing-Policy pro Einsatzzweck (`none | sticky | hard`, Pin-Liste, Quantisierungsmenge — der Rest bleibt Passthrough). Neue Begriffe [Endpoint](glossary/endpoint.md) und [Quantization](glossary/quantization.md), neues Konzept [Cache-Affinität](concepts/endpoint-affinity.md). Neue Entity `LlmModelEndpoint`, `LlmPricing` bekommt `endpointSlug?` im Schlüssel (`null` = gilt für alle Endpoints), `AgentDefinition` das Feld `routingPolicy?`. Kap. 16 wächst auf 49 Fragen.
 * **Update**: [Prompt Caching](reference/prompt-caching.md) deckt Aggregatoren ab — Router-Zeile in der Provider-Matrix, Sticky Routing, Quantisierung als eigene Achse, Abgrenzung Response-Caching, Endpoint-Hop-Rate als neue Kennzahl; `stale_after` neu gesetzt.
 
-**Blueprint v2.9: Zeitbasis und Suspend-Frist**
+**Blueprint v2.7: Delegationsbaum**
 
-* **Creation**: [D-065](decisions/D-065-zeitbasis-und-suspend-frist.md) normiert, dass der Run-Timeout aktive Arbeitszeit misst und dass jeder Suspend eine Frist setzt. Beide Hälften gehören zusammen — einzeln angewandt verschlechtert jede das Verhalten. Die V2-Vertagung der Frist-Durchsetzung wandert aus dem Guide in Kap. 7. Kap. 16 wächst auf 50 Fragen. Neue Run-Felder: `suspendedAt`, `suspendedMsTotal`, `suspendDueAt`.
-* **Update**: Nachtrag zum Endpoint-Plan — `maxConcurrent`-Auflösung modusabhängig (Endpoint-Ebene nur bei `hard`, Limiter keyt dann auf `(ModelRef, Endpoint)`), Konformitätsprüfungen für die Endpoint-Invarianten (W15.16/17 Pflicht, W15.18/19), und der verletzte harte Pin bekommt einen Adressaten: `onViolation: report | fail` an der Routing-Policy, Bus-Event `call.routing_violation`.
+* **Creation**: Fünf ADRs ([D-057](decisions/D-057-delegationsbaum-budget.md) bis [D-061](decisions/D-061-suspend-propagation.md)) normieren die Baum-Eigenschaften der Sub-Agent-Delegation: Budget baumweit statt pro Run, Tiefen-Default 1 mit Tool-Entzug am Limit, Abgrenzung von Handoff gegen Modus-Wechsel und Delegation, Untrusted-Vererbung durch Delegations-Tools, Suspend-Propagation bis zur Wurzel. Neuer Begriff [Delegation Tree](glossary/delegation-tree.md). Kap. 16 wächst auf 46 Fragen. Verworfen: Peer-Kommunikation zwischen Kind-Runs, Fork mit geteiltem Prompt-Cache.
 
 Datei — Art der Änderung — Arbeitspaket (generierte `index.md`-Dateien ausgenommen):
 
