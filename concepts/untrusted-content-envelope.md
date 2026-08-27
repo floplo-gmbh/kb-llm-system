@@ -4,7 +4,6 @@ type: concept
 title: Untrusted-Content-Envelope
 description: Ergebnisse fremder Datenquellen werden als Daten verpackt, flag-gesteuert
   entlang der Quelle statt des Transportwegs.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: decided_in

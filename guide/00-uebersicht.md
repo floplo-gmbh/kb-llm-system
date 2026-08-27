@@ -5,7 +5,6 @@ title: Serien-Übersicht — LLM-System von Grund auf
 description: 'Inhaltsverzeichnis des Wegs: zehn Hauptschritte, sechzehn Wahlmodule,
   Abhängigkeitsgraph und Konzeptverteilung.'
 version: 1.0.0
-maturity: final
 tags: [anleitung]
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }

@@ -4,7 +4,6 @@ type: concept
 title: Agent-Resources & Scope-Kaskade
 description: Ein Datentyp für Instructions, Skills, Memory und Profile, aufgelöst
   über drei Vererbungsebenen.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

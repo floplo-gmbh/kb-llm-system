@@ -5,7 +5,6 @@ title: Pricing
 term_de: Preisangabe
 description: Zeitlich versionierte Preiszeile pro Modell (Input-/Output-Preis pro
   Million Tokens, validFrom).
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

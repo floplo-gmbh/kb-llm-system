@@ -4,7 +4,6 @@ type: concept
 title: Attachment-Pipeline
 description: 'Dateien als First-Class-Konzept: Repräsentationen, capability-geroutete
   Einspeisung, Preprocessing als eigene Runs.'
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

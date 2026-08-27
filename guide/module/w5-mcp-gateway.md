@@ -4,7 +4,6 @@ type: guide
 title: W5 — MCP-Gateway
 description: Externe Tools über ein Gateway mit Vertrauensstufen und konservativen
   Defaults.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

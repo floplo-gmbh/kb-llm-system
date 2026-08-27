@@ -6,7 +6,6 @@ term_de: Endpunkt
 description: Die konkrete, vom Provider bediente Ausführungsstelle eines Modells — bei
   Aggregatoren der Upstream-Anbieter samt Variante und Region, bei Direktanbindung meist
   implizit.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

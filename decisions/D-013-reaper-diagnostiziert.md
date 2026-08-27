@@ -3,7 +3,6 @@ id: decision:D-013-reaper-diagnostiziert
 type: decision
 title: Der Reaper diagnostiziert und delegiert — er führt nie selbst aus
 description: Der Reaper diagnostiziert und delegiert — er führt nie selbst aus
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

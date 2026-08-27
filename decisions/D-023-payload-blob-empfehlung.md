@@ -3,7 +3,6 @@ id: decision:D-023-payload-blob-empfehlung
 type: decision
 title: Payload-Blob-Entity als Empfehlung, nicht als Vorgabe
 description: Payload-Blob-Entity als Empfehlung, nicht als Vorgabe
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

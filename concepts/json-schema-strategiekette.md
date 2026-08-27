@@ -4,7 +4,6 @@ type: concept
 title: JSON-Schema-Strategiekette
 description: Nativ, Tool-Trick oder Prompt-Retry — mit lokaler Validierung als unverhandelbarer
   Konstante.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: decided_in

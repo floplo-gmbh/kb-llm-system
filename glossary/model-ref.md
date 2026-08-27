@@ -5,7 +5,6 @@ title: ModelRef
 term_de: Modellreferenz
 description: Wertobjekt (providerKey, modelId) — macht „Modellwahl' zu einer präzisen
   Angabe statt eines Strings irgendwo.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

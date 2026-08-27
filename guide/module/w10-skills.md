@@ -3,7 +3,6 @@ id: guide:modul-w10
 type: guide
 title: W10 — Skills & progressive Offenlegung
 description: Skill-Format, Katalog-Sektion, load_skill und das Eval-Gate in CI.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

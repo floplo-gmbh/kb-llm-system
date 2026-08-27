@@ -3,7 +3,6 @@ id: decision:D-008-cancellation-kooperativ
 type: decision
 title: Kooperative Cancellation mit Step-Grenzen-Garantie
 description: Kooperative Cancellation mit Step-Grenzen-Garantie
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

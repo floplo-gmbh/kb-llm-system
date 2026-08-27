@@ -3,7 +3,6 @@ id: decision:D-031-progressive-offenlegung
 type: decision
 title: Skills mit progressiver Offenlegung statt großem System-Prompt
 description: Skills mit progressiver Offenlegung statt großem System-Prompt
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

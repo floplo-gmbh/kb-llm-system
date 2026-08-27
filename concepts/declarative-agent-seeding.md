@@ -4,7 +4,6 @@ type: concept
 title: Deklarative Agents & Seeding
 description: 'Agents als Markdown-Datei mit idempotentem Seeding: Datei ist Quelle,
   DB ist Laufzeitwahrheit.'
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

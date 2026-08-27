@@ -4,7 +4,6 @@ type: concept
 title: Audit-Kette als Werkzeug der Entwickler-KI
 description: Warum die Audit-Kette zwei Konsumenten hat — Mensch und Entwickler-KI —
   und was die zweite braucht, um Prompts gegen echtes Verhalten zu optimieren.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: uses

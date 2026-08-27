@@ -3,7 +3,6 @@ id: decision:D-052-allowed-tools-verengt-nur
 type: decision
 title: allowed-tools eines Skills verengt, erweitert nie — und erzwingt nichts
 description: allowed-tools eines Skills verengt, erweitert nie — und erzwingt nichts
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

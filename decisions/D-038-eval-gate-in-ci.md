@@ -3,7 +3,6 @@ id: decision:D-038-eval-gate-in-ci
 type: decision
 title: Eval-Gate in CI — Evals sind kein Nicht-Ziel mehr
 description: Eval-Gate in CI — Evals sind kein Nicht-Ziel mehr
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: specified_in

@@ -4,7 +4,6 @@ type: guide
 title: Schritt 10 — Der autonome Agent
 description: Trigger, Idempotenz, Concurrency und Working Memory — Finale mit dem
   stündlichen E-Mail-Agenten.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on
@@ -12,7 +11,7 @@ relations:
 - predicate: uses
   target: concept:working-memory-pattern
 status: stable
-generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
+generated: { by: claude/opus-5, at: 2026-08-27 00:00:00+00:00 }
 schritt: 10
 serie: LLM-System von Grund auf
 voraussetzung: Schritt 9 (W2 dringend empfohlen)
@@ -55,7 +54,7 @@ Gleicher Key → existierender [Run](../glossary/run.md) zurück (Unique-Constra
 
 **d) Working Memory** ([Konzept](../concepts/working-memory-pattern.md)): JSON-Dokument pro `(definition, scopeType, scopeId)`, optional schema-validiert. **Lesen injiziert** als Prompt-Sektion (die Assembly bekommt ihre dritte Sektion), **Schreiben via `memory_update`-Tool** — auditiert ([D-018](../decisions/D-018-injektion-beim-lesen.md)).
 
-**e) Optional `resultSchema`:** deklariert die Definition eins, endet der Run mit validiertem strukturiertem Ergebnis (Schema-Maschinerie aus Schritt 4) — die V1-Schnittstelle zur späteren Workflow-Engine.
+**e) Optional `resultSchema`:** deklariert die Definition eins, endet der Run mit validiertem strukturiertem Ergebnis (Schema-Maschinerie aus Schritt 4) — die V1-Schnittstelle zur späteren Workflow-Engine — validiert es nicht, gibt es eine beschränkte Feedback-Kette und danach `FAILED(code=result_schema_invalid)` ([D-069](../decisions/D-069-resultschema-verletzung.md)).
 
 **f) Das Finale — der E-Mail-Agent** (Definition in Prosa; mit W6 als Markdown-Datei):
 

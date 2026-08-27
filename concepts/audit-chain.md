@@ -4,7 +4,6 @@ type: concept
 title: Die Audit-Kette
 description: Die Kette Run → Step → Call/ToolExecution, die jeden LLM-Vorgang lückenlos
   und replay-fähig aufzeichnet.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

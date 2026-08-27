@@ -4,7 +4,6 @@ type: reference
 title: Logisches Datenmodell (4 Blöcke)
 description: 'Stub: das logische Datenmodell in vier Blöcken; normative Quelle ist
   Blueprint-Kapitel 5.'
-maturity: draft
 tags: [spezifikation]
 relations:
 - predicate: specified_in

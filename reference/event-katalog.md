@@ -4,7 +4,6 @@ type: reference
 title: Event-Katalog & Envelope
 description: 'Stub: Event-Envelope und Typenkatalog; normative Quelle ist Blueprint-Kapitel
   11.'
-maturity: draft
 tags: [spezifikation]
 relations:
 - predicate: specified_in

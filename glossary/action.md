@@ -6,7 +6,6 @@ term_de: Operation
 description: 'Eine Operation der Host-Anwendung mit Namen, Eingabe-Schema und einer
   Implementierung — definiert einmal, konsumiert von mehreren Channels: UI, Agent
   (als Tool), HTTP, MCP, CLI.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

@@ -3,7 +3,6 @@ id: decision:D-027-keine-template-engine
 type: decision
 title: Prompt Assembly ohne Template-Engine — SectionBuilder statt Platzhalter-Sprache
 description: Prompt Assembly ohne Template-Engine — SectionBuilder statt Platzhalter-Sprache
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

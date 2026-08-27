@@ -3,7 +3,6 @@ id: blueprint:kap-13
 type: blueprint
 title: 'Adapter B: Background-Agents & Orchestrierung'
 description: 'Agents ohne Chat-UI: Trigger, Monitoring, Orchestrierung, Sub-Agents.'
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -18,14 +17,15 @@ relations:
   target: decision:D-020-kein-interner-scheduler
 - predicate: decided_in
   target: decision:D-021-skip-concurrency-default
+- predicate: decided_in
+  target: decision:D-069-resultschema-verletzung
 - predicate: defines
   target: term:trigger
 - predicate: taught_in
   target: guide:schritt-10
 status: stable
-generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
-part_of: blueprint
-source: llm-blueprint.md v2.5.0 (konsolidiert)
+generated: { by: claude/opus-5, at: 2026-08-27 00:00:00+00:00 }
+source: llm-blueprint.md v2.9.0 (konsolidiert)
 ---
 
 ## 13. Adapter B: Background-Agents & Orchestrierung
@@ -36,7 +36,7 @@ Agents ohne Chat-UI: Trigger, Monitoring, Orchestrierung, Sub-Agents. Referenzsz
 ### Festgelegt
 - Trigger-Arten: Cron/Schedule, Event, manuell (API/CLI).
 - Monitoring über **dasselbe Event-Protokoll** wie Chat (Kap. 11) — kein separates Monitoring-System.
-- **Output-Abstraktion = `resultSchema` an der [Agent-Definition](../glossary/agent-definition.md):** Finaler Text, [Attachments](../glossary/attachment.md) (Kap. 9) und Tool-Seiteneffekte sind bereits definiert; deklariert eine Definition ein `resultSchema`, endet der [Run](../glossary/run.md) mit validiertem strukturiertem Ergebnis (Schema-Maschinerie aus Kap. 4). Zugleich die V1-Schnittstelle zur späteren Workflow-Engine: ein Workflow-Step startet einen Run und verwertet dessen strukturiertes Ergebnis.
+- **Output-Abstraktion = `resultSchema` an der [Agent-Definition](../glossary/agent-definition.md):** Finaler Text, [Attachments](../glossary/attachment.md) (Kap. 9) und Tool-Seiteneffekte sind bereits definiert; deklariert eine Definition ein `resultSchema`, endet der [Run](../glossary/run.md) mit validiertem strukturiertem Ergebnis (Schema-Maschinerie aus Kap. 4). **Validiert das Ergebnis nicht**, greift eine beschränkte Feedback-Kette (Fehler zurück ans Modell, endliche Zahl, Kap. 16 #51); danach endet der Run mit `FAILED(code=result_schema_invalid)`. Ein Delegate liefert dem Eltern-Run in diesem Fall ein `FAILED`-ToolResult, nie das ungültige Ergebnis — dieselbe Behandlung wie beim gerissenen Baum-Budget ([D-069](../decisions/D-069-resultschema-verletzung.md)). Zugleich die V1-Schnittstelle zur späteren Workflow-Engine: ein Workflow-Step startet einen Run und verwertet dessen strukturiertes Ergebnis.
 - **Idempotenter Run-Start:** `startRun(definitionKey, input, trigger, idempotencyKey?)` — zweiter Aufruf mit gleichem Key liefert den existierenden Run zurück (Unique-Constraint auf `(definitionKey, idempotencyKey)`). Doppelte Zustellung (Webhooks, Queues, Cron-Retries) ist Alltag; Deduplizierung gehört in den Vertrag, nicht in jeden [Adapter](../glossary/adapter.md).
 - **Scheduling gehört dem Host:** Das System stellt die Trigger-API `startRun(…)`; wer sie aufruft (Cron, Messenger, systemd-Timer), ist Host-Sache. Das `trigger`-Feld im Frontmatter ist Dokumentation/Seeding-Information für den Host-Scheduler — kein interner Scheduler.
 - **Concurrency pro Definition:** `concurrency: { mode: skip | queue | parallel, max? }`, Default **`skip`** mit `run.skipped`-Event; umgesetzt über einen Run-Lock pro `(definition, scope)`.
@@ -61,7 +61,7 @@ Agents ohne Chat-UI: Trigger, Monitoring, Orchestrierung, Sub-Agents. Referenzsz
 
 **Konzepte (Wie funktioniert es?):** [outbound-interop](../concepts/outbound-interop.md)
 
-**Entscheidungen (Warum so?):** [D-020](../decisions/D-020-kein-interner-scheduler.md) · [D-021](../decisions/D-021-skip-concurrency-default.md) · [D-039](../decisions/D-039-mcp-server-und-a2a.md)
+**Entscheidungen (Warum so?):** [D-020](../decisions/D-020-kein-interner-scheduler.md) · [D-021](../decisions/D-021-skip-concurrency-default.md) · [D-039](../decisions/D-039-mcp-server-und-a2a.md) · [D-069](../decisions/D-069-resultschema-verletzung.md)
 
 **Begriffe:** [trigger](../glossary/trigger.md)
 

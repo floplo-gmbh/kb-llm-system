@@ -3,7 +3,6 @@ id: decision:D-019-edit-als-v2
 type: decision
 title: Regenerate in V1, Edit (Branching) in V2 — Revision-Feld ab Tag 1
 description: Regenerate in V1, Edit (Branching) in V2 — Revision-Feld ab Tag 1
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: specified_in

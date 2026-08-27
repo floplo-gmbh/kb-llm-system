@@ -4,7 +4,6 @@ type: reference
 title: Fehlertaxonomie (4 Klassen)
 description: 'Stub: die vier Fehlerklassen der Invocation; normative Quelle ist Blueprint-Kapitel
   4.'
-maturity: draft
 tags: [spezifikation]
 relations:
 - predicate: specified_in

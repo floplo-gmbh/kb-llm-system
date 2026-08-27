@@ -4,7 +4,6 @@ type: concept
 title: Step-Zustandsmaschine
 description: Zustände und typabhängige Crash-Recovery der Agent-Loop; Resume ist ein
   Zustands-, kein Logging-Feature.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

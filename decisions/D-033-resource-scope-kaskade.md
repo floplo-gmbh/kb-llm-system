@@ -3,7 +3,6 @@ id: decision:D-033-resource-scope-kaskade
 type: decision
 title: Agent-Resources als ein Datentyp mit Scope-Kaskade
 description: Agent-Resources als ein Datentyp mit Scope-Kaskade
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

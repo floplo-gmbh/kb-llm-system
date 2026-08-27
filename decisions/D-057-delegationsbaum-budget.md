@@ -3,7 +3,6 @@ id: decision:D-057-delegationsbaum-budget
 type: decision
 title: Der Delegationsbaum ist die Budget- und Limit-Einheit
 description: Der Delegationsbaum ist die Budget- und Limit-Einheit
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: defines

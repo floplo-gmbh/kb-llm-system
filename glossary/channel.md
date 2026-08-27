@@ -5,7 +5,6 @@ title: Channel
 term_de: Kanal
 description: Der Weg, über den eine Action ausgelöst wird — frontend, tool, http,
   cli, mcp, a2a, system.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: uses

@@ -4,7 +4,6 @@ type: guide
 title: W16 — Die Verbesserungsschleife bauen
 description: Rückmeldungen belegt erfassen, zu Mustern verdichten, mit einem Eval-Szenario
   belegen und mit Begründung auflösen.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

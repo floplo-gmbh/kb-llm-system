@@ -4,7 +4,6 @@ type: concept
 title: Event-Bus & Routing-Policy
 description: Dezentral emittierte Events, zentral gesammelt; eine deklarative Policy
   entscheidet über Sichtbarkeit und Persistenz.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

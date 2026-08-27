@@ -4,7 +4,6 @@ type: guide
 title: Schritt 4 — Das LLM als Funktion
 description: 'Structured Output über die Strategiekette: typisierte Rückgabewerte
   statt Prosa-Parsing.'
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

@@ -3,7 +3,6 @@ id: decision:D-022-single-invocation-runs
 type: decision
 title: Single-Invocation-Runs ohne Step-Maschinerie
 description: Single-Invocation-Runs ohne Step-Maschinerie
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

@@ -3,7 +3,6 @@ id: decision:D-062-served-endpoint-am-call
 type: decision
 title: Beobachteter Endpoint am Call — angefordert ist nicht bedient
 description: Beobachteter Endpoint am Call — angefordert ist nicht bedient
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

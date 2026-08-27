@@ -3,7 +3,6 @@ id: decision:D-024-kette-im-llm-modul
 type: decision
 title: Modul-Prefixe — und die gesamte Ausführungskette im Llm-Modul
 description: Modul-Prefixe — und die gesamte Ausführungskette im Llm-Modul
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

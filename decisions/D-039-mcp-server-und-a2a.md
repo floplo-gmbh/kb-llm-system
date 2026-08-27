@@ -3,7 +3,6 @@ id: decision:D-039-mcp-server-und-a2a
 type: decision
 title: Das System ist MCP-Server und A2A-Peer, nicht nur Client
 description: Das System ist MCP-Server und A2A-Peer, nicht nur Client
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

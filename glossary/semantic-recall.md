@@ -5,7 +5,6 @@ title: Semantic Recall
 term_de: Semantisches Wiederfinden
 description: Das Wiederfinden relevanter älterer Informationen per Embedding-Suche
   — im Kern RAG über die eigene Historie.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

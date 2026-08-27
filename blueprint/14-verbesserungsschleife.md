@@ -4,7 +4,6 @@ type: blueprint
 title: Verbesserungsschleife — Rückmeldung, Triage, Beleg
 description: Der Rückkanal des Systems — wie Fehler an Skills, Modi und Instructions
   erfasst, belegt, aufgelöst und in eine bessere Version überführt werden.
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -25,7 +24,6 @@ relations:
   target: guide:modul-w16
 status: stable
 generated: { by: claude/opus-5, at: 2026-08-08 00:00:00+00:00 }
-part_of: blueprint
 source: llm-blueprint.md v2.6.0 (konsolidiert)
 ---
 

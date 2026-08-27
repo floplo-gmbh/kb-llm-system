@@ -4,7 +4,6 @@ type: concept
 title: Modi — exklusive Funktionsabschnitte in einem Chat
 description: Ein Chat, viele Funktionen — der Modus ist die gröbere Körnung der dynamischen
   Auflösung, exklusiv statt additiv.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines
@@ -24,7 +23,7 @@ relations:
 - predicate: taught_in
   target: guide:modul-w10
 status: stable
-generated: { by: claude/opus-5, at: 2026-07-30 00:00:00+00:00 }
+generated: { by: claude/opus-5, at: 2026-08-27 00:00:00+00:00 }
 ---
 
 # Modi — exklusive Funktionsabschnitte in einem Chat
@@ -44,6 +43,6 @@ generated: { by: claude/opus-5, at: 2026-07-30 00:00:00+00:00 }
 
 **Werkzeugumfang — Default uneingeschränkt.** Ein Modus ist ein Hinweis auf die Funktion, kein Käfig: auch mitten in einem Modus kann ein Nutzer legitim etwas Themenfremdes brauchen. Deshalb sieht ein Modus zunächst alles, was die [Agent-Definition](../glossary/agent-definition.md) erlaubt; `modeToolAllowlist` und `modeToolDenylist` sind optional (Formel in Kap. 6). Wer verengt, tut das aus Katalog-Hygiene — **nie** aus Sicherheit, denn die Autorisierung sitzt in der Operation ([Action-Parität](./action-parity.md)).
 
-**Zustandslos, und das ist eine Entscheidung:** Der Modus trägt keinen Fortschritt. Was schon erledigt ist, steht im Verlauf. Das hält den Baustein klein — verschiebt aber Verantwortung in die [Kompaktierung](./context-compaction.md): wer Prozesswissen in Modi legt und Fortschritt im Verlauf hält, muss so zusammenfassen, dass Aufgabenfortschritt erhalten bleibt.
+**Zustandslos, und das ist eine Entscheidung:** Der Modus trägt keinen Fortschritt. Was schon erledigt ist, steht im Verlauf. Das hält den Baustein klein — verschiebt aber Verantwortung in die [Kompaktierung](./context-compaction.md): wer Prozesswissen in Modi legt und Fortschritt im Verlauf hält, muss so zusammenfassen, dass Aufgabenfortschritt erhalten bleibt ([D-070](../decisions/D-070-erhaltungspflicht-kompaktierung.md)).
 
 **Grenzen:** Modi sind kein Ersatz für Autorisierung und kein Ersatz für gute Skill-Beschreibungen. Und sie kosten Cache: ein Wechsel entwertet alles ab der Modus-Sektion. Das ist bewusst bezahlt — gewechselt wird ein- bis zweimal pro Gespräch, gesprochen ständig ([D-044](../decisions/D-044-cache-grenze.md)).

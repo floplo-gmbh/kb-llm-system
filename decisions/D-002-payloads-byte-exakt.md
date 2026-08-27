@@ -3,7 +3,6 @@ id: decision:D-002-payloads-byte-exakt
 type: decision
 title: Payloads byte-exakt im Wire-Format persistieren
 description: Payloads byte-exakt im Wire-Format persistieren
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

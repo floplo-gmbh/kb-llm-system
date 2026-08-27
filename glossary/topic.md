@@ -5,7 +5,6 @@ title: Topic
 term_de: Anlass
 description: 'Pflicht-Klassifikator an jedem Run: *warum* existiert er (chat_message,
   classification, chat_title, attachment_description, …).'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

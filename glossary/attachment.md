@@ -6,7 +6,6 @@ term_de: Anhang
 description: 'Eine Datei als Input oder Output eines Runs (Bild, PDF, Audio, Text
   …) — First-Class-Konzept, symmetrisch für beide Richtungen: Upload im Chat, E-Mail-Anhang
   beim Background-Agent, vom Agent…'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

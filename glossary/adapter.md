@@ -5,7 +5,6 @@ title: Adapter
 term_de: Adapter
 description: 'Ein Konsument der Agent-Runtime: Chat, Background/Cron, Orchestrator,
   CLI.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

@@ -3,7 +3,6 @@ id: decision:D-060-delegation-erbt-untrusted
 type: decision
 title: Delegations-Tools tragen returnsUntrustedContent per Default
 description: Delegations-Tools tragen returnsUntrustedContent per Default
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

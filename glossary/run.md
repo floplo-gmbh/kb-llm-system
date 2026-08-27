@@ -5,7 +5,6 @@ title: Run
 term_de: Vorgang
 description: Ein logischer Vorgang mit Topic (warum existiert er), Subject (womit
   hängt er fachlich zusammen), Status und Token-/Kostensummen.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

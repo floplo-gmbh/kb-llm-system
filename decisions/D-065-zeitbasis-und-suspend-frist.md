@@ -3,7 +3,6 @@ id: decision:D-065-zeitbasis-und-suspend-frist
 type: decision
 title: Timeout misst aktive Arbeitszeit, und ein wartender Run hat eine Frist
 description: Timeout misst aktive Arbeitszeit, und ein wartender Run hat eine Frist
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

@@ -4,7 +4,6 @@ type: guide
 title: W15 — Runs mit der Entwickler-KI analysieren
 description: Die Audit-Kette agent-erreichbar machen — Selektoren, Kennzahlen, Kanal,
   und die Cache-Wirkung messbar statt vermutet.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on
@@ -20,7 +19,7 @@ relations:
 - predicate: decided_in
   target: decision:D-050-kostenabgleich-provider
 status: stable
-generated: { by: claude/opus-5, at: 2026-08-07 00:00:00+00:00 }
+generated: { by: claude/opus-5, at: 2026-08-27 00:00:00+00:00 }
 modul: W15
 serie: LLM-System von Grund auf
 voraussetzung: Schritt 3
@@ -72,6 +71,13 @@ Mechanik: [Audit-Kette als Werkzeug der Entwickler-KI](../../concepts/audit-as-t
 | W15.17 | Ein Call mit `routingMode = hard` und `servedEndpoint` außerhalb der Pin-Liste erzeugt einen sichtbaren Befund | Negativtest: Pin auf einen Endpoint setzen, Antwort eines anderen simulieren | ja |
 | W15.18 | Die Endpoint-Hop-Rate wird berechnet und ist je Thread und Zeitraum abrufbar | ein Aufruf über einen Thread mit provoziertem Hop | nein |
 | W15.19 | **Negativ:** Kein Cache-Aggregat wird ohne Endpoint-Dimension als Kennzahl ausgegeben, wenn Calls mehrerer Endpoints darin liegen | Abfrage über einen Zeitraum mit gemischten Endpoints | nein |
+| W15.20 | **Negativ:** Kein emittiertes Attribut liegt unter `gen_ai.*` oder `mcp.*`, ohne im aufgezeichneten Konventionsstand zu stehen | Abgleich der emittierten Schlüssel gegen die Registry des Pins — deterministisch, gehört in die CI | ja (bei Export) |
+| W15.21 | Jeder eigene Schlüssel trägt den host-eigenen Präfix und steht mit Begründung in der Eigenvokabular-Liste | Abgleich emittierte Schlüssel gegen [Referenzknoten](../../reference/otel-genai-vokabular.md); keine Zeile ohne Gegenstück in beide Richtungen | ja (bei Export) |
+| W15.22 | **Negativ:** Kein Inhaltsattribut wird befüllt — geprüft werden `gen_ai.input.messages`, `gen_ai.output.messages`, `gen_ai.system_instructions`, `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`, `gen_ai.prompt.variable` | Export-Inspektion über einen realen Run; zusätzlich Code-Review auf eine Schaltmöglichkeit, die es nicht geben darf | ja (bei Export) |
+| W15.23 | Der Konventionsstand ist zur Laufzeit auslesbar und stimmt mit dem Referenzknoten überein | Ressourcen-Attribut auslesen und vergleichen | ja (bei Export) |
+| W15.24 | `gen_ai.conversation.id` fehlt, wenn kein Thread existiert — nie synthetisiert | Background-Run ohne Thread auslösen; Attribut ist abwesend, nicht leer und nicht generiert | ja (bei Export) |
+| W15.25 | Ein Run mit Wartephase liefert keinen Wert an `gen_ai.invoke_agent.duration`; die Wartezeiten stehen als Eigenattribute am Span | Run mit Approval-Wartephase; Metrik- und Span-Inspektion | ja (bei Export und Metriken) |
+| W15.26 | Der Span eines delegierten Runs hängt unter dem `execute_tool`-Span, nicht unter dem Eltern-Run-Span | Delegationslauf mit Fan-out ≥ 2; Trace-Inspektion: jeder Kind-Span hat genau einen `execute_tool`-Elternteil | ja (bei Export) |
 
 ## Stack-Entscheidungen
 

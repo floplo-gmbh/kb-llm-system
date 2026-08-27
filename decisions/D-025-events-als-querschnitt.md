@@ -4,7 +4,6 @@ type: decision
 title: Events sind der einzige sanktionierte Querschnitt — Envelope im Shared Kernel
 description: Events sind der einzige sanktionierte Querschnitt — Envelope im Shared
   Kernel
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

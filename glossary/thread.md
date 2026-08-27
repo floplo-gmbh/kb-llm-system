@@ -5,7 +5,6 @@ title: Thread
 term_de: Gesprächsfaden
 description: 'Der langlebige, adapterübergreifende Kontext, in dem Runs stattfinden:
   im Chat-Adapter der Chat, bei Background-Agents die Agent-Instanz über Zeit.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

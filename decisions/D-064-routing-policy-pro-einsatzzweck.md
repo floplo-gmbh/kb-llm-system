@@ -3,7 +3,6 @@ id: decision:D-064-routing-policy-pro-einsatzzweck
 type: decision
 title: Routing-Policy pro Einsatzzweck — minimaler Vertrag, Rest Passthrough
 description: Routing-Policy pro Einsatzzweck — minimaler Vertrag, Rest Passthrough
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

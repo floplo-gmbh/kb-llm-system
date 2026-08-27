@@ -3,7 +3,6 @@ id: decision:D-063-affinitaetsschluessel-am-thread
 type: decision
 title: Cache-Affinität — thread-stabiler Schlüssel, vom Adapter übersetzt
 description: Cache-Affinität — thread-stabiler Schlüssel, vom Adapter übersetzt
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

@@ -4,7 +4,6 @@ type: guide
 title: <Kurztitel>
 description: Vorlage für eine Schritt-Datei der Serie, inklusive Aufbau der Konformitätsprüfung.
 version: 1.0.0
-maturity: final
 tags: [anleitung]
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }

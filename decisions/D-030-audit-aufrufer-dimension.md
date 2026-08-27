@@ -3,7 +3,6 @@ id: decision:D-030-audit-aufrufer-dimension
 type: decision
 title: Audit mit Caller-Dimension — wer hat gehandelt, Mensch oder Agent?
 description: Audit mit Caller-Dimension — wer hat gehandelt, Mensch oder Agent?
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

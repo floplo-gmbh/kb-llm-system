@@ -3,7 +3,6 @@ id: decision:D-035-parallelitaet-per-flag
 type: decision
 title: Parallele Tool-Calls per Flag statt pauschaler Vertagung
 description: Parallele Tool-Calls per Flag statt pauschaler Vertagung
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains
@@ -12,8 +11,10 @@ relations:
   target: blueprint:kap-07
 - predicate: taught_in
   target: guide:schritt-07
+- predicate: superseded_by
+  target: decision:D-056-parallelitaet-als-default
 status: deprecated
-generated: { by: claude/opus-5, at: 2026-07-25 00:00:00+00:00 }
+generated: { by: claude/opus-5, at: 2026-08-27 00:00:00+00:00 }
 sources:
 - id: agent-native
   resource: https://github.com/BuilderIO/agent-native

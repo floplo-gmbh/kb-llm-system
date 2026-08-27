@@ -5,7 +5,6 @@ title: Mode
 term_de: Modus
 description: Die aktuell aktive Funktion eines Chats als eigene Prompt-Sektion — genau
   einer ist aktiv, der nächste ersetzt ihn.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: uses

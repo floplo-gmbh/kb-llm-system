@@ -3,7 +3,6 @@ id: decision:D-037-nutzer-modellwahl
 type: decision
 title: Modellwahl durch den Nutzer erlaubt — durch das LLM weiterhin nicht
 description: Modellwahl durch den Nutzer erlaubt — durch das LLM weiterhin nicht
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

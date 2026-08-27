@@ -5,7 +5,6 @@ title: Workflow
 term_de: Workflow
 description: Ausführungsform, bei der Code den Kontrollfluss entscheidet — das LLM
   ist ein Step darin.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

@@ -4,7 +4,6 @@ type: concept
 title: Action-Parität — eine Operation, viele Channels
 description: Eine Anwendungsoperation, viele Channels — das Agent-Tool ist Projektion,
   nicht Zweitimplementierung.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

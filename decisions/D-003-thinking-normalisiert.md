@@ -3,7 +3,6 @@ id: decision:D-003-thinking-normalisiert
 type: decision
 title: Thinking als normalisierter Parameter trotz Lossy-Mapping
 description: Thinking als normalisierter Parameter trotz Lossy-Mapping
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

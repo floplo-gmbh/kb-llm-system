@@ -4,7 +4,6 @@ type: reference
 title: Funktionskatalog der Chat-Oberfläche
 description: 41 Funktionen der Chat-Oberfläche in sechs Gruppen, jede mit Entscheidungsfrage
   und Voraussetzung.
-maturity: final
 tags: [spezifikation]
 relations:
 - predicate: specified_in

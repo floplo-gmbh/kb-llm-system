@@ -5,7 +5,6 @@ title: Agent-Resource
 term_de: Agent-Ressource
 description: 'Der gemeinsame Datentyp aller anpassbaren Agent-Bestandteile: { path,
   scope, owner?, content }.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

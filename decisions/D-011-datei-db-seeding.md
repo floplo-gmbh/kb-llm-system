@@ -3,7 +3,6 @@ id: decision:D-011-datei-db-seeding
 type: decision
 title: 'Deklarative Agents: Datei ist Quelle, DB ist Laufzeitwahrheit'
 description: 'Deklarative Agents: Datei ist Quelle, DB ist Laufzeitwahrheit'
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

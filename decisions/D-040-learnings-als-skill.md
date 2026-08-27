@@ -3,7 +3,6 @@ id: decision:D-040-learnings-als-skill
 type: decision
 title: Learnings-Erfassung als Skill statt automatischer Extraktion
 description: Learnings-Erfassung als Skill statt automatischer Extraktion
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

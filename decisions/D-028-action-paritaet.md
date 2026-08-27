@@ -3,7 +3,6 @@ id: decision:D-028-action-paritaet
 type: decision
 title: Action-Parität — der Agent kann, was der Mensch kann
 description: Action-Parität — der Agent kann, was der Mensch kann
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

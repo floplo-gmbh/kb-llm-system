@@ -3,7 +3,6 @@ id: decision:D-032-ein-chat-dynamische-aufloesung
 type: decision
 title: Ein Chat statt vieler Bots — dynamische Auflösung pro Turn
 description: Ein Chat statt vieler Bots — dynamische Auflösung pro Turn
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

@@ -1,5 +1,19 @@
 # Änderungshistorie
 
+## 2026-08-27
+
+**Blueprint v2.10: Erhaltungspflicht der Kompaktierung, Telemetrie-Standardvokabular**
+
+* **Creation**: [D-070](decisions/D-070-erhaltungspflicht-kompaktierung.md) trennt Schutzzone (wird nicht angefasst) von Erhaltungspflicht (muss in der Zusammenfassung stehen) — der Stand der laufenden Aufgabe fällt unter das Zweite, und laufverkritischer Zustand gehört ins Working Memory oder in Artefakte statt ausschließlich in die Historie. [D-071](decisions/D-071-telemetrie-standardvokabular.md) normiert die Telemetrie-Projektion auf die OpenTelemetry-GenAI-Konventionen: Standardschlüssel, wo die Konvention den Sachverhalt abdeckt, Eigenvokabular unter genau einem host-eigenen Präfix, Konventionsstand (Commit plus Datum) aufgezeichnet und zur Laufzeit auslesbar. [D-072](decisions/D-072-telemetrie-ohne-inhalte.md) hält Inhalte aus der Telemetrie heraus — Referenzen auf den Payload-Speicher statt Payloads am Span; die Stufe-3-Berechtigung wandert nicht mit. Neuer Referenzknoten [OTel-GenAI-Vokabular](reference/otel-genai-vokabular.md) (Span-Zuschnitt, Feldabbildung, Eigenvokabular-Liste, Konventionsstand) und neuer Begriff [Telemetrie](glossary/telemetrie.md). Kap. 16 wächst auf 56 Fragen.
+* **Update**: Kap. 8 ersetzt die pauschale Unantastbarkeit durch das Begriffspaar Schutzzone/Erhaltungspflicht; Kap. 5 bekommt den Block „Telemetrie" (Projektion, kein zweiter Datenpfad) und den dritten Konsumenten im Decision Log. Neue Konformitätsprüfungen W2.8/W2.9 (Erhaltungspflicht im Compactor-Auftrag, Fortsetzung nach Kompaktierung) und W15.20–W15.25 (Namensraum-Disziplin, Inhaltsverbot, auslesbarer Konventionsstand, keine synthetisierte `gen_ai.conversation.id`, keine Dauer-Metrik für suspendierte Runs).
+
+## 2026-08-24
+
+**Blueprint v2.9: Wartezeit, Retry-Kette, Kontextbudget**
+
+* **Creation**: [D-066](decisions/D-066-wartezeit-an-limitern.md) vervollständigt die Zeitbasis — Wartezeit an einem Limiter zählt nicht als Arbeit, Einreihen hat eine Frist, Aufgeben ist ein `TransientError`. [D-067](decisions/D-067-retry-kette-beschraenkt.md) normiert, dass die Retry-Kette endlich, sichtbar und baumweit verrechnet ist (Voraussetzung dafür, dass die Warte-Frist eine Grenze ist und keine Schleife). [D-068](decisions/D-068-kontextbudget-konservativer-endpoint.md) schließt das Kontextbudget an die Endpoint-Ebene an: gerechnet wird gegen die kleinste `contextLength` der zulässigen Endpoints. [D-069](decisions/D-069-resultschema-verletzung.md) definiert den Bruch: beschränkte Feedback-Kette, danach `FAILED(code=result_schema_invalid)`; ein Delegate liefert nie das ungültige Ergebnis.
+* **Update**: Fan-out-Asymmetrie ausgeschrieben (kein Default, anders als bei der Tiefe). Idempotenz-Key-Stabilität und Resume-Berechtigung aus dem Guide in Kap. 7 gehoben. Kap. 16 wächst auf 54 Fragen. Der Richtwert 70 % verlässt den normativen Text.
+
 ## 2026-08-23
 
 **Nachtrag: Allquantor in manifest.yaml**

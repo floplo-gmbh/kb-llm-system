@@ -5,7 +5,6 @@ title: Delegation Tree
 term_de: Delegationsbaum
 description: Die transitive Hülle eines Wurzel-Runs und aller über parentRunId daran hängenden
   Kind-Runs — die Einheit, über die Budgets, Kosten und Limits summiert werden.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

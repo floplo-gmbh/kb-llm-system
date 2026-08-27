@@ -4,7 +4,6 @@ type: concept
 title: Kooperative Cancellation
 description: Cancel als DB-Flag mit garantierter Wirkung an der nächsten Step-Grenze
   statt als Prozess-Kill.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: uses

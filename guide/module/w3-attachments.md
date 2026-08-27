@@ -4,7 +4,6 @@ type: guide
 title: W3 — Attachments & Multimodalität
 description: Upload, Repräsentations-Pipeline und capability-geroutete Einspeisung
   von Dateien.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

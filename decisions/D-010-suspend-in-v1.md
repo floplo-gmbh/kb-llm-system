@@ -3,7 +3,6 @@ id: decision:D-010-suspend-in-v1
 type: decision
 title: Generisches Suspend/Resume in V1 statt V2
 description: Generisches Suspend/Resume in V1 statt V2
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

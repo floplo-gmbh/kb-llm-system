@@ -3,7 +3,6 @@ id: decision:D-059-handoff-ist-modus-wechsel
 type: decision
 title: Handoff ist ein Modus-Wechsel — Delegation gibt die Kontrolle nie ab
 description: Handoff ist ein Modus-Wechsel — Delegation gibt die Kontrolle nie ab
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

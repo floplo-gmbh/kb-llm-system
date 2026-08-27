@@ -4,7 +4,6 @@ type: concept
 title: Write-before-execute
 description: Vorsatz persistieren, dann ausführen, dann Ergebnis persistieren — die
   Grundlage jeder Crash-Recovery.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

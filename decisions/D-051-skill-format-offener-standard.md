@@ -4,7 +4,6 @@ type: decision
 title: Skill-Format ist der offene Standard; eigene Felder ausschliesslich unter metadata
 description: Skill-Format ist der offene Standard; eigene Felder ausschliesslich unter
   metadata
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

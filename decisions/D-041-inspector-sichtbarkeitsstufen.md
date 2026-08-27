@@ -3,7 +3,6 @@ id: decision:D-041-inspector-sichtbarkeitsstufen
 type: decision
 title: Run-Inspector mit drei Sichtbarkeitsstufen — Rollenzuordnung beim Host
 description: Run-Inspector mit drei Sichtbarkeitsstufen — Rollenzuordnung beim Host
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

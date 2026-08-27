@@ -5,7 +5,6 @@ title: Instructions
 term_de: Grundanweisungen
 description: Der statische, versionierte Prompt-Kern einer Agent-Definition (Status
   ACTIVE/RETIRED).
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

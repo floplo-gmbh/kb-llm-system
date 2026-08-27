@@ -3,7 +3,6 @@ id: decision:D-009-write-before-execute
 type: decision
 title: Write-before-execute statt Transaktion um die Ausführung
 description: Write-before-execute statt Transaktion um die Ausführung
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

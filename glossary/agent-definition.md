@@ -5,7 +5,6 @@ title: Agent-Definition
 term_de: Agent-Definition
 description: 'Die Konfiguration eines Agents: Instructions-Referenz, ModelRef oder
   Tier, Tool-/UI-Allowlists, Limits, Context Processors, Concurrency, optional resultSchema; ab v2.2 defaultModeKey und modeSwitch; ab v2.7 die Delegations-Parameter maxDelegationDepth und maxChildConcurrency; ab v2.8 die Routing-Policy routingPolicy.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

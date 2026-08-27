@@ -4,7 +4,6 @@ type: blueprint
 title: Gap-Analyse & Migrations-Roadmap (Nuxony)
 description: 'Mapping des Plans auf das Nuxony-Ist: was bleibt, was wird refaktoriert,
   was fehlt — priorisiert.'
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -47,7 +46,6 @@ sources:
   title: BuilderIO/agent-native — agent-natives Anwendungs-Framework
   author: org:BuilderIO
   last_modified: 2026-07-25
-part_of: blueprint
 source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 

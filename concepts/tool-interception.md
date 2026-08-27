@@ -4,7 +4,6 @@ type: concept
 title: Tool-Interception
 description: Generative UI über abgefangene Stub-Tools — Mechanismus generisch, Semantik
   im Chat-Adapter.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

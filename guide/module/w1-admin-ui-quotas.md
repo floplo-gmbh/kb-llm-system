@@ -3,7 +3,6 @@ id: guide:modul-w1
 type: guide
 title: W1 — Admin-UI & Quotas
 description: Run-Liste, Payload-Viewer, Usage-Dashboard und Tagesbudgets pro Nutzer.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

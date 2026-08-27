@@ -3,7 +3,6 @@ id: decision:D-048-abgeleitete-kennzahlen-default
 type: decision
 title: Abgeleitete Kennzahlen als Default, Rohpayload als eigene Operation
 description: Abgeleitete Kennzahlen als Default, Rohpayload als eigene Operation
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

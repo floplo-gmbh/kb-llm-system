@@ -3,7 +3,6 @@ id: decision:D-044-cache-grenze
 type: decision
 title: Cache-Grenze im System-Prompt — stabil vor volatil
 description: Cache-Grenze im System-Prompt — stabil vor volatil
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

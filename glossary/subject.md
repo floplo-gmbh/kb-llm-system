@@ -5,7 +5,6 @@ title: Subject
 term_de: Fachbezug
 description: 'Polymorphe Verknüpfung an einem Run: *womit* hängt er fachlich zusammen
   (subjectType + subjectId, z.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

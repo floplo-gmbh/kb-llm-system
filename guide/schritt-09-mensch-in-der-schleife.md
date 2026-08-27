@@ -4,7 +4,6 @@ type: guide
 title: Schritt 9 — Der Mensch in der Schleife
 description: 'Generisches Suspend/Resume mit Tool-Approval: der Agent fragt, bevor
   er handelt.'
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

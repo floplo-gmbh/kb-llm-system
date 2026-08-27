@@ -3,7 +3,6 @@ id: guide:modul-w9
 type: guide
 title: W9 — Action-Parität & Exposure Flags
 description: Operationsschicht, Exposure Flags und Caller-Attribution im Audit.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

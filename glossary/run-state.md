@@ -5,7 +5,6 @@ title: Run State
 term_de: Ausführungszustand
 description: 'Der technische Ausführungszustand eines Runs: seine Steps, Artefakte
   und Statusmaschine.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

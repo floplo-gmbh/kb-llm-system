@@ -3,7 +3,6 @@ id: example:gap-analyse-vorlage
 type: example
 title: 'Vorlage: Gap-Analyse Ist-System → Blueprint'
 description: 'Stub: Struktur einer code-verifizierten Gap-Analyse gegen den Blueprint.'
-maturity: draft
 tags: [beispiel]
 relations:
 - predicate: specified_in

@@ -4,7 +4,6 @@ type: blueprint
 title: 'Schicht 2: Tools'
 description: Interne und externe Fähigkeiten, die das LLM aufrufen kann — Registry,
   Kontext, Sicherheit, MCP-Anbindung.
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -49,7 +48,6 @@ relations:
   target: term:channel
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-30 00:00:00+00:00 }
-part_of: blueprint
 source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 

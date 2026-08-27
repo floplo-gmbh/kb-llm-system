@@ -64,3 +64,14 @@
 * [Cache-Affinität — thread-stabiler Schlüssel, vom Adapter übersetzt](D-063-affinitaetsschluessel-am-thread.md) - Cache-Affinität — thread-stabiler Schlüssel, vom Adapter übersetzt
 * [Routing-Policy pro Einsatzzweck — minimaler Vertrag, Rest Passthrough](D-064-routing-policy-pro-einsatzzweck.md) - Routing-Policy pro Einsatzzweck — minimaler Vertrag, Rest Passthrough
 * [Timeout misst aktive Arbeitszeit, und ein wartender Run hat eine Frist](D-065-zeitbasis-und-suspend-frist.md) - Timeout misst aktive Arbeitszeit, und ein wartender Run hat eine Frist
+* [Wartezeit an einem Limiter ist keine Arbeitszeit — und Einreihen hat eine Frist](D-066-wartezeit-an-limitern.md) - Wartezeit an einem Limiter ist keine Arbeitszeit — und Einreihen hat eine Frist
+* [Die Retry-Kette ist beschränkt, sichtbar und baumweit verrechnet](D-067-retry-kette-beschraenkt.md) - Die Retry-Kette ist beschränkt, sichtbar und baumweit verrechnet
+* [Das Kontextbudget rechnet gegen den konservativsten zulässigen Endpoint](D-068-kontextbudget-konservativer-endpoint.md) - Das Kontextbudget rechnet gegen den konservativsten zulässigen Endpoint
+* [Ein verletztes resultSchema beendet den Run, nachdem die Kette erschöpft ist](D-069-resultschema-verletzung.md) - Ein verletztes resultSchema beendet den Run, nachdem die Kette erschöpft ist
+* [Aufgabenfortschritt ist eine Erhaltungspflicht, keine Schutzzone](D-070-erhaltungspflicht-kompaktierung.md) - Aufgabenfortschritt ist eine Erhaltungspflicht, keine Schutzzone
+* [Telemetrie folgt dem Standardvokabular; Eigenes steht im eigenen Namensraum](D-071-telemetrie-standardvokabular.md) - Telemetrie folgt dem Standardvokabular; Eigenes steht im eigenen Namensraum
+* [Telemetrie trägt Referenzen auf Payloads, nie die Payloads selbst](D-072-telemetrie-ohne-inhalte.md) - Telemetrie trägt Referenzen auf Payloads, nie die Payloads selbst
+* [Das Frontmatter-Vokabular ist abgeschlossen und vollständig dokumentiert](D-073-frontmatter-vokabular-abgeschlossen.md) - Das Frontmatter-Vokabular ist abgeschlossen und vollständig dokumentiert
+* [Die Delegationskante hängt am Step, nicht am Run](D-074-delegationskante-am-step.md) - Die Delegationskante hängt am Step, nicht am Run
+
+> **D-026 ist nicht vergeben.** ADR-Nummern sind eindeutige Kennungen, keine lückenlose Folge — eine fehlende Nummer bedeutet nicht, dass ein Knoten entfernt wurde. Kein Knoten des Bundles verweist auf D-026.

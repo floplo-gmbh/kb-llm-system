@@ -6,7 +6,6 @@ term_de: Schritt
 description: 'Die atomare Einheit der Agent-Loop und zugleich die Resume-Grenze: Ein
   Step ist entweder ein *LLM-Step* (eine Invocation samt Ergebnis) oder ein *Tool-Step*
   (eine Tool-Ausführung samt Ergebn…'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: part_of

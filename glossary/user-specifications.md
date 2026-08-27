@@ -5,7 +5,6 @@ title: User Specifications
 term_de: Nutzervorgaben
 description: Die vom Nutzer selbst gesetzten Form-Vorgaben als eigene Prompt-Sektion
   — Anrede, Ton, Sprache, Länge; niemals Identität oder Guardrails.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: decided_in

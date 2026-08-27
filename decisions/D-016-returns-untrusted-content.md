@@ -3,7 +3,6 @@ id: decision:D-016-returns-untrusted-content
 type: decision
 title: returnsUntrustedContent ist eine Tool-Eigenschaft, keine MCP-Eigenschaft
 description: returnsUntrustedContent ist eine Tool-Eigenschaft, keine MCP-Eigenschaft
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

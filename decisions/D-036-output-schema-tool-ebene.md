@@ -3,7 +3,6 @@ id: decision:D-036-output-schema-tool-ebene
 type: decision
 title: Output-Schema auf Tool-Ebene mit Fehlerstrategie
 description: Output-Schema auf Tool-Ebene mit Fehlerstrategie
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

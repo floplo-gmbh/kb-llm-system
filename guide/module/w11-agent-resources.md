@@ -3,7 +3,6 @@ id: guide:modul-w11
 type: guide
 title: W11 — Agent-Resources & Scope-Kaskade
 description: Ein Resource-Entity mit Pfadkonventionen und dreistufiger Scope-Kaskade.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

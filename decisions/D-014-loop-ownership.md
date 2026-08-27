@@ -3,7 +3,6 @@ id: decision:D-014-loop-ownership
 type: decision
 title: Die Agent-Loop gehört der Runtime — Fremd-SDKs nur unterhalb der L1-Naht
 description: Die Agent-Loop gehört der Runtime — Fremd-SDKs nur unterhalb der L1-Naht
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

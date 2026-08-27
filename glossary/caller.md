@@ -5,7 +5,6 @@ title: Caller
 term_de: Aufrufer
 description: 'Der Channel, über den eine Operation tatsächlich ausgelöst wurde — als
   Pflichtfeld am Ausführungssatz: frontend, tool, http, cli, mcp, a2a, system.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: uses

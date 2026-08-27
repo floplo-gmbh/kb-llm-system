@@ -3,7 +3,6 @@ id: decision:D-043-modus-als-prompt-sektion
 type: decision
 title: Modus als exklusive, zustandslose Prompt-Sektion
 description: Modus als exklusive, zustandslose Prompt-Sektion
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

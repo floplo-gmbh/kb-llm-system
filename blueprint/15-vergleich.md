@@ -4,7 +4,6 @@ type: blueprint
 title: Vergleich mit dem Feld
 description: 'Einordnung gegen Mastra, Vercel AI SDK, Symfony AI und Pydantic AI:
   was übernommen wird, was bewusst anders gemacht wird — mit Begründung.'
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -28,7 +27,6 @@ sources:
   title: BuilderIO/agent-native — agent-natives Anwendungs-Framework
   author: org:BuilderIO
   last_modified: 2026-07-25
-part_of: blueprint
 source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 

@@ -5,7 +5,6 @@ title: 'Input-Pipeline: Attachments & Multimodalität'
 description: 'Dateien als Input (Chat-Upload, E-Mail-Anhänge bei Background-Agents)
   und Output (vom Agent erzeugte Artefakte): Speicherung, Preprocessing, Einspeisung
   in den LLM-Kontext, capabil…'
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -22,7 +21,6 @@ relations:
   target: guide:modul-w3
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
-part_of: blueprint
 source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 

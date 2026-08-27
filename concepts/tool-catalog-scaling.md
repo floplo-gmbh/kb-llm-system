@@ -4,7 +4,6 @@ type: concept
 title: Tool-Katalog-Skalierung
 description: Schnitt, Sichtbarkeit und Katalog-Stufen halten die Tool-Menge klein
   genug für gute Modellauswahl.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: uses

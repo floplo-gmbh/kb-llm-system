@@ -4,7 +4,6 @@ type: example
 title: 'Referenzszenario: der stündliche E-Mail-Agent'
 description: 'Stub: das Referenzszenario des stündlichen E-Mail-Agenten von Definition
   bis Audit.'
-maturity: draft
 tags: [beispiel]
 relations:
 - predicate: specified_in

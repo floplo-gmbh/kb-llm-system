@@ -3,7 +3,6 @@ id: decision:D-049-cache-klassen-im-call
 type: decision
 title: Cache-Klassen im Call statt Token-Summen
 description: Cache-Klassen im Call statt Token-Summen
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

@@ -3,7 +3,6 @@ id: decision:D-006-kompaktierung-artefakte-persistieren
 type: decision
 title: Kompaktierungs-Artefakte persistieren statt beim Resume neu berechnen
 description: Kompaktierungs-Artefakte persistieren statt beim Resume neu berechnen
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

@@ -3,7 +3,6 @@ id: guide:modul-w12
 type: guide
 title: W12 — Outbound-Interop — MCP-Server & A2A
 description: MCP-Server-Endpunkt und A2A-Eingang auf Basis der Action-Parität.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

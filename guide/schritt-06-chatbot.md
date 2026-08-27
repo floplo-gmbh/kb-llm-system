@@ -4,7 +4,6 @@ type: guide
 title: Schritt 6 — Der Chatbot
 description: Chat- und Message-Persistenz, versionierte Instructions, Historie als
   Kontext.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

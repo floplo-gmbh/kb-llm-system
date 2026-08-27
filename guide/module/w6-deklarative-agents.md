@@ -3,7 +3,6 @@ id: guide:modul-w6
 type: guide
 title: W6 — Deklarative Agents
 description: Agents als Markdown-Datei mit idempotentem Seeding und CI-Validierung.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

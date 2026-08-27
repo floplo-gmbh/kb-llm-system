@@ -4,7 +4,6 @@ type: term
 title: Event-Sink
 term_de: Event-Senke
 description: Ein Konsument des Event-Busses (Logging, Frontend-Stream, Monitoring).
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

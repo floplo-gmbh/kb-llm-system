@@ -4,7 +4,6 @@ type: concept
 title: Working-Memory-Muster
 description: 'Fachlicher Agent-Zustand am Thread: Lesen wird injiziert, Schreiben
   läuft auditiert über ein Tool.'
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

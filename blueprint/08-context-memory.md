@@ -4,7 +4,6 @@ type: blueprint
 title: Context Processors & Memory
 description: Was zwischen den Steps mit dem Kontext passiert (Kompaktierung, Trimming)
   und welche Zustandsarten es über den Run hinaus gibt.
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -27,6 +26,12 @@ relations:
   target: decision:D-006-kompaktierung-artefakte-persistieren
 - predicate: decided_in
   target: decision:D-018-injektion-beim-lesen
+- predicate: decided_in
+  target: decision:D-068-kontextbudget-konservativer-endpoint
+- predicate: decided_in
+  target: decision:D-070-erhaltungspflicht-kompaktierung
+- predicate: depends_on
+  target: blueprint:kap-04
 - predicate: defines
   target: term:context-processor
 - predicate: defines
@@ -36,9 +41,8 @@ relations:
 - predicate: taught_in
   target: guide:schritt-10
 status: stable
-generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
-part_of: blueprint
-source: llm-blueprint.md v2.5.0 (konsolidiert)
+generated: { by: claude/opus-5, at: 2026-08-27 00:00:00+00:00 }
+source: llm-blueprint.md v2.9.0 (konsolidiert)
 ---
 
 ## 8. Context Processors & Memory
@@ -47,9 +51,12 @@ source: llm-blueprint.md v2.5.0 (konsolidiert)
 Was zwischen den Steps mit dem Kontext passiert (Kompaktierung, Trimming) und welche Zustandsarten es über den [Run](../glossary/run.md) hinaus gibt.
 
 ### Festgelegt
-- **Prozessor-Pipeline mit einheitlichem Vertrag:** geordnete Liste pro [Agent-Definition](../glossary/agent-definition.md); jeder Prozessor implementiert `process(messages, budget, runContext) → messages`. Das `budget` (contextLength minus Output-Reserve) liefert die Runtime.
+- **Prozessor-Pipeline mit einheitlichem Vertrag:** geordnete Liste pro [Agent-Definition](../glossary/agent-definition.md); jeder Prozessor implementiert `process(messages, budget, runContext) → messages`. Das `budget` liefert die Runtime: **die kleinste `contextLength` der zulässigen [Endpoints](../glossary/endpoint.md) minus einer Output-Reserve.** Zulässig heißt bei `routingMode: hard` die Pin-Liste, sonst die aktiven Endpoints des Modells im Katalog; bei Direktanbindung ist das schlicht der Modellwert. Ein Endpoint ohne eigene Angabe erbt den Modellwert — unbekannt ist nie unbegrenzt. Die Größe der Reserve ist Host-Sache (Kap. 16 #53, [D-068](../decisions/D-068-kontextbudget-konservativer-endpoint.md)).
 - **V1-Standardbibliothek:** `TokenLimiter` (hartes Fenster, läuft immer als letzter), `ToolResultTrimmer` (kürzt Tool-Results älterer Runden — größter Kontextfresser), `HistoryCompactor` (LLM-Summarization). Die ersten beiden deterministisch und gratis; der Compactor ist ein Run auf `fast`-Tier.
-- **Kompaktierung mit klaren Grenzen:** [Trigger](../glossary/trigger.md) per Token-Schwelle (konfigurierbar, Richtwert 70 % des Budgets); ältester Historienteil → persistiertes Summary-Artefakt (Kap. 7), ersetzt die Original-Messages. **Unantastbar:** [System-Prompt](../glossary/system-prompt.md), aktuelle Runde, ursprünglicher Auftrag (erste User-Message) — ein [Agent](../glossary/agent.md) darf sein eigenes Ziel nicht wegkomprimieren.
+- **Kompaktierung mit klaren Grenzen:** [Trigger](../glossary/trigger.md) per Token-Schwelle (Schwelle konfigurierbar, Kap. 16 #53); ältester Historienteil → persistiertes Summary-Artefakt (Kap. 7), ersetzt die Original-Messages.
+- **Schutzzonen — nicht angefasst:** [System-Prompt](../glossary/system-prompt.md), aktuelle Runde, ursprünglicher Auftrag (erste User-Message). Drei adressierbare Textstücke, die der Prozessor identifiziert und unverändert durchreicht — ein [Agent](../glossary/agent.md) darf sein eigenes Ziel nicht wegkomprimieren.
+- **Erhaltungspflicht — muss in der Zusammenfassung stehen:** der Stand der laufenden Aufgabe. Anders als eine Schutzzone ist das kein Textstück, das man stehen lässt, sondern ein Ergebnis, das der `HistoryCompactor` aus dem zusammengefassten Bereich herauslesen und in seiner Ausgabe führen muss. Eine Zusammenfassung, die „vier von zehn Posten erfasst" verliert, lässt den Agent von vorn anfangen. Die Erhaltungspflicht ist Teil des Compactor-Auftrags, nicht seiner Kür ([D-070](../decisions/D-070-erhaltungspflicht-kompaktierung.md)).
+- **Wer sicher gehen muss, verlässt die Historie:** Zustand, dessen Verlust einen Run scheitern lässt, gehört nicht ausschließlich in den Verlauf. Er gehört ins [Working Memory](../glossary/working-memory.md) oder in ein Artefakt (Kap. 7) — beide überleben die Kompaktierung by design, weil sie nicht Teil der komprimierten Messages sind. Die Erhaltungspflicht ist die Rückfallebene für alles, was nicht ausgelagert wurde, nicht der Ersatz für das Auslagern ([D-070](../decisions/D-070-erhaltungspflicht-kompaktierung.md)).
 - **Kompaktierung vs. Audit gelöst by design:** Der Payload-Writer persistiert den *tatsächlich gesendeten* (kompaktierten) Kontext; die Summary-Artefakte erklären dessen Entstehung. Kein Sonderfall.
 - **Working Memory — Lesen implizit, Schreiben explizit:** JSON-Dokument pro `(agentDefinition, scopeType, scopeId)`, optional schema-validiert per Definition. Aktueller Stand wird von der Prompt Assembly (Kap. 10) als dynamische Sektion injiziert (Lesen kostet keinen [Step](../glossary/step.md)); Änderungen laufen über das dedizierte [Tool](../glossary/tool.md) `memory_update` (jede Änderung = auditierter Tool-Step).
 - **Scoping als Konfiguration:** `scopeType ∈ {thread, user}`, Default `thread`; `user`-Scope (agent-übergreifende Erinnerung pro User) ist nur ein anderer Schlüssel, keine andere Architektur. Beides V1.
@@ -72,12 +79,14 @@ Was zwischen den Steps mit dem Kontext passiert (Kompaktierung, Trimming) und we
 - **Injektion beim Lesen statt Read-Tool:** Ein Agent, der erst ein Tool braucht, um seinen eigenen Zustand zu kennen, verbrennt pro Run einen Step — und kleine Modelle vergessen den Aufruf. Schreiben bleibt Tool, weil Mutationen auditierbar sein müssen.
 - **Compactor als Run auf `fast`:** Konsequenz aus „Alles ist ein Run" + ModelTier-Default für System-Tasks.
 - **Schutzzonen der Kompaktierung:** Ziel-Verlust durch Selbst-Kompaktierung ist der klassische Long-Run-Bug; die erste User-Message ist der Anker.
+- **Zwei Begriffe statt einer längeren Liste:** „Unantastbar" beschreibt eine Operation, die unterbleibt. Auf den Aufgabenfortschritt ist das nicht anwendbar — er ist über den zusammengefassten Bereich verteilt und existiert nach der Kompaktierung nur noch, wenn die Zusammenfassung ihn trägt. Eine vierte Zeile unter „unantastbar" hätte eine Regel erzeugt, die kein Prozessor erfüllen kann.
+- **Konservativ statt genau beim Kontextbudget:** Bei einem Aggregator steht der bedienende [Endpoint](../glossary/endpoint.md) vor dem [Call](../glossary/call.md) nicht fest. Ein Budget, das für den größten zulässigen Endpoint stimmt, ist für den kleinsten ein Ausfall — und zwar einer, der erst im langen Chat auftritt. Früher zu kompaktieren kostet Geld, zu spät zu kompaktieren kostet die Antwort.
 
 ### Verknüpfte Knoten
 
 **Konzepte (Wie funktioniert es?):** [improvement-loop](../concepts/improvement-loop.md) · [agent-resource-scoping](../concepts/agent-resource-scoping.md) · [context-compaction](../concepts/context-compaction.md) · [working-memory-pattern](../concepts/working-memory-pattern.md)
 
-**Entscheidungen (Warum so?):** [D-006](../decisions/D-006-kompaktierung-artefakte-persistieren.md) · [D-018](../decisions/D-018-injektion-beim-lesen.md) · [D-033](../decisions/D-033-resource-scope-kaskade.md) · [D-040](../decisions/D-040-learnings-als-skill.md)
+**Entscheidungen (Warum so?):** [D-006](../decisions/D-006-kompaktierung-artefakte-persistieren.md) · [D-018](../decisions/D-018-injektion-beim-lesen.md) · [D-033](../decisions/D-033-resource-scope-kaskade.md) · [D-040](../decisions/D-040-learnings-als-skill.md) · [D-068](../decisions/D-068-kontextbudget-konservativer-endpoint.md) · [D-070](../decisions/D-070-erhaltungspflicht-kompaktierung.md)
 
 **Begriffe:** [agent-resource](../glossary/agent-resource.md) · [context-processor](../glossary/context-processor.md) · [working-memory](../glossary/working-memory.md)
 

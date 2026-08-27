@@ -5,7 +5,6 @@ title: Exposure Flag
 term_de: Expositions-Flag
 description: Ein Flag am Tool-/Action-Deskriptor, das steuert, an welchen Channels
   eine Operation angeboten wird — nicht, wer sie aufrufen darf.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: uses

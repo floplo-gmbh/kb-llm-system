@@ -3,7 +3,6 @@ id: guide:modul-w14
 type: guide
 title: W14 — Chat-Produktoberfläche
 description: Auswahlmodul für den Funktionsumfang der Chat-Oberfläche inklusive Run-Inspector.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

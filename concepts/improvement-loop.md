@@ -4,7 +4,6 @@ type: concept
 title: Verbesserungsschleife
 description: Wie aus einzelnen Fehlschlägen belegte Muster und daraus bessere Resource-Versionen
   werden — der Rückkanal des Systems.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: uses

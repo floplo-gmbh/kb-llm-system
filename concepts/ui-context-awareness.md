@@ -4,7 +4,6 @@ type: concept
 title: UI-Kontext-Awareness
 description: Der Agent liest den Bildschirmzustand und navigiert darin — abgerufen
   statt injiziert.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: uses

@@ -34,6 +34,7 @@
 * [Step](step.md) - Die atomare Einheit der Agent-Loop und zugleich die Resume-Grenze: Ein Step ist entweder ein *LLM-Step* (eine Invocation samt Ergebnis) oder ein *Tool-Step* (eine Tool-Ausführung samt Ergebn…
 * [Subject](subject.md) - Polymorphe Verknüpfung an einem Run: *womit* hängt er fachlich zusammen (subjectType + subjectId, z.
 * [System-Prompt](system-prompt.md) - Das komponierte Endergebnis der Prompt-Assembly-Pipeline: Instructions + dynamische Sektionen (Tool-/UI-Doku, Memory-Auszug, Laufzeitkontext) + optionale Overrides.
+* [Telemetrie](telemetrie.md) - Die verdichtete, exportierbare Projektion der Audit-Kette in ein herstellerneutrales Vokabular.
 * [Thread](thread.md) - Der langlebige, adapterübergreifende Kontext, in dem Runs stattfinden: im Chat-Adapter der Chat, bei Background-Agents die Agent-Instanz über Zeit.
 * [Tool](tool.md) - Eine vom LLM aufrufbare Fähigkeit — intern (native Klasse/Funktion des Hosts) oder extern (MCP via Gateway).
 * [Topic](topic.md) - Pflicht-Klassifikator an jedem Run: *warum* existiert er (chat_message, classification, chat_title, attachment_description, …).

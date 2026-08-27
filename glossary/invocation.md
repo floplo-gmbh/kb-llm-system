@@ -4,7 +4,6 @@ type: term
 title: Invocation
 term_de: Einzelaufruf
 description: Ein einzelner Aufruf der LLM-Completion-Funktion — rein technisch, zustandslos.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

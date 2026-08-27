@@ -5,7 +5,6 @@ title: Conversation History
 term_de: Konversationshistorie
 description: Die persistierten Chat-Nachrichten eines Chats — ein Konzept des Chat-Adapters,
   nicht der Runtime.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

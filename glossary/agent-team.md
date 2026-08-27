@@ -6,7 +6,6 @@ term_de: Agent-Team
 description: Eine Menge benannter Sub-Agent-Profile (Agent-Definitionen mit Rolle,
   Beschreibung und optionalem Tier), die ein Orchestrator gezielt beauftragen kann
   und die für Menschen adressierbar sind…
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

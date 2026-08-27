@@ -3,7 +3,6 @@ id: decision:D-018-injektion-beim-lesen
 type: decision
 title: 'Working Memory: Lesen injiziert, Schreiben explizit per Tool'
 description: 'Working Memory: Lesen injiziert, Schreiben explizit per Tool'
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

@@ -4,7 +4,6 @@ type: blueprint
 title: Zielbild & Prinzipien
 description: Definiert, was das System ist, für wen der Plan gilt und welche nicht
   verhandelbaren Prinzipien alle Folgeentscheidungen binden.
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -23,7 +22,6 @@ relations:
   target: guide:schritt-01
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
-part_of: blueprint
 source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 

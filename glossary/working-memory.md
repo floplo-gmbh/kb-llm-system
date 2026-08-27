@@ -6,7 +6,6 @@ term_de: Arbeitsgedächtnis
 description: 'Fachlicher, agent-sichtbarer Zustand — vom Agent les- und schreibbar,
   lebt am Thread (oder User-Scope) und überlebt Runs: „diese 3 E-Mails habe ich schon
   bewertet''.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

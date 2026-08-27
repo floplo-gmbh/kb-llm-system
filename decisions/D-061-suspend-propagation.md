@@ -3,7 +3,6 @@ id: decision:D-061-suspend-propagation
 type: decision
 title: Suspend propagiert entlang des Delegationsbaums
 description: Suspend propagiert entlang des Delegationsbaums
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

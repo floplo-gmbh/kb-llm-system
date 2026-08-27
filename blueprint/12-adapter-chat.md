@@ -4,7 +4,6 @@ type: blueprint
 title: 'Adapter A: Chat & Generative UI'
 description: 'Der Chat-Adapter: Persistenz, HTTP-Verträge, Message-Parts, Generative
   UI und Frontend-Anforderungen.'
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -39,7 +38,6 @@ relations:
   target: guide:modul-w4
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
-part_of: blueprint
 source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 

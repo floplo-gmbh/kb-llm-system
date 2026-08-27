@@ -4,7 +4,6 @@ type: concept
 title: Cache-Affinität über einen thread-stabilen Schlüssel
 description: Ein thread-stabiler, opaker Affinitätsschlüssel verhindert Endpoint-Hopping —
   die Runtime führt ihn, der Adapter übersetzt ihn in den Mechanismus des Providers.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: uses

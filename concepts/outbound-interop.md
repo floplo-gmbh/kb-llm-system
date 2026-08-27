@@ -4,7 +4,6 @@ type: concept
 title: Outbound-Interop — MCP-Server sein und A2A
 description: 'MCP-Server sein und A2A-Peer werden: zwei weitere Projektionen derselben
   Operationsmenge.'
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: uses

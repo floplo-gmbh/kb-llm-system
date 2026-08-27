@@ -4,7 +4,6 @@ type: guide
 title: Schritt 3 — Modelle, Fehler & Geld
 description: Modellkatalog, zweiter Provider samt SPI, Retry-Wrapper und Kosten in
   Euro pro Call.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on
@@ -14,7 +13,7 @@ relations:
 - predicate: uses
   target: concept:parameter-modell
 status: stable
-generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
+generated: { by: claude/opus-5, at: 2026-08-27 00:00:00+00:00 }
 schritt: 3
 serie: LLM-System von Grund auf
 voraussetzung: Schritt 2
@@ -102,7 +101,7 @@ Endpoint-Beweis (bei Aggregator-Anbindung): `run:show` zeigt am Call den tatsäc
 | 3.2 | Unbekanntes Modell → `PermanentError` vor jedem HTTP-Call | Testaufruf mit Fantasie-Modell; kein Wire-Request abgesetzt | ja |
 | 3.3 | Zwei Provider-Adapter implementieren dieselbe explizite SPI-Schnittstelle | Interface existiert; beide Adapter implementieren es; keine Provider-Verzweigung (`if provider == …`) außerhalb der Adapter | ja |
 | 3.4 | Vier Fehlerklassen existieren; Adapter mappen Provider-Fehler darauf | Typen + Mapping-Code; Testlauf ungültiger Key → `PermanentError` | ja |
-| 3.5 | Retry-Wrapper behandelt **nur** `TransientError`; Backoff + maxAttempts konfigurierbar | Code-Inspektion + simulierter 429-Testlauf | ja |
+| 3.5 | Retry-Wrapper behandelt **nur** `TransientError`; Backoff + maxAttempts konfigurierbar | Code-Inspektion + simulierter 429-Testlauf + Nachweis, dass die Kette endlich ist (Testlauf mit dauerhaft 429-antwortendem Stub endet) | ja |
 | 3.6 | Jeder Retry-Versuch = eigener `LlmCall` mit inkrementiertem `attempt` | Nach 429-Testlauf: ein Run, ≥2 Calls | ja |
 | 3.7 | Kosten in Mikro-Währungseinheiten (Integer) pro Call + Summe am Run; Preiszeile per `validFrom`-Lookup | Testaufruf, Werte gegen Handrechnung; Suche nach Float-Geld: keine Treffer | ja |
 | 3.8 | `LlmUsageDaily` wird bei `run.completed` fortgeschrieben (upsert pro date/topic/model) | Zwei Testaufrufe, Aggregat prüfen | ja |

@@ -3,7 +3,6 @@ id: decision:D-045-user-specifications
 type: decision
 title: User Specifications als eigene Sektion — Instructions sind nicht überschreibbar
 description: User Specifications als eigene Sektion — Instructions sind nicht überschreibbar
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: defines

@@ -5,7 +5,6 @@ title: Tool
 term_de: Werkzeug
 description: Eine vom LLM aufrufbare Fähigkeit — intern (native Klasse/Funktion des
   Hosts) oder extern (MCP via Gateway).
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

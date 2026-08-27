@@ -5,7 +5,6 @@ title: Run-Inspector
 term_de: Run-Inspektor
 description: Die Ansicht der Audit-Kette am Ort der Antwort — aufrufbar direkt an
   einer Chat-Nachricht statt in einer separaten Betreiber-Oberfläche.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: uses

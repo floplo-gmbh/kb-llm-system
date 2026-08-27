@@ -3,7 +3,6 @@ id: decision:D-029-expositions-flags
 type: decision
 title: Exposure Flags — Sichtbarkeit per Flag statt getrennter Implementierung
 description: Exposure Flags — Sichtbarkeit per Flag statt getrennter Implementierung
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

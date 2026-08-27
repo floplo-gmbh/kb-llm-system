@@ -3,7 +3,6 @@ id: guide:modul-w8
 type: guide
 title: W8 — ModelTiers & Sub-Agents
 description: Semantische Modell-Tiers und Delegation an Sub-Agenten mit Kostenbaum.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on
@@ -11,7 +10,7 @@ relations:
 - predicate: uses
   target: concept:sub-agent-delegation
 status: stable
-generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
+generated: { by: claude/opus-5, at: 2026-08-27 00:00:00+00:00 }
 modul: W8
 serie: LLM-System von Grund auf
 voraussetzung: Schritt 8 (W8.10 zusätzlich Schritt 9)
@@ -51,3 +50,7 @@ Mechanik: [Sub-Agent-Delegation](../../concepts/sub-agent-delegation.md). Reihen
 | W8.9 | Ergebnis des Delegations-Tools läuft durch den Daten-Envelope | Payload-Inspektion des Eltern-Runs | ja |
 | W8.10 | Kind-Suspend propagiert; Eltern-Run steht auf `SUSPENDED(awaiting_child_input)`, Timeout und Heartbeat laufen nicht weiter | Testlauf mit approval-pflichtigem Tool im Delegate; nach Wartezeit > Timeout ist der Baum noch resumebar | ja |
 | W8.11 | **Negativ:** Ein Eltern-[Run](../../glossary/run.md) mit `awaiting_child_input` führt **kein** eigenes `suspendDueAt`; die Frist steht nur am wartenden Run | DB-Prüfung nach propagiertem Suspend: `suspendDueAt` ist auf allen Ebenen außer der Suspend-Quelle leer, `waitingRunId` zeigt auf diese | ja |
+| W8.12 | Delegate mit `resultSchema`: ungültiges Ergebnis erreicht den Eltern-Run als `FAILED`-ToolResult, nie als Text | Testlauf mit absichtlich schema-verletzendem Delegate; Payload-Inspektion des Eltern-Runs | ja |
+| W8.13 | Jeder über einen Tool-Step erzeugte Kind-Run trägt `parentStepId`; der referenzierte [Step](../../glossary/step.md) hat `type = tool` und gehört zu `parentRunId` | DB-Prüfung nach einem Delegationslauf; deterministisch, gehört in die CI | ja |
+| W8.14 | Bei mehrfacher Delegation in einer Runde ist jeder Kind-Run genau einem Tool-Step zugeordnet | Testlauf mit Fan-out ≥ 2; die `parentStepId` der Kinder sind paarweise verschieden | ja (bei Fan-out) |
+| W8.15 | **Negativ:** Suspendiert ein Kind-Run bei Fan-out, geht **nur** der über `parentStepId` benannte Step nach `SUSPENDED` — die parallelen Delegations-Steps bleiben `RUNNING` | Testlauf mit Fan-out ≥ 2 und approval-pflichtigem Tool in genau einem Delegate; Step-Status-Inspektion am Eltern-Run | ja (bei Fan-out) |

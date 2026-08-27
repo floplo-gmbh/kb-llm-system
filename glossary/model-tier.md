@@ -5,7 +5,6 @@ title: ModelTier
 term_de: Modellstufe
 description: Semantischer Modell-Alias (fast, standard, reasoning), vom Modellkatalog
   zur Laufzeit in einen konkreten ModelRef aufgelöst — pro Umgebung/Mandant konfigurierbar.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

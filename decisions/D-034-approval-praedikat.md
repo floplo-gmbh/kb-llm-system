@@ -3,7 +3,6 @@ id: decision:D-034-approval-praedikat
 type: decision
 title: Approval als Prädikat statt Boolean — und fail closed
 description: Approval als Prädikat statt Boolean — und fail closed
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

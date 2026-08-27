@@ -3,7 +3,6 @@ id: decision:D-046-agent-entscheidet-verarbeitung
 type: decision
 title: Der Agent entscheidet die Verarbeitung, die Pipeline die Einspeisung
 description: Der Agent entscheidet die Verarbeitung, die Pipeline die Einspeisung
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

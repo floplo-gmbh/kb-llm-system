@@ -3,7 +3,6 @@ id: decision:D-004-schema-strategiekette
 type: decision
 title: JSON-Schema als Strategie-Kette mit immer-lokaler Validierung
 description: JSON-Schema als Strategie-Kette mit immer-lokaler Validierung
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

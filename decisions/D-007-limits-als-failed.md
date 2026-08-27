@@ -3,7 +3,6 @@ id: decision:D-007-limits-als-failed
 type: decision
 title: Limit-Überschreitung ist FAILED(code=limit_reached), kein eigener Status
 description: Limit-Überschreitung ist FAILED(code=limit_reached), kein eigener Status
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

@@ -3,7 +3,6 @@ id: guide:modul-w13
 type: guide
 title: W13 — UI-Kontext & Agent-Oberflächen
 description: Angedockt oder Vollbild, view_screen und navigate, selektive Modellwahl.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

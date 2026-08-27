@@ -4,7 +4,6 @@ type: concept
 title: Prompt-Assembly-Pipeline
 description: Wie aus versionierten Instructions und dynamischen Sektionen der tatsächlich
   gesendete System-Prompt entsteht.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

@@ -3,7 +3,6 @@ id: decision:D-020-kein-interner-scheduler
 type: decision
 title: Scheduling gehört dem Host — kein interner Scheduler
 description: Scheduling gehört dem Host — kein interner Scheduler
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: specified_in

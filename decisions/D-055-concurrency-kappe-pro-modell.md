@@ -3,7 +3,6 @@ id: decision:D-055-concurrency-kappe-pro-modell
 type: decision
 title: Concurrency-Kappe pro Modell statt globaler Konstante
 description: Concurrency-Kappe pro Modell statt globaler Konstante
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: depends_on

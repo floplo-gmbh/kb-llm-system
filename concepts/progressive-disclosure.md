@@ -4,7 +4,6 @@ type: concept
 title: Progressive Offenlegung — Skills
 description: 'Skill-Katalog dauerhaft im Prompt, Skill-Körper auf Abruf: Kontext-Expansion
   als Gegenstück zur Kompaktierung.'
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

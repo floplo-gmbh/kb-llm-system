@@ -5,7 +5,6 @@ title: Schritt 1 — Der eine Call
 description: Eine Funktion als einziger Weg zum LLM — rohes HTTP, Pflicht-auditContext,
   Provider-Adapter.
 version: 1.0.0
-maturity: final
 tags: [anleitung]
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }

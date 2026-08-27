@@ -5,7 +5,6 @@ title: Trigger
 term_de: Auslöser
 description: 'Der Auslöser eines Runs: HTTP (Chat), Cron/Schedule, Event oder manuell
   (API/CLI).'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

@@ -4,7 +4,6 @@ type: decision
 title: Berechnete und gemeldete Kosten getrennt führen — die Abweichung ist die Kennzahl
 description: Berechnete und gemeldete Kosten getrennt führen — die Abweichung ist die
   Kennzahl
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

@@ -4,7 +4,6 @@ type: blueprint
 title: Schichtenmodell & Modulschnitt
 description: Definiert die Schichten des Systems, ihre Verantwortlichkeiten und die
   erlaubten Abhängigkeitsrichtungen (deterministisch prüfbar, z.
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -21,7 +20,6 @@ relations:
   target: term:adapter
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
-part_of: blueprint
 source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 

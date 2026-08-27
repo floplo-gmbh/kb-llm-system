@@ -4,7 +4,6 @@ type: reference
 title: Tool-Deskriptor (4 Flags)
 description: 'Stub: Tool-Deskriptor mit Verhaltens- und Exposure Flags; normative
   Quelle ist Blueprint-Kapitel 6.'
-maturity: draft
 tags: [spezifikation]
 relations:
 - predicate: specified_in

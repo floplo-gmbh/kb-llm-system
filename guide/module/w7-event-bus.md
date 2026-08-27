@@ -3,7 +3,6 @@ id: guide:modul-w7
 type: guide
 title: W7 — Event-Bus & Routing-Policy
 description: Envelope, Sinks, Routing-Policy und der Reconnect-Mindestvertrag.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

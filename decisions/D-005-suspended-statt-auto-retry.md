@@ -3,7 +3,6 @@ id: decision:D-005-suspended-statt-auto-retry
 type: decision
 title: SUSPENDED statt Auto-Retry bei unsicherem Tool-Zustand
 description: SUSPENDED statt Auto-Retry bei unsicherem Tool-Zustand
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

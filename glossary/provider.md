@@ -4,7 +4,6 @@ type: term
 title: Provider
 term_de: Anbieter
 description: Anbieter eines LLM-Endpunkts (Anthropic, Mistral, OpenRouter, …).
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

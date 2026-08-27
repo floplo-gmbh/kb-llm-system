@@ -1,4 +1,4 @@
-#!/usr/bin/env -S deno run --allow-read
+#!/usr/bin/env -S deno run --allow-read --allow-run=git
 /**
  * Integritäts- und Konformitätsprüfung des Knowledge Bundles.
  *
@@ -23,6 +23,8 @@
  *   B6. Jeder Knoten mit `type: term` trägt ein nicht-leeres `term_de`
  *   B7. Nennt ein Knoten einen Glossarbegriff im Fließtext, verlinkt er ihn auch
  *   B8. Keine Versions-Akkretion im normativen Blueprint-Text
+ *   B9. `generated.at` deckt sich mit dem letzten Nicht-Bulk-Commit (braucht git)
+ *   B10. Jedes Frontmatter-Feld ist in concepts/okf-conformance.md dokumentiert
  */
 
 import { parse as parseYaml } from "jsr:@std/yaml@1";
@@ -388,6 +390,100 @@ for (const path of files) {
   for (const [rx, msg] of ACCRETION) {
     rx.lastIndex = 0;
     if (rx.test(body)) errors.push(`[B8] ${r}: ${msg}`);
+  }
+}
+
+// ---------- B9: generated.at deckt sich mit der Versionsverwaltung ----------
+// Läuft gegen das Git-Repository, nicht gegen den Sammel-Export: Weicht der
+// letzte Nicht-Bulk-Commit einer Datei um mehr als B9_TOLERANCE_DAYS von
+// generated.at ab, wurde vermutlich vergessen, das Datum nachzuziehen (D-073).
+// - Die Toleranz liegt bei einer Woche, nicht bei einem Tag: Patch-Arbeit
+//   läuft regelmäßig über mehrere Tage, bevor sie committed wird, und
+//   generated.at trägt den Tag der inhaltlichen Änderung, nicht den des
+//   Commits. Eine Tagestoleranz würde genau diese korrekten Daten ahnden —
+//   ein Check mit Dauer-Fehlalarmen wird abgeschaltet. Die Zielklasse sind
+//   vergessene Nachzieher über Wochen.
+// - Bulk-Commits (Subject beginnt mit "[bulk]") sind Massen-Metadatenänderungen
+//   ohne inhaltliche Aussage und werden übersprungen — sonst meldet der Check
+//   nach jeder Feldentfernung hunderte Befunde und wird abgeschaltet.
+// - Bestandsschutz: Dateien, deren letzter Nicht-Bulk-Commit vor B9_SINCE
+//   liegt, werden nicht geprüft. Der Check fängt neue Versäumnisse ab seiner
+//   Einführung, statt historische Drift rückwirkend zu ahnden.
+// - Dateien mit uncommitteten Änderungen oder ohne Commit-Historie werden
+//   übersprungen: bewertet wird nur der committete Zustand (CI). Ohne
+//   git-Repository entfällt der Check geräuschlos (Portabilität).
+const B9_SINCE_DAY = Math.floor(Date.parse("2026-08-27T00:00:00Z") / 86400000);
+const B9_TOLERANCE_DAYS = 7;
+
+function git(args: string[]): string | null {
+  try {
+    const out = new Deno.Command("git", {
+      args,
+      cwd: BUNDLE_ROOT,
+      stdout: "piped",
+      stderr: "null",
+    }).outputSync();
+    if (!out.success) return null;
+    return new TextDecoder().decode(out.stdout).trim();
+  } catch {
+    return null;
+  }
+}
+
+function generatedDay(value: unknown): number | null {
+  const raw = asString(value).trim().replace(" ", "T");
+  const time = Date.parse(raw);
+  return Number.isNaN(time) ? null : Math.floor(time / 86400000);
+}
+
+const dirtyRaw = git(["status", "--porcelain", "--", "."]);
+if (dirtyRaw !== null) {
+  const dirty = new Set(
+    dirtyRaw.split("\n").filter((l) => l.trim() !== "").map((l) => l.slice(3).trim()),
+  );
+  for (const path of files) {
+    const r = rel(path);
+    if (RESERVED.has(basename(path)) || dirty.has(r)) continue;
+    const loaded = loadFrontmatter(Deno.readTextFileSync(path));
+    if (!loaded.ok) continue;
+    const gen = isRecord(loaded.fm.generated) ? loaded.fm.generated.at : null;
+    const genDay = generatedDay(gen);
+    if (genDay === null) continue;
+    const when = git([
+      "log", "-1", "--format=%cI", "--invert-grep", "--grep=^\\[bulk\\]", "--", r,
+    ]);
+    if (!when) continue;
+    const commitDay = Math.floor(Date.parse(when) / 86400000);
+    if (commitDay < B9_SINCE_DAY) continue;
+    if (Math.abs(commitDay - genDay) > B9_TOLERANCE_DAYS) {
+      errors.push(
+        `[B9] ${r}: generated.at '${asString(gen)}' weicht vom letzten inhaltlichen Commit (${new Date(when).toISOString().slice(0, 10)}) ab`,
+      );
+    }
+  }
+}
+
+// ---------- B10: jedes Frontmatter-Feld ist dokumentiert ----------
+// Das Vokabular ist seit D-073 abgeschlossen: jedes Top-Level-Feld, das im
+// Bundle vorkommt, muss in concepts/okf-conformance.md (backtick-quotiert)
+// erwähnt sein — ein neu erfundenes Feld fällt beim nächsten Lauf auf, statt
+// unbemerkt mitzulaufen.
+const conformancePath = join(BUNDLE_ROOT, "concepts/okf-conformance.md");
+const conformanceText = exists(conformancePath)
+  ? Deno.readTextFileSync(conformancePath)
+  : "";
+const knownFields = new Set<string>();
+for (const path of files) {
+  if (RESERVED.has(basename(path))) continue;
+  const loaded = loadFrontmatter(Deno.readTextFileSync(path));
+  if (!loaded.ok) continue;
+  for (const key of Object.keys(loaded.fm)) knownFields.add(key);
+}
+for (const field of [...knownFields].sort()) {
+  if (!conformanceText.includes(`\`${field}\``)) {
+    errors.push(
+      `[B10] Frontmatter-Feld '${field}' ist in concepts/okf-conformance.md nicht dokumentiert`,
+    );
   }
 }
 

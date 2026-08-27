@@ -3,7 +3,6 @@ id: decision:D-047-audit-leseschnittstelle-agent
 type: decision
 title: Audit-Leseschnittstelle ist agent-konsumierbar — Actions statt Extraprogramm
 description: Audit-Leseschnittstelle ist agent-konsumierbar — Actions statt Extraprogramm
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

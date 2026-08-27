@@ -4,7 +4,6 @@ type: guide
 title: Schritt 7 — Hände — Tools & die eigene Loop
 description: Tool-Deskriptor mit vier Flags und die eigene while-Loop — die wichtigste
   Architekturlektion der Serie.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

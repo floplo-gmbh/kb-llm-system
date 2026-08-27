@@ -3,7 +3,6 @@ id: decision:D-015-deltas-nicht-persistieren
 type: decision
 title: Deltas nicht persistieren — Reconnect über den Mindestvertrag
 description: Deltas nicht persistieren — Reconnect über den Mindestvertrag
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

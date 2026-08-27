@@ -3,16 +3,15 @@ id: blueprint:index
 type: blueprint
 title: Blueprint — Kapitelübersicht
 description: Blueprint — Kapitelübersicht
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
   target: bundle:llm-system
 status: stable
-generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
+generated: { by: claude/opus-5, at: 2026-08-27 00:00:00+00:00 }
 ---
 
-# Architektur-Blueprint: LLM-System (v2.6)
+# Architektur-Blueprint: LLM-System (v2.10)
 
 Der normative Plan, pro Kapitel geteilt. Jedes Kapitel ist **konsolidiert**: der Abschnitt `Festgelegt` ist die einzige gültige Fassung, nicht ein Grundtext mit Anbauten. Die zeitliche Entwicklung steht in [`log.md`](../log.md), die Begründungen in [`decisions/`](../decisions/). Kapitel legen fest und verlinken; Erklärungen leben in [`concepts/`](../concepts/), Begründungen in [`decisions/`](../decisions/), Begriffe in [`glossary/`](../glossary/).
 

@@ -12,12 +12,17 @@
 
 const BUNDLE_ROOT = new URL("..", import.meta.url).pathname;
 
-type Section = { dir: string; heading: string; skip?: string[] };
+type Section = { dir: string; heading: string; skip?: string[]; footer?: string };
 
 const SECTIONS: Section[] = [
   { dir: "glossary", heading: "Glossar — Was bedeutet X?" },
   { dir: "concepts", heading: "Konzepte — Wie funktioniert X?" },
-  { dir: "decisions", heading: "Entscheidungen — Warum X statt Y?" },
+  {
+    dir: "decisions",
+    heading: "Entscheidungen — Warum X statt Y?",
+    footer:
+      "> **D-026 ist nicht vergeben.** ADR-Nummern sind eindeutige Kennungen, keine lückenlose Folge — eine fehlende Nummer bedeutet nicht, dass ein Knoten entfernt wurde. Kein Knoten des Bundles verweist auf D-026.",
+  },
   { dir: "blueprint", heading: "Blueprint — Kapitel", skip: ["00-index.md"] },
   { dir: "reference", heading: "Referenz — Wie lautet die Spezifikation?" },
   { dir: "examples", heading: "Beispiele — Wie sieht es real aus?" },
@@ -113,7 +118,11 @@ function buildOutputs(): Map<string, string> {
   for (const section of SECTIONS) {
     const rows = markdownFiles(section.dir, section.skip)
       .map((name) => row(section.dir, name));
-    out.set(`${section.dir}/index.md`, `# ${section.heading}\n\n${rows.join("\n")}\n`);
+    const footer = section.footer ? `\n${section.footer}\n` : "";
+    out.set(
+      `${section.dir}/index.md`,
+      `# ${section.heading}\n\n${rows.join("\n")}\n${footer}`,
+    );
   }
 
   const steps = markdownFiles("guide");

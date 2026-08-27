@@ -3,7 +3,6 @@ id: decision:D-017-approval-in-runtime
 type: decision
 title: Tool-Approval ist ein Runtime-Feature, kein Tool-Feature
 description: Tool-Approval ist ein Runtime-Feature, kein Tool-Feature
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

@@ -4,7 +4,6 @@ type: term
 title: Call
 term_de: Provider-Aufruf
 description: Ein Provider-HTTP-Roundtrip.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

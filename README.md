@@ -3,10 +3,9 @@ id: bundle:readme
 type: reference
 title: Bundle-README
 description: 'Einstieg ins Bundle: drei Lesewege, Wissensarten und Konventionen.'
-maturity: final
 tags: [spezifikation]
 status: stable
-generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
+generated: { by: claude/opus-5, at: 2026-08-27 00:00:00+00:00 }
 ---
 
 # LLM-System von Grund auf — Knowledge Bundle
@@ -45,8 +44,8 @@ Ein self-contained, auditierbares LLM-/Agent-/Chatbot-System — als **verknüpf
 
 Zwei Skripte, beide Deno, beide CI-tauglich über den Exit-Code. `deno run --allow-read --allow-write scripts/build_indexes.ts` erzeugt die neun `index.md` aus `title` + `description` der Knoten und leitet die Zählungen im Root-Index ab, statt sie zu pflegen; mit `--check` schreibt es nichts und schlägt fehl, sobald ein Index veraltet ist. `log.md` bleibt handgepflegt und wird nie überschrieben.
 
-`deno run --allow-read scripts/check_bundle.ts` prüft deterministisch in zwei Teilen: **OKF-v0.2-Konformität** (Frontmatter, `type`, reservierte Dateinamen, `status`-Vokabular, Actor-Konvention, `sources`, `okf_version`) und **Bundle-Erweiterungen** (eindeutige IDs, auflösbare Relationen, Typ-Verzeichnis-Zuordnung, keine toten Links, vorhandene `description`, `term_de` auf jedem Begriff). Erreichte `stale_after`-Daten erscheinen als Hinweis.
+`deno run --allow-read --allow-run=git scripts/check_bundle.ts` prüft deterministisch in zwei Teilen: **OKF-v0.2-Konformität** (Frontmatter, `type`, reservierte Dateinamen, `status`-Vokabular, Actor-Konvention, `sources`, `okf_version`) und **Bundle-Erweiterungen** (eindeutige IDs, auflösbare Relationen, Typ-Verzeichnis-Zuordnung, keine toten Links, vorhandene `description`, `term_de` auf jedem Begriff). Zwei Checks laufen gegen die Versionsverwaltung bzw. den Konformitätsknoten: `generated.at` muss zum letzten inhaltlichen Commit passen (Bulk-Commits mit `[bulk]`-Marker ausgenommen), und jedes Frontmatter-Feld muss in [`concepts/okf-conformance.md`](./concepts/okf-conformance.md) dokumentiert sein. Erreichte `stale_after`-Daten erscheinen als Hinweis.
 
 ## Status
 
-Ausgearbeitet, Stand Blueprint v2.9: Glossar (41 Begriffe, englische Lemmata mit deutscher Entsprechung in `term_de`), Konzepte (30), Entscheidungen (64 ADRs), Blueprint (17 verlinkte Kapitel inkl. v2.1-/v2.2-/v2.3-Ergänzungen), Guide (10 Schritte + 16 Wahlmodule), Referenz-Artefakte „Funktionskatalog der Chat-Oberfläche“, „Prompt Caching“ und „Agent Skills — Format“. Format: OKF v0.2. Knoten mit `status: draft` sind definierte Platzhalter mit benannter normativer Quelle. Verbleibende `status: stub`-Dateien (reference/, examples/) sind definierte Platzhalter mit benannter normativer Quelle.
+Ausgearbeitet, Stand Blueprint v2.10: Glossar (42 Begriffe, englische Lemmata mit deutscher Entsprechung in `term_de`), Konzepte (30), Entscheidungen (73 ADRs), Blueprint (17 verlinkte Kapitel inkl. v2.1-/v2.2-/v2.3-Ergänzungen), Guide (10 Schritte + 16 Wahlmodule), Referenz-Artefakte „Funktionskatalog der Chat-Oberfläche“, „Prompt Caching“, „Agent Skills — Format“ und „OTel-GenAI-Vokabular“. Format: OKF v0.2. Knoten mit `status: draft` sind definierte Platzhalter mit benannter normativer Quelle. Verbleibende `status: stub`-Dateien (reference/, examples/) sind definierte Platzhalter mit benannter normativer Quelle.

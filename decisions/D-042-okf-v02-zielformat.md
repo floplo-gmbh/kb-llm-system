@@ -3,7 +3,6 @@ id: decision:D-042-okf-v02-zielformat
 type: decision
 title: OKF v0.2 als Zielformat — typisierte Relationen als deklarierte Erweiterung
 description: OKF v0.2 als Zielformat — typisierte Relationen als deklarierte Erweiterung
-maturity: final
 tags: [entscheidung, meta]
 relations:
 - predicate: constrains

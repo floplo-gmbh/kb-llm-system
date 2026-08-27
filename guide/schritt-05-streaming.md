@@ -4,7 +4,6 @@ type: guide
 title: Schritt 5 — Es tippt — Streaming
 description: Normalisierte Deltas, Thinking und ein SSE-Endpunkt — das erste sichtbare
   Lebenszeichen.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

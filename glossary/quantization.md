@@ -5,7 +5,6 @@ title: Quantization
 term_de: Quantisierung
 description: Präzision der Modellgewichte an einem Endpoint — eine eigene Achse, die nicht
   verlässlich im Endpoint-Slug steckt und sich ohne Slug-Änderung ändern kann.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

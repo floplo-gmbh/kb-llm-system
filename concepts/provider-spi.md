@@ -4,7 +4,6 @@ type: concept
 title: Die Provider-SPI
 description: Die sechs Pflichten, die ein Provider-Adapter erfüllen muss — und nichts
   darüber hinaus.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

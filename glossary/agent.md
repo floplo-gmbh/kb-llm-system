@@ -5,7 +5,6 @@ title: Agent
 term_de: Agent
 description: 'Ausführungsform, bei der das LLM den Kontrollfluss entscheidet: Tool-Wahl
   und Iteration bis zu einer Stop-Bedingung.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

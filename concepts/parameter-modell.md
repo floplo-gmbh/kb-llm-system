@@ -3,7 +3,6 @@ id: concept:parameter-modell
 type: concept
 title: Das dreistufige Parametermodell
 description: Dreistufiges Modell aus normalisiertem Kern, Capability-Flags und Provider-Passthrough.
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: defines

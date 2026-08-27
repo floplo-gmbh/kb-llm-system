@@ -4,7 +4,6 @@ type: blueprint
 title: Streaming & Event-Protokoll
 description: Transportunabhängiges Event-Protokoll für laufende Runs — konsumiert
   vom Chat-Frontend, von Agent-Monitoren und vom Logging.
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -23,7 +22,6 @@ relations:
   target: guide:modul-w7
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
-part_of: blueprint
 source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 

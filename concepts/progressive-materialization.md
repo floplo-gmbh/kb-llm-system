@@ -4,7 +4,6 @@ type: concept
 title: Progressive Materialisierung
 description: 'Undurchsichtige Inputs zuerst billig beschreiben, die teure Materialisierung
   wählt der Agent situativ und cachebar.'
-maturity: final
 tags: [mechanismus]
 relations:
 - predicate: uses

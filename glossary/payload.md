@@ -5,7 +5,6 @@ title: Payload
 term_de: Nutzlast
 description: Der Request-/Response-Körper im Wire-Format, unverändert und byte-exakt
   persistiert (D-002).
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

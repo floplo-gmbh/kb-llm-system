@@ -3,7 +3,6 @@ id: decision:D-021-skip-concurrency-default
 type: decision
 title: Concurrency-Default skip — mit run.skipped-Event
 description: Concurrency-Default skip — mit run.skipped-Event
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: specified_in

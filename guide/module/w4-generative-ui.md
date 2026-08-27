@@ -3,7 +3,6 @@ id: guide:modul-w4
 type: guide
 title: W4 — Generative UI
 description: Buttons, Formulare und Diagramme im Chat über abgefangene Stub-Tools.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on

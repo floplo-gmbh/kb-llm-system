@@ -5,7 +5,6 @@ title: Skill
 term_de: Wissenseinheit
 description: 'Eine abrufbare Wissenseinheit für den Agenten: ein Verzeichnis mit einer
   SKILL.md (Frontmatter name/description plus Anleitungs-Körper) und optionalem Beiwerk.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

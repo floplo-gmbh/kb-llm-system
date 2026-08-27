@@ -1,11 +1,10 @@
 ---
 id: term:resource-feedback
-type: glossary
+type: term
 title: Resource Feedback
 term_de: Resource-Rückmeldung
 description: Eine belegte Meldung, dass eine Agent-Resource in einer bestimmten Version
   im Betrieb nicht getragen hat.
-maturity: final
 tags: [begriff]
 relations:
 - predicate: uses
@@ -17,7 +16,7 @@ relations:
 - predicate: specified_in
   target: blueprint:kap-14
 status: stable
-generated: { by: claude/opus-5, at: 2026-08-08 00:00:00+00:00 }
+generated: { by: claude/opus-5, at: 2026-08-27 00:00:00+00:00 }
 ---
 
 # Resource Feedback

@@ -4,7 +4,6 @@ type: guide
 title: Schritt 8 — Robustheit — Steps, Cancel, Reaper
 description: Step-Persistenz, Statusmaschine, kooperativer Cancel und Reaper gegen
   Zombie-Runs.
-maturity: final
 tags: [anleitung]
 relations:
 - predicate: depends_on
@@ -18,7 +17,7 @@ relations:
 - predicate: uses
   target: concept:reaper-pattern
 status: stable
-generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }
+generated: { by: claude/opus-5, at: 2026-08-27 00:00:00+00:00 }
 schritt: 8
 serie: LLM-System von Grund auf
 voraussetzung: Schritt 7
@@ -95,6 +94,10 @@ Neu: `LlmStep { id, runId, index, type (llm|tool), status, startedAt, finishedAt
 | 8.8 | Reaper: findet überfällige Runs, nimmt Lock, emittiert `run.orphan_detected`, **führt nie selbst aus** | Code-Inspektion + Crash-Tests; Negativ: keine LLM-/Tool-Aufrufe im Reaper | ja |
 | 8.9 | Doppel-Reaper-Schutz: zwei parallele Reaper-Läufe recovern denselben Run nicht doppelt | Test oder Lock-Analyse | ja |
 | 8.10 | `FAILED(code=limit_reached)` bleibt der Limit-Ausgang — kein neuer Status eingeführt | Statusmaschinen-Inspektion ([D-007](../decisions/D-007-limits-als-failed.md)) | ja |
+| 8.11 | Wartezeit am Modell-Limiter geht in `queuedMsTotal` ein und **nicht** in die Timeout-Rechnung | Testlauf mit `maxConcurrent: 1` und zwei Runs; Timeout-Rechnung inspizieren | ja |
+| 8.12 | Ein einreihender Run bleibt `RUNNING` und **schreibt weiter Heartbeats** — der Reaper greift ihn nicht ab | DB-Beobachtung während der Wartephase + Reaper-Lauf | ja |
+| 8.13 | Eine gerissene Warte-Frist erzeugt einen `TransientError`, keinen neuen Status | Testlauf mit Mini-Frist; Statusmaschinen-Inspektion | ja |
+| 8.14 | **Negativ:** `finishedAt − startedAt` wird nirgends als Arbeitszeit interpretiert | Suche in Reports/Dashboards/Aggregaten: keine Treffer | ja |
 
 ## 10. Entscheidungen dieses Schritts — und warum
 

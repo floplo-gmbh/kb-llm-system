@@ -3,7 +3,6 @@ id: decision:D-012-keine-freie-modellwahl
 type: decision
 title: Modell-Heterogenität über Delegation — nie freie Modellwahl des LLM
 description: Modell-Heterogenität über Delegation — nie freie Modellwahl des LLM
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

@@ -6,7 +6,6 @@ term_de: System-Prompt
 description: 'Das komponierte Endergebnis der Prompt-Assembly-Pipeline: Instructions
   + dynamische Sektionen (Tool-/UI-Doku, Memory-Auszug, Laufzeitkontext) + optionale
   Overrides.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

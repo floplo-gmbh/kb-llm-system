@@ -3,7 +3,6 @@ id: decision:D-054-aufloesung-statt-loeschung
 type: decision
 title: Meldungen werden aufgelöst, nicht gelöscht
 description: Meldungen werden aufgelöst, nicht gelöscht
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

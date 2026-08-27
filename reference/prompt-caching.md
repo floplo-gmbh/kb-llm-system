@@ -5,7 +5,6 @@ title: Prompt Caching — Mechanik, Provider-Matrix, Betriebsregeln
 description: Die Anbieter-Ebene zur Cache-Grenze aus D-044 — Fachbegriffe, prefix-basierte
   Mechanik, Provider-Matrix, Invalidierungsregeln und die Messgrößen, die das Audit
   dafür führen muss.
-maturity: final
 tags: [spezifikation]
 relations:
 - predicate: decided_in

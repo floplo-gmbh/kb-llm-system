@@ -4,7 +4,6 @@ type: blueprint
 title: Prompt Assembly
 description: Wie aus versionierten Instructions, dynamischen Sektionen und Overrides
   der tatsächlich gesendete System-Prompt entsteht.
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -45,7 +44,6 @@ relations:
   target: guide:schritt-07
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-30 00:00:00+00:00 }
-part_of: blueprint
 source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 

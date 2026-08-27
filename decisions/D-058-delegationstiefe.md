@@ -3,7 +3,6 @@ id: decision:D-058-delegationstiefe
 type: decision
 title: Delegationstiefe — Default 1, und am Limit wird das Tool entzogen
 description: Delegationstiefe — Default 1, und am Limit wird das Tool entzogen
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains
@@ -58,7 +57,7 @@ Variante 3.
    ([D-056](./D-056-parallelitaet-als-default.md)); mehrere Delegations-Calls einer Runde
    werden am Limiter eingereiht, nicht in der Loop sortiert
    ([D-055](./D-055-concurrency-kappe-pro-modell.md)).
-4. **Die Zahlen sind Host-Sache** (Kap. 16); der Plan legt Default und Mechanik fest.
+4. **Die Zahlen sind Host-Sache** (Kap. 16); der Plan legt die Mechanik fest und für die Tiefe einen Default. **Für den Fan-out gibt es bewusst keinen** — ohne Deklaration ist er nur durch die Zahl der `tool_calls` einer Runde und das Baum-Budget begrenzt. Die Asymmetrie ist beabsichtigt: Tiefe wächst in der Art, Fan-out im Grad.
 
 ## Konsequenzen
 

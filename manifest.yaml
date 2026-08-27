@@ -2,7 +2,7 @@
 bundle:
   id: bundle:llm-system
   title: "LLM-System von Grund auf — Blueprint, Guide & Wissensbasis"
-  version: 0.13.0
+  version: 0.14.0
   okf_version: "0.2"
   language: de
   license: TBD   # z. B. CC-BY-SA-4.0 für Inhalte
@@ -24,8 +24,15 @@ bundle:
     Auflösung statt Löschung. Ab Blueprint v2.7 mit Delegationsbaum: Budgets, Tiefe,
     Untrusted-Vererbung und Suspend-Propagation gelten baumweit. Ab Blueprint v2.8 mit
     Endpoint-Ebene: beobachteter Endpoint am Call, endpoint-abhängiger Katalog,
-    Cache-Affinität und Routing-Policy pro Einsatzzweck. Ab Blueprint v2.9 mit Zeitbasis:
-    der Run-Timeout misst aktive Arbeitszeit, und Warten hat eine Frist. Glossar-Lemmata
+    Cache-Affinität und Routing-Policy pro Einsatzzweck. Ab Blueprint v2.9 mit vollständiger
+    Zeitbasis: der Run-Timeout misst aktive Arbeitszeit (Warten an Limitern zählt nicht),
+    die Retry-Kette ist beschränkt, das Kontextbudget rechnet gegen den konservativsten
+    Endpoint, und ein verletztes resultSchema beendet den Run. Ab Blueprint v2.10 mit
+    Telemetrie-Projektion: die Audit-Kette wird auf die OpenTelemetry-GenAI-Konventionen
+    abgebildet (Standard vor Eigenem, Eigenes unter einem host-eigenen Präfix,
+    Konventionsstand aufgezeichnet), Telemetrie trägt Referenzen statt Inhalte, und die
+    Kompaktierung unterscheidet Schutzzonen von der Erhaltungspflicht des
+    Aufgabenfortschritts. Glossar-Lemmata
     sind englisch, die deutsche Entsprechung steht als `term_de` daneben.
 
 entrypoints:
@@ -52,6 +59,7 @@ predicates:
   specified_in: "normative Festlegung liegt hier (Ziel: blueprint)"
   taught_in:    "didaktische Einführung liegt hier (Ziel: guide)"
   supersedes:   "ersetzt einen älteren Knoten"
+  superseded_by: "wird durch einen neueren Knoten abgelöst (Ziel: Nachfolger; Pflicht bei status: deprecated)"
   constrains:   "schränkt einen anderen Knoten ein (z. B. decision -> concept)"
 
 conventions:
@@ -82,5 +90,7 @@ integrity_checks:  # deterministisch, CI-tauglich — scripts/check_bundle.ts
     - "B5 description und title vorhanden (speisen die index.md-Dateien)"
     - "B6 jeder Knoten mit type: term trägt ein nicht-leeres term_de"
     - "B7 genannte Glossarbegriffe sind im Knoten auch verlinkt (Erstnennung; Plural wird mitgeprüft)"
+    - "B9 generated.at deckt sich mit dem letzten Nicht-Bulk-Commit (Versionsverwaltung; Bulk-Commits und Bestand vor Einführung des Checks ausgenommen)"
+    - "B10 jedes Frontmatter-Feld ist in concepts/okf-conformance.md dokumentiert (Vokabular abgeschlossen, D-073)"
   hinweise:
     - "stale_after erreicht -> Hinweis im Report, kein Fehler"

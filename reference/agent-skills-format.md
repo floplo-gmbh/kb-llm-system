@@ -5,7 +5,6 @@ title: Agent Skills — offener Standard, Format und Grenzen
 description: Verzeichnislayout, Frontmatter-Felder, harte Constraints und Ladestufen
   des Agent-Skills-Standards — plus die Abbildung der bundle-eigenen Achsen auf das
   metadata-Feld.
-maturity: final
 tags: [spezifikation]
 relations:
 - predicate: decided_in

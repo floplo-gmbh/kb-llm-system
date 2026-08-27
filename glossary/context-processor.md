@@ -5,7 +5,6 @@ title: Context Processor
 term_de: Context-Prozessor
 description: 'Ein Glied der Pipeline, die vor jedem LLM-Call den Message-Kontext transformiert:
   process(messages, budget, runContext) → messages.'
-maturity: final
 tags: [begriff]
 relations:
 - predicate: specified_in

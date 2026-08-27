@@ -3,7 +3,6 @@ id: decision:D-001-audit-im-vertrag
 type: decision
 title: auditContext als Pflichtparameter — Audit im Vertrag statt daneben
 description: auditContext als Pflichtparameter — Audit im Vertrag statt daneben
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains

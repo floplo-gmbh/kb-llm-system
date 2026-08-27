@@ -3,7 +3,6 @@ id: decision:D-056-parallelitaet-als-default
 type: decision
 title: Parallelität ist der Default; serialisiert wird über den Geltungsbereich
 description: Parallelität ist der Default; serialisiert wird über den Geltungsbereich
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: supersedes

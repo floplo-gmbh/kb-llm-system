@@ -3,7 +3,6 @@ id: blueprint:kap-02
 type: blueprint
 title: Glossar
 description: Kanonisches Vokabular.
-maturity: final
 tags: [norm]
 relations:
 - predicate: part_of
@@ -72,7 +71,6 @@ relations:
   target: term:semantic-recall
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-30 00:00:00+00:00 }
-part_of: blueprint
 source: llm-blueprint.md v2.5.0 (konsolidiert)
 ---
 

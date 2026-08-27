@@ -5,7 +5,6 @@ title: Schritt 2 — Nichts geht verloren — Audit
 description: 'Run und Call mit byte-exakten Payloads: aus der Logzeile wird eine nachlesbare
   Spur.'
 version: 1.0.0
-maturity: final
 tags: [anleitung]
 status: stable
 generated: { by: claude/opus-5, at: 2026-07-11 00:00:00+00:00 }

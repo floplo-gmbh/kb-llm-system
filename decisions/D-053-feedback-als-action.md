@@ -3,7 +3,6 @@ id: decision:D-053-feedback-als-action
 type: decision
 title: Rückmeldung ist eine Action auf Resource plus Version
 description: Rückmeldung ist eine Action auf Resource plus Version
-maturity: final
 tags: [entscheidung]
 relations:
 - predicate: constrains
